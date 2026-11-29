@@ -16,36 +16,36 @@ description: "Tareas del frontend del mercado P2P"
 
 ## Phase 2: Foundational
 
-- [ ] T002 [P] `tests/components/ofertas.test.js`: normalización, consultas, `rangoPrecio`, orden de `validarOferta`, `validarAceptacion` y textos.
-- [ ] T003 `src/components/ofertas/ofertas.js`, con `PESTANAS_MERCADO` (hace pasar T002).
-- [ ] T004 `src/api/endpoints.js`: `ofertas`, `misOfertas`, `oferta(id)`, `aceptarOferta(id)`.
-- [ ] T005 [P] Hooks `useOfertasAbiertas` y `useMisOfertas` (sobre `useConsultaPaginada`, con `refrescar`), `useOperacionesP2P` (sin doble envío) y `useJugador`.
-- [ ] T006 [P] `tests/pages/mercadoP2PSoporte.jsx` con los datos y handlers MSW compartidos.
+- [X] T002 [P] `tests/components/ofertas.test.js`: normalización, consultas, `rangoPrecio`, orden de `validarOferta`, `validarAceptacion` y textos.
+- [X] T003 `src/components/ofertas/ofertas.js`, con `PESTANAS_MERCADO` (hace pasar T002).
+- [X] T004 `src/api/endpoints.js`: `ofertas`, `misOfertas`, `oferta(id)`, `aceptarOferta(id)`.
+- [X] T005 [P] Hooks `useOfertasAbiertas` y `useMisOfertas` (sobre `useConsultaPaginada`, con `refrescar`), `useOperacionesP2P` (sin doble envío) y `useJugador`.
+- [X] T006 [P] `tests/pages/mercadoP2PSoporte.jsx` con los datos y handlers MSW compartidos.
 
 ## Phase 3: User Story 1 - Comprar y vender desde las pestañas (P1) 🎯 MVP
 
-- [ ] T007 [US1] `tests/pages/mercadoP2P.test.jsx`: pestaña inicial, "Tuya", flechas, aceptar parcial, cantidad mayor a la pendiente, doble envío, `409` con refresco y vista sin jugador.
-- [ ] T008 [US1] `TablaOfertas.jsx` con la aceptación en la fila.
-- [ ] T009 [US1] `MercadoP2PPage.jsx` con las pestañas y la ruta `/mercado`.
+- [X] T007 [US1] `tests/pages/mercadoP2P.test.jsx`: pestaña inicial, "Tuya", flechas, aceptar parcial, cantidad mayor a la pendiente, doble envío, `409` con refresco y vista sin jugador.
+- [X] T008 [US1] `TablaOfertas.jsx` con la aceptación en la fila.
+- [X] T009 [US1] `MercadoP2PPage.jsx` con las pestañas y la ruta `/mercado`.
 
 ## Phase 4: User Story 2 - Publicar (P1)
 
-- [ ] T010 [US2] Casos en `mercadoP2P.test.jsx`: abrir el panel, rango, validación, cuerpo del contrato, cierre y paso a Mis ofertas, `422` y "Cerrar".
-- [ ] T011 [US2] `FormularioOferta.jsx` y el panel Publicar en la página.
+- [X] T010 [US2] Casos en `mercadoP2P.test.jsx`: abrir el panel, rango, validación, cuerpo del contrato, cierre y paso a Mis ofertas, `422` y "Cerrar".
+- [X] T011 [US2] `FormularioOferta.jsx` y el panel Publicar en la página.
 
 ## Phase 5: User Story 3 - Mis ofertas (P2)
 
-- [ ] T012 [US3] Caso en `mercadoP2P.test.jsx`: cancelar, sin botón en las cerradas y filtro por estado.
-- [ ] T013 [US3] `TablaMisOfertas.jsx` y la pestaña Mis ofertas.
+- [X] T012 [US3] Caso en `mercadoP2P.test.jsx`: cancelar, sin botón en las cerradas y filtro por estado.
+- [X] T013 [US3] `TablaMisOfertas.jsx` y la pestaña Mis ofertas.
 
 ## Phase 6: User Story 4 - Accesos (P2)
 
-- [ ] T014 [US4] `tests/pages/mercadoP2PAccesos.test.jsx`: menú y encabezado, superusuario, sin sesión, link del detalle y marca del historial.
-- [ ] T015 [US4] `MenuPrincipal.jsx`, `Encabezado.jsx`, `DetalleJugadorPage.jsx` y `TablaHistorial.jsx`.
+- [X] T014 [US4] `tests/pages/mercadoP2PAccesos.test.jsx`: menú y encabezado, superusuario, sin sesión, link del detalle y marca del historial.
+- [X] T015 [US4] `MenuPrincipal.jsx`, `Encabezado.jsx`, `DetalleJugadorPage.jsx` y `TablaHistorial.jsx`.
 
 ## Phase 7: Polish
 
-- [ ] T016 [P] Estilos de las pestañas y las tablas en `src/styles/screens.css`.
+- [X] T016 [P] Estilos de las pestañas y las tablas en `src/styles/screens.css`.
 - [ ] T017 Correr `npm test`, `npm run lint` y `npm run build`.
 - [ ] T018 Recorrer el [quickstart.md](quickstart.md) contra el backend de la 019.
 

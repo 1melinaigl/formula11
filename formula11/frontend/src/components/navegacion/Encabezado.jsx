@@ -11,6 +11,7 @@ const breadcrumbs = {
   '/portfolio': 'Mi portfolio',
   '/operaciones': 'Historial de operaciones',
   '/senales': 'Señales',
+  '/mercado': 'Mercado P2P',
 }
 
 function obtenerBreadcrumb(pathname) {

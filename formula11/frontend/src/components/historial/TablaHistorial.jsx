@@ -3,6 +3,9 @@ import PosicionJugador from '../catalogo/PosicionJugador'
 import { formatearConSigno, formatearPrecio } from '../cotizaciones/cotizaciones'
 import { TIPOS_OPERACION, efectoEnSaldo, formatearFechaHora } from './historial'
 
+// Las operaciones P2P (feature 019) tienen como contraparte a otro usuario y se hacen al precio de la oferta.
+const esP2P = (operacion) => Boolean(operacion.contraparte) && operacion.contraparte !== 'superusuario'
+
 export default function TablaHistorial({ operaciones }) {
   return (
     <table className="ranking-table history-table">
@@ -35,7 +38,8 @@ export default function TablaHistorial({ operaciones }) {
               <td className="ranking-number">{operacion.cantidad}</td>
               <td className="ranking-number history-optional">
                 {formatearPrecio(operacion.precioUnitario)}
-                {operacion.estrategia == null && <small className="history-initial"> (precio inicial)</small>}
+                {esP2P(operacion) && <small className="history-initial"> (P2P)</small>}
+                {!esP2P(operacion) && operacion.estrategia == null && <small className="history-initial"> (precio inicial)</small>}
               </td>
               <td className="ranking-number"><span className={`quote-change ${efecto < 0 ? 'down' : 'up'}`}>{formatearConSigno(efecto)}</span></td>
               <td className="ranking-number history-optional">{formatearPrecio(operacion.saldoPosterior)}</td>

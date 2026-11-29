@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import PaginacionCatalogo from '../components/catalogo/PaginacionCatalogo'
 import PosicionJugador from '../components/catalogo/PosicionJugador'
 import { posiciones } from '../components/catalogo/posiciones'
@@ -69,6 +69,11 @@ function DetalleJugador({ id, operacionInicial, puedeOperar }) {
           </dl>
         </article>
         {puedeOperar && <PanelOperacion mercado={mercado} operacionInicial={operacionInicial} />}
+        {puedeOperar && (
+          <p className="p2p-link">
+            <Link className="btn ghost" to={`/mercado?jugadorId=${encodeURIComponent(id)}`}>Ofertas P2P</Link>
+          </p>
+        )}
       </div>
       <section className="player-card quote-panel" aria-labelledby="titulo-cotizaciones">
         <div className="player-card-heading"><span id="titulo-cotizaciones">Evolución de la cotización</span></div>

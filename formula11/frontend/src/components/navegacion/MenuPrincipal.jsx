@@ -15,7 +15,8 @@ export default function MenuPrincipal() {
     { label: 'Ranking', subtitle: 'Comparar rendimiento', action: 'ranking' },
     usuario && { label: 'Señales', subtitle: 'Jugadores subvaluados', action: 'senales' },
     { label: 'Mi portfolio', subtitle: 'Tus tokens, valor y ganancias', action: 'portfolio' },
-  ].filter((item) => item && !(item.action === 'portfolio' && usuario?.rol === 'SUPERUSUARIO'))
+    usuario && { label: 'Mercado P2P', subtitle: 'Comprá y vendé tokens entre usuarios', action: 'mercado' },
+  ].filter((item) => item && !(['portfolio', 'mercado'].includes(item.action) && usuario?.rol === 'SUPERUSUARIO'))
 
   useEffect(() => {
     itemRefs.current[selected]?.focus()
@@ -32,6 +33,7 @@ export default function MenuPrincipal() {
     if (item.action === 'ranking') navigate('/ranking')
     if (item.action === 'senales') navigate('/senales')
     if (item.action === 'portfolio') navigate('/portfolio')
+    if (item.action === 'mercado') navigate('/mercado')
   }
 
   function handleKeyDown(event) {
