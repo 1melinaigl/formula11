@@ -39,6 +39,23 @@ Por ejemplo, la compra de tokens recorre `controller/mercado` → `service/merca
 
 Los tests siguen la misma estructura: `unit/<capa>/<área>`, `integration/<área>` y `e2e/<área>`.
 
+## Mercado P2P
+
+Además de comprar y vender al superusuario, los usuarios operan entre ellos con ofertas (feature 019):
+
+| Endpoint | Qué hace |
+|---|---|
+| `POST /api/ofertas` | publica una oferta de `COMPRA` o `VENTA` de un jugador, con cantidad (1 a 100) y precio unitario |
+| `GET /api/ofertas?jugadorId=&tipo=` | ofertas abiertas de todos; con `tipo`, ordenadas por mejor precio |
+| `GET /api/ofertas/mias?estado=` | ofertas propias en cualquier estado |
+| `POST /api/ofertas/{id}/aceptar` | acepta una oferta entera o una parte; si es de compra, quien acepta vende |
+| `DELETE /api/ofertas/{id}` | cancela una oferta propia abierta |
+
+- **Reservas**: una oferta de compra reserva el importe en la cuenta (`saldo_reservado`) y una de venta reserva los tokens en la tenencia (`cantidad_reservada`). Lo reservado sigue siendo del usuario y se ve en el portfolio, pero no se puede usar para otra oferta, para comprar ni para vender al superusuario. Al cancelar se libera lo pendiente.
+- **Precio**: libre, pero entre el 50% y el 150% de la cotización vigente del jugador al publicar.
+- **Registro**: cada aceptación deja una `COMPRA` para el comprador y una `VENTA` para el vendedor, con la otra persona como contraparte en el historial, y una auditoría para cada una. Suma en `formula11_mercado_operaciones_total{tipo="p2p"}`.
+- **Concurrencia**: aceptar y cancelar bloquean la fila de la oferta, no la del jugador; dos ofertas del mismo jugador se aceptan en paralelo.
+
 ## Observabilidad
 
 ### Auditoría
