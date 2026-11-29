@@ -3,6 +3,7 @@ package com.formula11.exception;
 import com.formula11.adapter.footballdata.FootballDataException;
 import com.formula11.model.excepciones.CantidadInsuficienteException;
 import com.formula11.model.excepciones.DatoInvalidoException;
+import com.formula11.model.excepciones.OfertaCerradaException;
 import com.formula11.service.usuarios.UsuarioService;
 import com.formula11.config.CorrelationIdFilter;
 import jakarta.servlet.http.HttpServletRequest;
@@ -98,6 +99,16 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ConflictoMercadoException.class)
     public ResponseEntity<ErrorResponse> conflicto(ConflictoMercadoException exception, HttpServletRequest request) {
         return responder(HttpStatus.CONFLICT, exception.getMessage(), request);
+    }
+
+    @ExceptionHandler(OfertaCerradaException.class)
+    public ResponseEntity<ErrorResponse> ofertaCerrada(OfertaCerradaException exception, HttpServletRequest request) {
+        return responder(HttpStatus.CONFLICT, exception.getMessage(), request);
+    }
+
+    @ExceptionHandler(OfertaAjenaException.class)
+    public ResponseEntity<ErrorResponse> ofertaAjena(OfertaAjenaException exception, HttpServletRequest request) {
+        return responder(HttpStatus.FORBIDDEN, exception.getMessage(), request);
     }
 
     @ExceptionHandler(OperacionNoValidaException.class)
