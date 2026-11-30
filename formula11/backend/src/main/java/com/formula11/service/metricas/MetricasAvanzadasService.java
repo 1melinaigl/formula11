@@ -3,6 +3,7 @@ package com.formula11.service.metricas;
 import com.formula11.config.ClockConfig;
 import com.formula11.model.metricas.MetricasAvanzadasResultado;
 import com.formula11.model.metricas.PeriodoMetricas;
+import com.formula11.model.senales.MedidorAciertos;
 import com.formula11.persistence.metricas.MetricasAvanzadasRepository;
 import com.formula11.service.senales.SenalService;
 import org.slf4j.Logger;
@@ -12,7 +13,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Clock;
 import java.time.LocalDate;
-import java.util.List;
 
 /**
  * Tablero de métricas avanzadas para el superusuario (017). Valida el período y junta los bloques, que
@@ -38,14 +38,25 @@ public class MetricasAvanzadasService {
     @Transactional(readOnly = true)
     public MetricasAvanzadasResultado calcular(LocalDate desde, LocalDate hasta, String agrupacion) {
         long inicio = System.nanoTime();
-        PeriodoMetricas periodo = PeriodoMetricas.de(desde, hasta, agrupacion, hoy());
+        LocalDate hoy = hoy();
+        PeriodoMetricas periodo = PeriodoMetricas.de(desde, hasta, agrupacion, hoy);
         MetricasAvanzadasResultado resultado = new MetricasAvanzadasResultado(periodo,
-                repositorio.volumen(periodo), List.of(), List.of(), List.of(),
-                MetricasAvanzadasResultado.UsuariosActivos.NINGUNO, List.of(),
-                MetricasAvanzadasResultado.AciertosSenales.SIN_SENALES);
+                repositorio.volumen(periodo),
+                repositorio.jugadoresMasNegociados(periodo),
+                repositorio.variaciones(periodo, true),
+                repositorio.variaciones(periodo, false),
+                repositorio.usuariosActivos(periodo),
+                repositorio.rankingPortfolios(hoy),
+                aciertos(senales.aciertos(periodo.desde(), periodo.hasta())));
         log.info("metricas_avanzadas desde={} hasta={} agrupacion={} duracionMs={}", periodo.desde(), periodo.hasta(),
                 periodo.agrupacion(), (System.nanoTime() - inicio) / 1_000_000);
         return resultado;
+    }
+
+    private static MetricasAvanzadasResultado.AciertosSenales aciertos(MedidorAciertos.Resultado medido) {
+        int evaluadas = medido.semanas().stream().mapToInt(MedidorAciertos.SemanaMedida::senales).sum();
+        return new MetricasAvanzadasResultado.AciertosSenales(medido.tasaAcierto(), medido.diferenciaPromedio(),
+                evaluadas);
     }
 
     private LocalDate hoy() {

@@ -28,7 +28,6 @@ public record MetricasAvanzadasResultado(PeriodoMetricas periodo,
     }
 
     public record UsuariosActivos(long activos, long registrados) {
-        public static final UsuariosActivos NINGUNO = new UsuariosActivos(0, 0);
     }
 
     public record PortfolioRanking(int posicion, Long usuarioId, String nombre, String email, BigDecimal saldo,
@@ -36,7 +35,5 @@ public record MetricasAvanzadasResultado(PeriodoMetricas periodo,
     }
 
     public record AciertosSenales(BigDecimal tasaAcierto, BigDecimal diferenciaPromedio, int senalesEvaluadas) {
-        public static final AciertosSenales SIN_SENALES = new AciertosSenales(BigDecimal.ZERO.setScale(2),
-                BigDecimal.ZERO.setScale(2), 0);
     }
 }

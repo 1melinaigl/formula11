@@ -3,12 +3,18 @@ package com.formula11.integration.metricas;
 import com.formula11.model.jugadores.Jugador;
 import com.formula11.model.jugadores.Liga;
 import com.formula11.model.mercado.Cuenta;
+import com.formula11.model.mercado.Tenencia;
+import com.formula11.model.metricas.MetricasAvanzadasResultado.JugadorNegociado;
+import com.formula11.model.metricas.MetricasAvanzadasResultado.PortfolioRanking;
+import com.formula11.model.metricas.MetricasAvanzadasResultado.UsuariosActivos;
+import com.formula11.model.metricas.MetricasAvanzadasResultado.VariacionCotizacion;
 import com.formula11.model.metricas.MetricasAvanzadasResultado.VolumenPeriodo;
 import com.formula11.model.metricas.PeriodoMetricas;
 import com.formula11.model.usuarios.Rol;
 import com.formula11.model.usuarios.Usuario;
 import com.formula11.persistence.jugadores.JugadorRepository;
 import com.formula11.persistence.mercado.CuentaRepository;
+import com.formula11.persistence.mercado.TenenciaRepository;
 import com.formula11.persistence.metricas.MetricasAvanzadasRepository;
 import com.formula11.persistence.usuarios.UsuarioRepository;
 import org.junit.jupiter.api.BeforeEach;
@@ -59,6 +65,7 @@ class MetricasAvanzadasRepositoryIntegrationTest {
     @Autowired private UsuarioRepository usuarios;
     @Autowired private CuentaRepository cuentas;
     @Autowired private JugadorRepository jugadores;
+    @Autowired private TenenciaRepository tenencias;
 
     private Usuario superusuario;
     private Usuario ana;
@@ -75,6 +82,7 @@ class MetricasAvanzadasRepositoryIntegrationTest {
         jdbc.update("DELETE FROM tenencias WHERE usuario_id IN (SELECT id FROM usuarios WHERE rol = 'USUARIO')");
         jdbc.update("DELETE FROM cuentas");
         jdbc.update("DELETE FROM usuarios WHERE rol = 'USUARIO'");
+        jdbc.update("DELETE FROM cotizacion");
 
         superusuario = usuarios.findByRol(Rol.SUPERUSUARIO).orElseThrow();
         ana = usuario("Ana", "100");
@@ -120,6 +128,120 @@ class MetricasAvanzadasRepositoryIntegrationTest {
         List<VolumenPeriodo> volumen = repositorio.volumen(periodo("2026-10-01", "2026-10-03", "dia"));
 
         assertEquals(List.of(cero("2026-10-01"), cero("2026-10-02"), cero("2026-10-03")), volumen);
+    }
+
+    @Test
+    void losMasNegociadosSeOrdenanPorTokensYCuentanUnaVezCadaOperacionP2p() {
+        List<JugadorNegociado> negociados = repositorio.jugadoresMasNegociados(periodo("2026-11-01", "2026-11-05", "dia"));
+
+        assertEquals(List.of(
+                new JugadorNegociado(messi.getId(), messi.getNombre(), "Inter Miami", 4, 2, dinero("2.7")),
+                new JugadorNegociado(pedri.getId(), pedri.getNombre(), "Barcelona", 3, 2, dinero("4.0"))), negociados);
+    }
+
+    @Test
+    void losMasNegociadosSonComoMucho10() {
+        for (int i = 0; i < 12; i++) {
+            Jugador jugador = jugadores.saveAndFlush(new Jugador("Extra " + i + " " + UUID.randomUUID(), "Equipo",
+                    Liga.SERIE_A, "DEF"));
+            transaccion("COMPRA", carla, jugador, 1, "0.1", superusuario, Instant.parse("2026-11-03T15:00:00Z"), null);
+        }
+
+        List<JugadorNegociado> negociados = repositorio.jugadoresMasNegociados(periodo("2026-11-01", "2026-11-05", "dia"));
+
+        assertEquals(10, negociados.size());
+        assertEquals(messi.getId(), negociados.get(0).jugadorId());
+    }
+
+    @Test
+    void lasVariacionesComparanLaCotizacionActivaAlInicioYAlFinalDelPeriodo() {
+        Jugador gavi = jugadores.saveAndFlush(new Jugador("Gavi " + UUID.randomUUID(), "Barcelona", Liga.LA_LIGA, "MED"));
+        Jugador nuevo = jugadores.saveAndFlush(new Jugador("Nuevo " + UUID.randomUUID(), "Equipo", Liga.LA_LIGA, "DEL"));
+        String activa = jdbc.queryForObject("SELECT codigo FROM estrategia WHERE activa", String.class);
+        String otra = jdbc.queryForObject("SELECT min(codigo) FROM estrategia WHERE codigo <> ?", String.class, activa);
+        cotizacion(messi, activa, "2026-10-26", "1.0");
+        cotizacion(messi, activa, "2026-11-02", "1.25");
+        cotizacion(pedri, activa, "2026-10-26", "2.0");
+        cotizacion(pedri, activa, "2026-11-02", "1.8");
+        cotizacion(gavi, activa, "2026-10-26", "1.0");
+        cotizacion(gavi, activa, "2026-11-02", "1.0");
+        cotizacion(nuevo, activa, "2026-11-02", "5.0");
+        cotizacion(gavi, otra, "2026-10-26", "1.0");
+        cotizacion(gavi, otra, "2026-11-02", "3.0");
+        PeriodoMetricas periodo = periodo("2026-10-28", "2026-11-05", "dia");
+
+        assertEquals(List.of(new VariacionCotizacion(messi.getId(), messi.getNombre(), "Inter Miami", dinero("1.0"),
+                dinero("1.25"), new BigDecimal("25.00"))), repositorio.variaciones(periodo, true));
+        assertEquals(List.of(new VariacionCotizacion(pedri.getId(), pedri.getNombre(), "Barcelona", dinero("2.0"),
+                dinero("1.8"), new BigDecimal("-10.00"))), repositorio.variaciones(periodo, false));
+    }
+
+    @Test
+    void siElInicioYElFinCaenEnLaMismaCotizacionNoHayVariaciones() {
+        String activa = jdbc.queryForObject("SELECT codigo FROM estrategia WHERE activa", String.class);
+        cotizacion(messi, activa, "2026-10-26", "1.0");
+        cotizacion(messi, activa, "2026-11-02", "1.25");
+        PeriodoMetricas periodo = periodo("2026-11-02", "2026-11-05", "dia");
+
+        assertEquals(List.of(), repositorio.variaciones(periodo, true));
+        assertEquals(List.of(), repositorio.variaciones(periodo, false));
+    }
+
+    @Test
+    void sinCotizacionAnteriorElInicioEsLaPrimeraDelPeriodo() {
+        String activa = jdbc.queryForObject("SELECT codigo FROM estrategia WHERE activa", String.class);
+        cotizacion(messi, activa, "2026-11-02", "2.0");
+        cotizacion(messi, activa, "2026-11-09", "1.0");
+
+        assertEquals(List.of(new VariacionCotizacion(messi.getId(), messi.getNombre(), "Inter Miami", dinero("2.0"),
+                dinero("1.0"), new BigDecimal("-50.00"))), repositorio.variaciones(periodo("2026-10-01", "2026-11-10", "dia"), false));
+    }
+
+    @Test
+    void losActivosCuentanUnaVezACadaUsuarioQueOperoSinElSuperusuario() {
+        usuario("Dani", "50");
+
+        assertEquals(new UsuariosActivos(3, 4), repositorio.usuariosActivos(periodo("2026-11-01", "2026-11-05", "dia")));
+        assertEquals(new UsuariosActivos(1, 4), repositorio.usuariosActivos(periodo("2026-11-03", "2026-11-05", "dia")));
+        assertEquals(new UsuariosActivos(0, 4), repositorio.usuariosActivos(periodo("2026-10-01", "2026-10-31", "dia")));
+    }
+
+    @Test
+    void elRankingValuaLasTenenciasALaCotizacionVigenteYSumaElSaldo() {
+        Usuario dani = usuario("Dani", "50");
+        String activa = jdbc.queryForObject("SELECT codigo FROM estrategia WHERE activa", String.class);
+        cotizacion(messi, activa, "2026-11-02", "2.0");
+        cotizacion(messi, activa, "2026-12-20", "9.0");
+        tenencias.saveAndFlush(new Tenencia(ana, messi, 3, BigDecimal.ONE));
+        tenencias.saveAndFlush(new Tenencia(beto, pedri, 5, BigDecimal.ONE));
+
+        List<PortfolioRanking> ranking = repositorio.rankingPortfolios(LocalDate.parse("2026-11-30"));
+
+        assertEquals(List.of(
+                new PortfolioRanking(1, ana.getId(), "Ana", ana.getEmail(), dinero("100"), dinero("6.0"), dinero("106.0")),
+                new PortfolioRanking(2, beto.getId(), "Beto", beto.getEmail(), dinero("100"), dinero("5.0"), dinero("105.0")),
+                new PortfolioRanking(3, carla.getId(), "Carla", carla.getEmail(), dinero("100"), dinero("0"), dinero("100")),
+                new PortfolioRanking(4, dani.getId(), "Dani", dani.getEmail(), dinero("50"), dinero("0"), dinero("50"))),
+                ranking, "La cotización de diciembre es posterior a hoy; Pedri no tiene cotización y vale 1");
+    }
+
+    @Test
+    void elRankingTraeComoMucho10Usuarios() {
+        for (int i = 0; i < 9; i++) {
+            usuario("Extra" + i, String.valueOf(i));
+        }
+
+        List<PortfolioRanking> ranking = repositorio.rankingPortfolios(LocalDate.parse("2026-11-30"));
+
+        assertEquals(10, ranking.size());
+        assertEquals(List.of(1, 2, 3, 4, 5, 6, 7, 8, 9, 10), ranking.stream().map(PortfolioRanking::posicion).toList());
+    }
+
+    private void cotizacion(Jugador jugador, String estrategia, String fecha, String precio) {
+        jdbc.update("""
+                INSERT INTO cotizacion (jugador_id, fecha, precio, score, estrategia, version, pesos)
+                VALUES (?, ?, ?, 0.5, ?, 1, CAST('{}' AS jsonb))
+                """, jugador.getId(), LocalDate.parse(fecha), new BigDecimal(precio), estrategia);
     }
 
     private static PeriodoMetricas periodo(String desde, String hasta, String agrupacion) {
