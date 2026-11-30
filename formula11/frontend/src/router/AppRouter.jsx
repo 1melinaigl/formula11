@@ -13,6 +13,7 @@ import SenalesPage from '../pages/SenalesPage'
 // Carga diferida: estas páginas traen la librería de gráficos y no hace falta en el resto de las pantallas.
 const DetalleJugadorPage = lazy(() => import('../pages/DetalleJugadorPage'))
 const PortfolioPage = lazy(() => import('../pages/PortfolioPage'))
+const MetricasAvanzadasPage = lazy(() => import('../pages/MetricasAvanzadasPage'))
 
 export default function AppRouter() {
   return (
@@ -28,6 +29,7 @@ export default function AppRouter() {
         <Route element={<HistorialPage />} path="/operaciones" />
         <Route element={<SenalesPage />} path="/senales" />
         <Route element={<MercadoP2PPage />} path="/mercado" />
+        <Route element={<MetricasAvanzadasPage />} path="/metricas" />
         <Route element={<DetalleJugadorPage />} path="/jugadores/:id" />
         <Route element={<Navigate replace to="/" />} path="*" />
       </Routes>
