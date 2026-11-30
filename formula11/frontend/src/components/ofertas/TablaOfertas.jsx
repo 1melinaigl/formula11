@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import PosicionJugador from '../catalogo/PosicionJugador'
 import { TIPOS_OFERTA, formatearPrecioOferta, validarAceptacion } from './ofertas'
@@ -7,15 +7,23 @@ import { TIPOS_OFERTA, formatearPrecioOferta, validarAceptacion } from './oferta
 function AceptarEnFila({ oferta, verbo, enviando, aceptar, cerrar }) {
   const [cantidad, setCantidad] = useState(String(oferta.cantidadPendiente))
   const [tocado, setTocado] = useState(false)
+  // `enviando` llega recién en el render siguiente: sin este freno, un doble click enviaría dos veces.
+  const enCurso = useRef(false)
   const error = validarAceptacion({ oferta, cantidad })
   const idCampo = `aceptar-cantidad-${oferta.id}`
 
   const enviar = async (event) => {
     event.preventDefault()
     setTocado(true)
-    if (error || enviando) return
-    const ok = await aceptar(oferta, Number(cantidad))
-    if (ok) cerrar()
+    if (error || enviando || enCurso.current) return
+    enCurso.current = true
+    try {
+      await aceptar(oferta, Number(cantidad))
+    } finally {
+      enCurso.current = false
+    }
+    // Con o sin éxito, la fila se cierra: el resultado o el error se muestran arriba y la lista se vuelve a pedir.
+    cerrar()
   }
 
   return (
