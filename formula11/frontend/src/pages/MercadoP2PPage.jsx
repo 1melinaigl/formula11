@@ -32,7 +32,7 @@ function ContenidoLista({ lista, vacio, children, etiquetaPaginacion }) {
   if (lista.error) return <AvisoError error={lista.error} />
   return (
     <>
-      {lista.ofertas.length === 0 ? <p className="market-note">{vacio}</p> : children}
+      {lista.ofertas.length === 0 ? <p className="market-note p2p-empty">{vacio}</p> : children}
       {lista.totalPages > 1 && (
         <PaginacionCatalogo cambiarPagina={lista.cambiarPagina} etiqueta={etiquetaPaginacion} page={lista.page} totalPages={lista.totalPages} />
       )}
