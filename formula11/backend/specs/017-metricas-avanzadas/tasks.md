@@ -36,7 +36,8 @@ description: "Tareas para implementar las métricas avanzadas"
 
 ## Phase 1: Setup
 
-- [ ] T001 Registrar el baseline: correr `mvn verify` y anotarlo debajo de esta tarea. Se espera 459 tests y 0 fallas en `entrega3-metricas-avanzadas` recién creada desde `dev`.
+- [X] T001 Registrar el baseline: correr `mvn verify` y anotarlo debajo de esta tarea. Se espera 459 tests y 0 fallas en `entrega3-metricas-avanzadas` recién creada desde `dev`.
+  - Baseline 2026-11-30 sobre `dev` (bc29db4): 459 tests, 0 fallas, 0 errores (con Docker andando).
 
 ---
 
@@ -46,14 +47,14 @@ description: "Tareas para implementar las métricas avanzadas"
 
 ### Tests ⚠️
 
-- [ ] T002 [P] `PeriodoMetricasTest` en `src/test/java/com/formula11/unit/service/metricas/PeriodoMetricasTest.java`:
+- [X] T002 [P] `PeriodoMetricasTest` en `src/test/java/com/formula11/unit/model/metricas/PeriodoMetricasTest.java`:
   - sin fechas, `hasta` es hoy y `desde` es `hasta − 29`;
   - solo `hasta` o solo `desde` completa la otra;
   - `desde > hasta` y 367 días lanzan `IllegalArgumentException` con los mensajes del contrato, y 366 días pasa;
   - la agrupación acepta `dia`, `DIA` y `semana`, por defecto `DIA`, y `mes` lanza;
   - `inicioInstante()` y `finInstanteExclusivo()` en la zona de Buenos Aires (por ejemplo, 2026-11-01 → `2026-11-01T03:00:00Z`);
   - `unidad()` es `day` o `week`.
-- [ ] T003 [P] `MetricasAvanzadasE2ETest` en `src/test/java/com/formula11/e2e/metricas/MetricasAvanzadasE2ETest.java` (`@SpringBootTest` + `@AutoConfigureMockMvc`, perfil `e2e`, contenedor propio):
+- [X] T003 [P] `MetricasAvanzadasE2ETest` en `src/test/java/com/formula11/e2e/metricas/MetricasAvanzadasE2ETest.java` (`@SpringBootTest` + `@AutoConfigureMockMvc`, perfil `e2e`, contenedor propio):
   - sin sesión → 401 con `mensaje`;
   - usuario común → 403;
   - superusuario → 200 con `periodo`, `volumen`, `jugadoresMasNegociados`, `mayoresSubas`, `mayoresBajas`, `usuarios`, `rankingPortfolios` y `aciertosSenales`;
@@ -63,23 +64,23 @@ description: "Tareas para implementar las métricas avanzadas"
 
 ### Implementation
 
-- [ ] T004 [P] Record `PeriodoMetricas` con el enum anidado `Agrupacion { DIA, SEMANA }` y la fábrica `de(LocalDate desde, LocalDate hasta, String agrupacion, LocalDate hoy)`, en `src/main/java/com/formula11/service/metricas/PeriodoMetricas.java`. Las reglas y los derivados están en [data-model.md](data-model.md).
-- [ ] T005 [P] Records del resultado en `src/main/java/com/formula11/service/metricas/MetricasAvanzadasResultado.java`: `VolumenPeriodo`, `JugadorNegociado`, `VariacionCotizacion`, `UsuariosActivos`, `PortfolioRanking` y `AciertosSenales`, anidados ([data-model.md](data-model.md)).
-- [ ] T006 [P] `MetricasAvanzadasRepository` en `src/main/java/com/formula11/persistence/metricas/MetricasAvanzadasRepository.java` (`@Repository`, recibe `NamedParameterJdbcTemplate`), con un javadoc que explique la regla de operación: `oferta_id IS NULL OR tipo = 'COMPRA'`. Los métodos se agregan en cada historia.
-- [ ] T007 `MetricasAvanzadasService` en `src/main/java/com/formula11/service/metricas/MetricasAvanzadasService.java` (`@Service`, `@Transactional(readOnly = true)`, recibe el repositorio, `SenalService` y `Clock`). `calcular(desde, hasta, agrupacion)`:
+- [X] T004 [P] Record `PeriodoMetricas` con el enum anidado `Agrupacion { DIA, SEMANA }` y la fábrica `de(LocalDate desde, LocalDate hasta, String agrupacion, LocalDate hoy)`, en `src/main/java/com/formula11/model/metricas/PeriodoMetricas.java` (en `model` porque lo usan `persistence`, `service` y `dto`; los instantes reciben la zona). Las reglas y los derivados están en [data-model.md](data-model.md).
+- [X] T005 [P] Records del resultado en `src/main/java/com/formula11/model/metricas/MetricasAvanzadasResultado.java`: `VolumenPeriodo`, `JugadorNegociado`, `VariacionCotizacion`, `UsuariosActivos`, `PortfolioRanking` y `AciertosSenales`, anidados ([data-model.md](data-model.md)).
+- [X] T006 [P] `MetricasAvanzadasRepository` en `src/main/java/com/formula11/persistence/metricas/MetricasAvanzadasRepository.java` (`@Repository`, recibe `NamedParameterJdbcTemplate`), con un javadoc que explique la regla de operación: `oferta_id IS NULL OR tipo = 'COMPRA'`. Los métodos se agregan en cada historia.
+- [X] T007 `MetricasAvanzadasService` en `src/main/java/com/formula11/service/metricas/MetricasAvanzadasService.java` (`@Service`, `@Transactional(readOnly = true)`, recibe el repositorio, `SenalService` y `Clock`). `calcular(desde, hasta, agrupacion)`:
   - arma `PeriodoMetricas` con hoy en `ClockConfig.ZONA_NEGOCIO`;
   - devuelve un `MetricasAvanzadasResultado` con listas vacías y ceros, que se llenan en cada historia;
   - loguea `metricas_avanzadas desde={} hasta={} agrupacion={} duracionMs={}`.
 
   Depende de T004 a T006.
-- [ ] T008 `MetricasAvanzadasResponse` en `src/main/java/com/formula11/dto/metricas/MetricasAvanzadasResponse.java`, con records anidados y `from(MetricasAvanzadasResultado)`. La forma JSON es la del contrato: `superusuario` y `p2p` como objetos `{operaciones, monto}` en cada fila de `volumen`. Depende de T005.
-- [ ] T009 `MetricasAvanzadasController` en `src/main/java/com/formula11/controller/metricas/MetricasAvanzadasController.java`:
+- [X] T008 `MetricasAvanzadasResponse` en `src/main/java/com/formula11/dto/metricas/MetricasAvanzadasResponse.java`, con records anidados y `from(MetricasAvanzadasResultado)`. La forma JSON es la del contrato: `superusuario` y `p2p` como objetos `{operaciones, monto}` en cada fila de `volumen`. Depende de T005.
+- [X] T009 `MetricasAvanzadasController` en `src/main/java/com/formula11/controller/metricas/MetricasAvanzadasController.java`:
   - `@RestController`, `@RequestMapping("/api/metricas/avanzadas")`, `@PreAuthorize("hasRole('SUPERUSUARIO')")` y `@Tag`;
   - `GET` con `@RequestParam(required = false) @DateTimeFormat(iso = DATE) LocalDate desde, hasta` y `String agrupacion`;
   - `@Operation` con la descripción de los bloques.
 
   Depende de T007 y T008.
-- [ ] T010 Correr T002 y T003, más `ArquitecturaTest`, y dejarlos en verde.
+- [X] T010 Correr T002 y T003, más `ArquitecturaTest`, y dejarlos en verde.
 
 **Checkpoint**: el endpoint existe y está protegido; el tablero sale vacío.
 
@@ -93,7 +94,7 @@ description: "Tareas para implementar las métricas avanzadas"
 
 ### Tests ⚠️
 
-- [ ] T011 [US1] `MetricasAvanzadasRepositoryIntegrationTest` en `src/test/java/com/formula11/integration/metricas/MetricasAvanzadasRepositoryIntegrationTest.java` (`@SpringBootTest`, perfil `test`, contenedor propio con `@Container` y `@DynamicPropertySource`). Un `@BeforeEach` carga con `JdbcTemplate`:
+- [X] T011 [US1] `MetricasAvanzadasRepositoryIntegrationTest` en `src/test/java/com/formula11/integration/metricas/MetricasAvanzadasRepositoryIntegrationTest.java` (`@SpringBootTest`, perfil `test`, contenedor propio con `@Container` y `@DynamicPropertySource`). Un `@BeforeEach` carga con `JdbcTemplate`:
   - el superusuario existe; se crean 3 usuarios con cuenta, 3 jugadores y 1 oferta;
   - transacciones de prueba: 2 compras al superusuario el 2026-11-02; 1 operación P2P (COMPRA más VENTA con `oferta_id`) el 2026-11-02; 1 venta al superusuario el 2026-11-04 a las 23:30 de Buenos Aires (02:30 UTC del 5).
 
@@ -103,13 +104,13 @@ description: "Tareas para implementar las métricas avanzadas"
   - un período sin operaciones: todas las filas en cero.
 
   Borra lo que cargó al final, o usa la base propia del contenedor.
-- [ ] T012 [P] [US1] `MetricasAvanzadasServiceTest` en `src/test/java/com/formula11/unit/service/metricas/MetricasAvanzadasServiceTest.java`, con el repositorio, `SenalService` y un `Clock` fijo: `calcular(null, null, null)` pide el volumen con el período por defecto y lo pone en el resultado.
+- [X] T012 [P] [US1] `MetricasAvanzadasServiceTest` en `src/test/java/com/formula11/unit/service/metricas/MetricasAvanzadasServiceTest.java`, con el repositorio, `SenalService` y un `Clock` fijo: `calcular(null, null, null)` pide el volumen con el período por defecto y lo pone en el resultado.
 
 ### Implementation
 
-- [ ] T013 [US1] `List<VolumenPeriodo> volumen(PeriodoMetricas)` en `MetricasAvanzadasRepository`: `generate_series` de períodos, `LEFT JOIN` a las operaciones del período agrupadas con `date_trunc(:unidad, t.fecha AT TIME ZONE 'America/Argentina/Buenos_Aires')`, y `count/sum ... FILTER` por canal (research R2 y R4). La zona sale de `ClockConfig.ZONA_NEGOCIO.getId()` como parámetro.
-- [ ] T014 [US1] Usar `volumen` en `MetricasAvanzadasService.calcular`.
-- [ ] T015 [US1] Correr T011 y T012 y dejarlos en verde. Sumar al E2E (T003) un caso con una compra por HTTP: la fila de hoy tiene `superusuario.operaciones = 1`.
+- [X] T013 [US1] `List<VolumenPeriodo> volumen(PeriodoMetricas)` en `MetricasAvanzadasRepository`: `generate_series` de períodos, `LEFT JOIN` a las operaciones del período agrupadas con `date_trunc(:unidad, t.fecha AT TIME ZONE 'America/Argentina/Buenos_Aires')`, y `count/sum ... FILTER` por canal (research R2 y R4). La zona sale de `ClockConfig.ZONA_NEGOCIO.getId()` como parámetro.
+- [X] T014 [US1] Usar `volumen` en `MetricasAvanzadasService.calcular`.
+- [X] T015 [US1] Correr T011 y T012 y dejarlos en verde. Sumar al E2E (T003) un caso con una compra por HTTP: la fila de hoy tiene `superusuario.operaciones = 1`.
 
 **Checkpoint**: el MVP de la feature: volumen por canal.
 

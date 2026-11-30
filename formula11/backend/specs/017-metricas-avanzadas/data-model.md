@@ -21,7 +21,7 @@ Regla de operación: una fila de `transacciones` cuenta como operación si
 `oferta_id IS NULL OR tipo = 'COMPRA'`. El canal es P2P si `oferta_id IS NOT NULL` y
 superusuario si no.
 
-## PeriodoMetricas (record, service/metricas)
+## PeriodoMetricas (record, model/metricas)
 
 | Campo | Tipo | Regla |
 |---|---|---|
@@ -37,11 +37,11 @@ Validaciones (`IllegalArgumentException` → 400):
 
 Derivados:
 
-- `inicioInstante()`: `desde 00:00` en la zona de negocio.
-- `finInstanteExclusivo()`: `hasta + 1 día, 00:00` en la zona de negocio.
+- `inicioInstante(zona)`: `desde 00:00` en la zona dada (el repositorio pasa la de negocio).
+- `finInstanteExclusivo(zona)`: `hasta + 1 día, 00:00` en la zona dada.
 - `unidad()`: `day` o `week`, para `date_trunc` y `generate_series`.
 
-## Resultado (records, service/metricas)
+## Resultado (records, model/metricas)
 
 ```text
 MetricasAvanzadasResultado

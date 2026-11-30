@@ -34,7 +34,7 @@
 
 ## R3. Período, zona horaria y agrupación
 
-- **Decision**: Un record `PeriodoMetricas(desde, hasta, agrupacion)` en `service/metricas`,
+- **Decision**: Un record `PeriodoMetricas(desde, hasta, agrupacion)` en `model/metricas`,
   con la validación: valores por defecto (hasta = hoy y desde = hasta − 29 días, así son 30
   días con los dos extremos), `desde ≤ hasta` y un máximo de 366 días. Si algo falla,
   `IllegalArgumentException`, que `GlobalExceptionHandler` ya responde con 400. "Hoy" sale
@@ -42,6 +42,10 @@
   `[desde 00:00, hasta + 1 00:00)` en esa zona, y se agrupan con
   `date_trunc(:unidad, t.fecha AT TIME ZONE 'America/Argentina/Buenos_Aires')`.
   `agrupacion` llega como texto y se parsea sin distinguir mayúsculas (`dia` o `semana`).
+  El período y los records de las filas viven en `model/metricas` porque los usan
+  `persistence` (como parámetro y resultado de las consultas), `service` y `dto`, y
+  `ArquitecturaTest` no deja que `persistence` dependa de `service`. Los instantes reciben
+  la zona como parámetro, así el modelo no depende de `ClockConfig`.
 - **Rationale**: Las fechas de negocio del proyecto están en Buenos Aires (constitución,
   punto 9, y `ClockConfig`). Comparar por instantes usa el índice de `fecha`. `date_trunc('week')`
   de PostgreSQL empieza la semana el lunes. Parsear el texto en el service da un mensaje 400

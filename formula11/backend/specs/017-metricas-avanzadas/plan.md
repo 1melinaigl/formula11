@@ -74,18 +74,17 @@ specs/017-metricas-avanzadas/
 formula11/backend/src/main/java/com/formula11/
 ├── controller/metricas/MetricasAvanzadasController.java      (nuevo)
 ├── dto/metricas/MetricasAvanzadasResponse.java               (nuevo, records anidados)
-├── service/metricas/
+├── model/metricas/
 │   ├── PeriodoMetricas.java                                  (nuevo, record + validación)
-│   ├── MetricasAvanzadasResultado.java                       (nuevo, records del resultado)
-│   └── MetricasAvanzadasService.java                         (nuevo)
+│   └── MetricasAvanzadasResultado.java                       (nuevo, records del resultado)
+├── service/metricas/MetricasAvanzadasService.java            (nuevo)
 ├── service/senales/SenalService.java                         (modificado: aciertos(desde, hasta))
 ├── persistence/metricas/MetricasAvanzadasRepository.java     (nuevo, SQL nativo)
 └── persistence/senales/SenalRepository.java                  (modificado: findByFechaBetween)
 
 formula11/backend/src/test/java/com/formula11/
-├── unit/service/metricas/
-│   ├── PeriodoMetricasTest.java                              (nuevo)
-│   └── MetricasAvanzadasServiceTest.java                     (nuevo)
+├── unit/model/metricas/PeriodoMetricasTest.java              (nuevo)
+├── unit/service/metricas/MetricasAvanzadasServiceTest.java   (nuevo)
 ├── integration/metricas/MetricasAvanzadasRepositoryIntegrationTest.java (nuevo)
 ├── integration/metricas/RankingPortfolioIntegrationTest.java (nuevo, ranking vs PortfolioService)
 ├── integration/senales/SenalAciertosFiltradosIntegrationTest.java      (nuevo)
