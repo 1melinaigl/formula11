@@ -12,6 +12,7 @@ import com.formula11.model.mercado.Cuenta;
 import com.formula11.model.mercado.Oferta;
 import com.formula11.model.mercado.Tenencia;
 import com.formula11.model.mercado.Transaccion;
+import com.formula11.model.mercado.PrecioOperacion;
 import com.formula11.model.usuarios.Usuario;
 import com.formula11.observabilidad.MetricasNegocio;
 import com.formula11.observabilidad.TipoOperacionMercado;
@@ -138,10 +139,11 @@ public class OfertaService {
         tenenciaRepository.save(tenencias.comprador());
         tenenciaRepository.save(tenencias.vendedor());
 
-        Transaccion compra = transaccionRepository.save(Transaccion.deOferta(Transaccion.Tipo.COMPRA, partes.comprador(),
-                jugador, cantidad, oferta.getPrecioUnitario(), partes.vendedor(), fecha, oferta.getId()));
-        Transaccion venta = transaccionRepository.save(Transaccion.deOferta(Transaccion.Tipo.VENTA, partes.vendedor(),
-                jugador, cantidad, oferta.getPrecioUnitario(), partes.comprador(), fecha, oferta.getId()));
+        PrecioOperacion precio = PrecioOperacion.deOferta(oferta.getPrecioUnitario(), oferta.getId());
+        Transaccion compra = transaccionRepository.save(new Transaccion(Transaccion.Tipo.COMPRA, partes.comprador(),
+                jugador, cantidad, precio, partes.vendedor(), fecha));
+        Transaccion venta = transaccionRepository.save(new Transaccion(Transaccion.Tipo.VENTA, partes.vendedor(),
+                jugador, cantidad, precio, partes.comprador(), fecha));
         auditoriaRepository.save(new AuditoriaMercado(aceptante, compra, antesComprador,
                 snapshot(cuentas.comprador(), tenencias.comprador(), oferta), fecha));
         auditoriaRepository.save(new AuditoriaMercado(aceptante, venta, antesVendedor,

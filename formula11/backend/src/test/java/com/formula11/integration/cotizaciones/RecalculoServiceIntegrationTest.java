@@ -170,9 +170,15 @@ class RecalculoServiceIntegrationTest {
     }
 
     private static MetricaPartido metrica(Jugador jugador, LocalDate fecha, int valor) {
-        return new MetricaPartido(jugador, fecha, 90, true,
-                valor, 0, valor, 0, valor, 0, 0, 0, 0, 0,
-                0, 0, new BigDecimal("7.0").add(BigDecimal.valueOf(valor).movePointLeft(1)), "test");
+        return MetricaPartido.builder(jugador, fecha)
+                .minutos(90)
+                .titular(true)
+                .goles(valor)
+                .tiros(valor)
+                .regates(valor)
+                .rating(new BigDecimal("7.0").add(BigDecimal.valueOf(valor).movePointLeft(1)))
+                .fuente("test")
+                .build();
     }
 
     private List<Jugador> jugadoresDelSeed() {

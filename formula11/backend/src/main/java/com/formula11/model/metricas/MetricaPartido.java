@@ -42,28 +42,77 @@ public class MetricaPartido {
 
     protected MetricaPartido() {}
 
-    public MetricaPartido(Jugador jugador, LocalDate fechaPartido, Integer minutos, Boolean titular,
-                          int goles, int asistencias, int tiros, int pasesClave, int regates,
-                          int entradas, int intercepciones, int amarillas, int rojas, int atajadas,
-                          int golesRecibidos, int vallaInvicta, BigDecimal rating, String fuente) {
-        this.jugador = jugador;
-        this.fechaPartido = fechaPartido;
-        this.minutos = minutos;
-        this.titular = titular;
-        this.goles = goles;
-        this.asistencias = asistencias;
-        this.tiros = tiros;
-        this.pasesClave = pasesClave;
-        this.regates = regates;
-        this.entradas = entradas;
-        this.intercepciones = intercepciones;
-        this.amarillas = amarillas;
-        this.rojas = rojas;
-        this.atajadas = atajadas;
-        this.golesRecibidos = golesRecibidos;
-        this.vallaInvicta = vallaInvicta;
-        this.rating = rating;
-        this.fuente = fuente;
+    private MetricaPartido(Builder builder) {
+        this.jugador = builder.jugador;
+        this.fechaPartido = builder.fechaPartido;
+        this.minutos = builder.minutos;
+        this.titular = builder.titular;
+        this.goles = builder.goles;
+        this.asistencias = builder.asistencias;
+        this.tiros = builder.tiros;
+        this.pasesClave = builder.pasesClave;
+        this.regates = builder.regates;
+        this.entradas = builder.entradas;
+        this.intercepciones = builder.intercepciones;
+        this.amarillas = builder.amarillas;
+        this.rojas = builder.rojas;
+        this.atajadas = builder.atajadas;
+        this.golesRecibidos = builder.golesRecibidos;
+        this.vallaInvicta = builder.vallaInvicta;
+        this.rating = builder.rating;
+        this.fuente = builder.fuente;
+    }
+
+    /** Arma la métrica de un jugador en un partido; las estadísticas que no se indiquen quedan en cero. */
+    public static Builder builder(Jugador jugador, LocalDate fechaPartido) {
+        return new Builder(jugador, fechaPartido);
+    }
+
+    public static final class Builder {
+        private final Jugador jugador;
+        private final LocalDate fechaPartido;
+        private Integer minutos;
+        private Boolean titular;
+        private int goles;
+        private int asistencias;
+        private int tiros;
+        private int pasesClave;
+        private int regates;
+        private int entradas;
+        private int intercepciones;
+        private int amarillas;
+        private int rojas;
+        private int atajadas;
+        private int golesRecibidos;
+        private int vallaInvicta;
+        private BigDecimal rating;
+        private String fuente;
+
+        private Builder(Jugador jugador, LocalDate fechaPartido) {
+            this.jugador = jugador;
+            this.fechaPartido = fechaPartido;
+        }
+
+        public Builder minutos(Integer minutos) { this.minutos = minutos; return this; }
+        public Builder titular(Boolean titular) { this.titular = titular; return this; }
+        public Builder goles(int goles) { this.goles = goles; return this; }
+        public Builder asistencias(int asistencias) { this.asistencias = asistencias; return this; }
+        public Builder tiros(int tiros) { this.tiros = tiros; return this; }
+        public Builder pasesClave(int pasesClave) { this.pasesClave = pasesClave; return this; }
+        public Builder regates(int regates) { this.regates = regates; return this; }
+        public Builder entradas(int entradas) { this.entradas = entradas; return this; }
+        public Builder intercepciones(int intercepciones) { this.intercepciones = intercepciones; return this; }
+        public Builder amarillas(int amarillas) { this.amarillas = amarillas; return this; }
+        public Builder rojas(int rojas) { this.rojas = rojas; return this; }
+        public Builder atajadas(int atajadas) { this.atajadas = atajadas; return this; }
+        public Builder golesRecibidos(int golesRecibidos) { this.golesRecibidos = golesRecibidos; return this; }
+        public Builder vallaInvicta(int vallaInvicta) { this.vallaInvicta = vallaInvicta; return this; }
+        public Builder rating(BigDecimal rating) { this.rating = rating; return this; }
+        public Builder fuente(String fuente) { this.fuente = fuente; return this; }
+
+        public MetricaPartido build() {
+            return new MetricaPartido(this);
+        }
     }
 
     public Long getId() { return id; }

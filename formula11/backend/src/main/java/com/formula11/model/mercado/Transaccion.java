@@ -27,24 +27,16 @@ public class Transaccion {
     /** Oferta P2P que originó la operación (feature 019); null en las operaciones con el superusuario. */
     @Column(name = "oferta_id") private Long ofertaId;
     protected Transaccion() { }
-    public Transaccion(Tipo tipo, Usuario usuario, Jugador jugador, int cantidad, BigDecimal precioUnitario,
-                       Usuario contraparte, Instant fecha, String estrategia, Integer versionCotizacion) {
-        this(tipo, usuario, jugador, cantidad, precioUnitario, contraparte, fecha, estrategia, versionCotizacion, null);
-    }
-    /** Operación P2P: al precio de la oferta, sin estrategia ni versión de cotización. */
-    public static Transaccion deOferta(Tipo tipo, Usuario usuario, Jugador jugador, int cantidad, BigDecimal precioUnitario,
-                                       Usuario contraparte, Instant fecha, Long ofertaId) {
-        DatoInvalidoException.requerido(ofertaId, "La oferta de la transacción es obligatoria");
-        return new Transaccion(tipo, usuario, jugador, cantidad, precioUnitario, contraparte, fecha, null, null, ofertaId);
-    }
-    private Transaccion(Tipo tipo, Usuario usuario, Jugador jugador, int cantidad, BigDecimal precioUnitario,
-                        Usuario contraparte, Instant fecha, String estrategia, Integer versionCotizacion, Long ofertaId) {
-        if (tipo == null || usuario == null || jugador == null || contraparte == null || fecha == null) throw new DatoInvalidoException("La transacción está incompleta");
+    /** El precio indica también su origen: la cotización vigente o una oferta P2P (ver {@link PrecioOperacion}). */
+    public Transaccion(Tipo tipo, Usuario usuario, Jugador jugador, int cantidad, PrecioOperacion precio,
+                       Usuario contraparte, Instant fecha) {
+        if (tipo == null || usuario == null || jugador == null || contraparte == null || fecha == null || precio == null) throw new DatoInvalidoException("La transacción está incompleta");
         if (cantidad <= 0) throw new DatoInvalidoException("La cantidad debe ser positiva");
         this.tipo = tipo; this.usuario = usuario; this.jugador = jugador; this.cantidad = cantidad;
-        this.precioUnitario = dinero(precioUnitario); this.total = dinero(this.precioUnitario.multiply(BigDecimal.valueOf(cantidad)));
-        this.contraparte = contraparte; this.fecha = fecha; this.estrategia = estrategia; this.versionCotizacion = versionCotizacion;
-        this.ofertaId = ofertaId;
+        this.precioUnitario = dinero(precio.precioUnitario()); this.total = dinero(this.precioUnitario.multiply(BigDecimal.valueOf(cantidad)));
+        this.contraparte = contraparte; this.fecha = fecha;
+        this.estrategia = precio.estrategia(); this.versionCotizacion = precio.versionCotizacion();
+        this.ofertaId = precio.ofertaId();
     }
     private static BigDecimal dinero(BigDecimal valor) {
         if (valor == null || valor.signum() < 0) throw new DatoInvalidoException("El importe no puede ser negativo");

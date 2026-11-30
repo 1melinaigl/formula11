@@ -87,10 +87,24 @@ public class GuardadoPartidoService {
     }
 
     private void guardarMetrica(Jugador jugador, MatchCentreParser.Jugador datos, PartidoExterno externo) {
-        MetricaPartido metrica = new MetricaPartido(jugador, externo.getFechaPartido(), datos.minutos(), datos.titular(),
-                datos.goles(), datos.asistencias(), datos.tiros(), datos.pasesClave(), datos.regates(),
-                datos.entradas(), datos.intercepciones(), datos.amarillas(), datos.rojas(), datos.atajadas(),
-                datos.golesRecibidos(), datos.vallaInvicta(), datos.rating(), FUENTE);
+        MetricaPartido metrica = MetricaPartido.builder(jugador, externo.getFechaPartido())
+                .minutos(datos.minutos())
+                .titular(datos.titular())
+                .goles(datos.goles())
+                .asistencias(datos.asistencias())
+                .tiros(datos.tiros())
+                .pasesClave(datos.pasesClave())
+                .regates(datos.regates())
+                .entradas(datos.entradas())
+                .intercepciones(datos.intercepciones())
+                .amarillas(datos.amarillas())
+                .rojas(datos.rojas())
+                .atajadas(datos.atajadas())
+                .golesRecibidos(datos.golesRecibidos())
+                .vallaInvicta(datos.vallaInvicta())
+                .rating(datos.rating())
+                .fuente(FUENTE)
+                .build();
         metrica.asociarPartidoExterno(externo);
         metricaRepository.save(metrica);
     }

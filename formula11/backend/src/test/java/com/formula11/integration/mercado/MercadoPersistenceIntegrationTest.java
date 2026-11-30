@@ -24,6 +24,7 @@ import com.formula11.model.jugadores.Liga;
 import com.formula11.model.mercado.Cuenta;
 import com.formula11.model.mercado.Tenencia;
 import com.formula11.model.mercado.Transaccion;
+import com.formula11.model.mercado.PrecioOperacion;
 import com.formula11.model.usuarios.Rol;
 import com.formula11.model.usuarios.Usuario;
 
@@ -107,7 +108,7 @@ class MercadoPersistenceIntegrationTest {
         Jugador jugador = jugadores.saveAndFlush(new Jugador("Auditable", "Equipo", Liga.LA_LIGA, "DEL"));
         Usuario superusuario = usuarios.findByRol(Rol.SUPERUSUARIO).orElseThrow();
         Transaccion transaccion = new Transaccion(Transaccion.Tipo.COMPRA, usuario, jugador, 2,
-                BigDecimal.ONE, superusuario, java.time.Instant.now(), null, null);
+                PrecioOperacion.deCotizacion(BigDecimal.ONE, null, null), superusuario, java.time.Instant.now());
         transaccionRepository.saveAndFlush(transaccion);
         AuditoriaMercado auditoria = auditoriaRepository.save(new AuditoriaMercado(
                 usuario, transaccion, antes, despues, java.time.Instant.now()));
