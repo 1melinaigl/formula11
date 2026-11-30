@@ -39,8 +39,11 @@ class PeriodoMetricasTest {
 
     @Test
     void desdePosteriorAHastaEsInvalido() {
+        LocalDate desde = LocalDate.of(2026, 12, 1);
+        LocalDate hasta = LocalDate.of(2026, 11, 1);
+
         IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
-                () -> PeriodoMetricas.de(LocalDate.of(2026, 12, 1), LocalDate.of(2026, 11, 1), null, HOY));
+                () -> PeriodoMetricas.de(desde, hasta, null, HOY));
 
         assertEquals("La fecha desde no puede ser posterior a hasta", error.getMessage());
     }
@@ -48,10 +51,12 @@ class PeriodoMetricasTest {
     @Test
     void elPeriodoPuedeTenerHasta366Dias() {
         LocalDate desde = LocalDate.of(2025, 11, 30);
+        LocalDate hasta = LocalDate.of(2026, 11, 30);
+        LocalDate unDiaDeMas = desde.minusDays(1);
 
-        assertEquals(desde, PeriodoMetricas.de(desde, LocalDate.of(2026, 11, 30), null, HOY).desde());
+        assertEquals(desde, PeriodoMetricas.de(desde, hasta, null, HOY).desde());
         IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
-                () -> PeriodoMetricas.de(desde.minusDays(1), LocalDate.of(2026, 11, 30), null, HOY));
+                () -> PeriodoMetricas.de(unDiaDeMas, hasta, null, HOY));
         assertEquals("El período no puede superar los 366 días", error.getMessage());
     }
 
