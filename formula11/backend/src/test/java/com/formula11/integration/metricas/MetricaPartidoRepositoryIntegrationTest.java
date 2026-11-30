@@ -69,7 +69,15 @@ class MetricaPartidoRepositoryIntegrationTest {
     }
 
     private static MetricaPartido metrica(Jugador jugador, LocalDate fecha) {
-        return new MetricaPartido(jugador, fecha, 90, true, 1, 0, 2, 1, 0,
-                0, 0, 0, 0, 0, 0, 1, BigDecimal.valueOf(8), "test");
+        return MetricaPartido.builder(jugador, fecha)
+                .minutos(90)
+                .titular(true)
+                .goles(1)
+                .tiros(2)
+                .pasesClave(1)
+                .vallaInvicta(1)
+                .rating(BigDecimal.valueOf(8))
+                .fuente("test")
+                .build();
     }
 }
