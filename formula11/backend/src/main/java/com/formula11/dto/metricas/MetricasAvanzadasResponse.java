@@ -7,7 +7,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
-/** Esquema {@code MetricasAvanzadasResponse} (017). Contrato en specs/017-metricas-avanzadas/contracts. */
+/** Esquema {@code MetricasAvanzadasResponse}. */
 public record MetricasAvanzadasResponse(Periodo periodo, List<Volumen> volumen,
                                         List<JugadorNegociado> jugadoresMasNegociados,
                                         List<Variacion> mayoresSubas, List<Variacion> mayoresBajas,

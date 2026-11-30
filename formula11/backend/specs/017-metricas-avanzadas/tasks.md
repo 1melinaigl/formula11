@@ -124,7 +124,7 @@ description: "Tareas para implementar las métricas avanzadas"
 
 ### Tests ⚠️
 
-- [ ] T016 [US2] Sumar a `MetricasAvanzadasRepositoryIntegrationTest` (clase nueva de esta feature):
+- [X] T016 [US2] Sumar a `MetricasAvanzadasRepositoryIntegrationTest` (clase nueva de esta feature):
   - negociados: el jugador de la P2P cuenta sus tokens una vez; el orden es por tokens y después por monto; se ven `operaciones` y `monto`; con 12 jugadores operados devuelve 10;
   - variaciones: cotizaciones de la estrategia activa el 2026-10-26 y el 2026-11-02 para tres jugadores (+25 %, −10 %, sin cambio) y una cotización de otra estrategia que no tiene que contar.
     - Del 2026-10-28 al 2026-11-05: subas = [+25 %] y bajas = [−10 %], con precio inicial y final.
@@ -133,10 +133,10 @@ description: "Tareas para implementar las métricas avanzadas"
 
 ### Implementation
 
-- [ ] T017 [US2] `List<JugadorNegociado> jugadoresMasNegociados(PeriodoMetricas)` en `MetricasAvanzadasRepository`: `GROUP BY` jugador con la regla de operación, `ORDER BY tokens DESC, monto DESC, j.id LIMIT 10`.
-- [ ] T018 [US2] `List<VariacionCotizacion> variaciones(PeriodoMetricas, boolean subas)` en `MetricasAvanzadasRepository`, con la consulta de research R5. Sin estrategia activa, devuelve una lista vacía.
-- [ ] T019 [US2] Usar los tres en `MetricasAvanzadasService.calcular` y sumar a `MetricasAvanzadasServiceTest` que se piden y se ubican bien.
-- [ ] T020 [US2] Correr T016 y T019 y dejarlos en verde.
+- [X] T017 [US2] `List<JugadorNegociado> jugadoresMasNegociados(PeriodoMetricas)` en `MetricasAvanzadasRepository`: `GROUP BY` jugador con la regla de operación, `ORDER BY tokens DESC, monto DESC, j.id LIMIT 10`.
+- [X] T018 [US2] `List<VariacionCotizacion> variaciones(PeriodoMetricas, boolean subas)` en `MetricasAvanzadasRepository`, con la consulta de research R5. Sin estrategia activa, devuelve una lista vacía.
+- [X] T019 [US2] Usar los tres en `MetricasAvanzadasService.calcular` y sumar a `MetricasAvanzadasServiceTest` que se piden y se ubican bien.
+- [X] T020 [US2] Correr T016 y T019 y dejarlos en verde.
 
 ---
 
@@ -148,7 +148,7 @@ description: "Tareas para implementar las métricas avanzadas"
 
 ### Tests ⚠️
 
-- [ ] T021 [US3] Sumar a `MetricasAvanzadasRepositoryIntegrationTest`:
+- [X] T021 [US3] Sumar a `MetricasAvanzadasRepositoryIntegrationTest`:
   - activos: con los datos del `@BeforeEach`, los dos lados de la P2P y el comprador al superusuario cuentan una vez cada uno; un usuario sin operaciones en el período no cuenta; el superusuario no cuenta; `registrados` es la cantidad de usuarios con rol `USUARIO`.
   - ranking:
     - tenencias de dos usuarios valuadas con la última cotización de la estrategia activa en o antes de hoy;
@@ -156,14 +156,14 @@ description: "Tareas para implementar las métricas avanzadas"
     - el orden es por `valorTotal = saldo + valorTenencias`;
     - el superusuario no aparece;
     - con 12 usuarios devuelve 10, con `posicion` de 1 a 10.
-- [ ] T022 [US3] `RankingPortfolioIntegrationTest` en `src/test/java/com/formula11/integration/metricas/RankingPortfolioIntegrationTest.java` (contenedor propio): para dos usuarios con tenencias reales, `valorTenencias` y `saldo` del ranking coinciden con `PortfolioService.portfolio(...)` (riesgo de redondeo del plan).
+- [X] T022 [US3] `RankingPortfolioIntegrationTest` en `src/test/java/com/formula11/integration/metricas/RankingPortfolioIntegrationTest.java` (contenedor propio): para dos usuarios con tenencias reales, `valorTenencias` y `saldo` del ranking coinciden con `PortfolioService.portfolio(...)` (riesgo de redondeo del plan).
 
 ### Implementation
 
-- [ ] T023 [US3] `UsuariosActivos usuariosActivos(PeriodoMetricas)` en `MetricasAvanzadasRepository`: `count(DISTINCT t.usuario_id)` unido a `usuarios` con `rol = 'USUARIO'` en el período, y `count(*)` de usuarios con `rol = 'USUARIO'`, en una consulta.
-- [ ] T024 [US3] `List<PortfolioRanking> rankingPortfolios(LocalDate hoy)` en `MetricasAvanzadasRepository`, con la consulta de research R6: `DISTINCT ON` para el precio vigente, `round(cantidad * coalesce(precio, 1), 4)` por posición, `LIMIT 10` y `posicion` con `row_number()`.
-- [ ] T025 [US3] Usarlos en `MetricasAvanzadasService.calcular`. El ranking va con el hoy del `Clock` y no depende del período. Sumar el caso a `MetricasAvanzadasServiceTest`.
-- [ ] T026 [US3] Correr T021, T022 y T025 y dejarlos en verde.
+- [X] T023 [US3] `UsuariosActivos usuariosActivos(PeriodoMetricas)` en `MetricasAvanzadasRepository`: `count(DISTINCT t.usuario_id)` unido a `usuarios` con `rol = 'USUARIO'` en el período, y `count(*)` de usuarios con `rol = 'USUARIO'`, en una consulta.
+- [X] T024 [US3] `List<PortfolioRanking> rankingPortfolios(LocalDate hoy)` en `MetricasAvanzadasRepository`, con la consulta de research R6: `DISTINCT ON` para el precio vigente, `round(cantidad * coalesce(precio, 1), 4)` por posición, `LIMIT 10` y `posicion` con `row_number()`.
+- [X] T025 [US3] Usarlos en `MetricasAvanzadasService.calcular`. El ranking va con el hoy del `Clock` y no depende del período. Sumar el caso a `MetricasAvanzadasServiceTest`.
+- [X] T026 [US3] Correr T021, T022 y T025 y dejarlos en verde.
 
 ---
 
@@ -175,17 +175,17 @@ description: "Tareas para implementar las métricas avanzadas"
 
 ### Tests ⚠️
 
-- [ ] T027 [US4] `SenalAciertosFiltradosIntegrationTest` en `src/test/java/com/formula11/integration/senales/SenalAciertosFiltradosIntegrationTest.java` (contenedor propio). Carga señales en dos semanas, con cotizaciones de esa semana y de la siguiente para la estrategia de las señales, y verifica:
+- [X] T027 [US4] `SenalAciertosFiltradosIntegrationTest` en `src/test/java/com/formula11/integration/senales/SenalAciertosFiltradosIntegrationTest.java` (contenedor propio). Carga señales en dos semanas, con cotizaciones de esa semana y de la siguiente para la estrategia de las señales, y verifica:
   - `aciertos(desde, hasta)` con un período que cubre una semana mide solo esa;
   - `aciertos(null, null)` es igual a `aciertos()` (SC-004).
-- [ ] T028 [P] [US4] Sumar a `MetricasAvanzadasServiceTest`: con un `MedidorAciertos.Resultado` armado a mano (dos semanas medidas), `aciertosSenales` trae la tasa, la diferencia y `senalesEvaluadas` igual a la suma de las semanas. Sin semanas, todo en 0.
+- [X] T028 [P] [US4] Sumar a `MetricasAvanzadasServiceTest`: con un `MedidorAciertos.Resultado` armado a mano (dos semanas medidas), `aciertosSenales` trae la tasa, la diferencia y `senalesEvaluadas` igual a la suma de las semanas. Sin semanas, todo en 0.
 
 ### Implementation
 
-- [ ] T029 [US4] En `src/main/java/com/formula11/persistence/senales/SenalRepository.java`, agregar `List<Senal> findByFechaBetween(LocalDate desde, LocalDate hasta);`.
-- [ ] T030 [US4] En `src/main/java/com/formula11/service/senales/SenalService.java`, agregar `aciertos(LocalDate desde, LocalDate hasta)`: usa `findByFechaBetween`, o `findAll` si los dos son `null`, y mantiene el resto del cálculo. `aciertos()` pasa a llamar a `aciertos(null, null)`.
-- [ ] T031 [US4] Usar `senalService.aciertos(periodo.desde(), periodo.hasta())` en `MetricasAvanzadasService.calcular`.
-- [ ] T032 [US4] Correr T027 y T028, y los tests existentes de señales (`SenalIntegrationTest`, `SenalE2ETest` y los unit de `SenalService`), y dejarlos en verde.
+- [X] T029 [US4] En `src/main/java/com/formula11/persistence/senales/SenalRepository.java`, agregar `List<Senal> findByFechaBetween(LocalDate desde, LocalDate hasta);`.
+- [X] T030 [US4] En `src/main/java/com/formula11/service/senales/SenalService.java`, agregar `aciertos(LocalDate desde, LocalDate hasta)`: usa `findByFechaBetween`, o `findAll` si los dos son `null`, y mantiene el resto del cálculo. `aciertos()` pasa a llamar a `aciertos(null, null)`.
+- [X] T031 [US4] Usar `senalService.aciertos(periodo.desde(), periodo.hasta())` en `MetricasAvanzadasService.calcular`.
+- [X] T032 [US4] Correr T027 y T028, y los tests existentes de señales (`SenalIntegrationTest`, `SenalE2ETest` y los unit de `SenalService`), y dejarlos en verde.
 
 **Checkpoint**: el tablero completo.
 
@@ -193,11 +193,18 @@ description: "Tareas para implementar las métricas avanzadas"
 
 ## Phase 7: Polish & Cross-Cutting Concerns
 
-- [ ] T033 Correr `mvn verify` completo y compararlo con el baseline de T001 (SC-005).
-- [ ] T034 [P] En `postman/formula11-registro-catalogo.json`, agregar "Metricas avanzadas (superusuario)" con `desde`, `hasta` y `agrupacion` como query, siguiendo la convención de la colección.
-- [ ] T035 [P] En `README.md`, sumar a "Observabilidad" un párrafo sobre `GET /api/metricas/avanzadas`: qué bloques trae y que es solo para el superusuario.
-- [ ] T036 Seguir [quickstart.md](quickstart.md) con el perfil `local` contra un Postgres descartable (incluida una operación P2P real) y anotar el resultado debajo de esta tarea.
-- [ ] T037 Preparar la descripción del PR contra `dev` con la línea de "Release notes" del [plan.md](plan.md).
+- [X] T033 Correr `mvn verify` completo y compararlo con el baseline de T001 (SC-005).
+  - 2026-11-30: 494 tests, 0 fallas, 0 errores (459 del baseline + 35 nuevos de la 017).
+- [X] T034 [P] En `postman/formula11-registro-catalogo.json`, agregar "Metricas avanzadas (superusuario)" con `desde`, `hasta` y `agrupacion` como query, siguiendo la convención de la colección.
+- [X] T035 [P] En `README.md`, sumar a "Observabilidad" un párrafo sobre `GET /api/metricas/avanzadas`: qué bloques trae y que es solo para el superusuario.
+- [X] T036 Seguir [quickstart.md](quickstart.md) con el perfil `local` contra un Postgres descartable (incluida una operación P2P real) y anotar el resultado debajo de esta tarea.
+  - 2026-11-30: demo1 publicó una venta y demo2 la aceptó; además, demo1 compró al superusuario.
+    - En el día de hoy: `superusuario.operaciones` = 1 y `p2p.operaciones` = 1. La operación P2P contó una vez, aunque dejó dos transacciones.
+    - El jugador apareció en `jugadoresMasNegociados` y hubo 2 usuarios activos de 4 registrados.
+    - El `valorTotal` de demo1 en el ranking (100.0000) coincidió con el saldo más las tenencias de su portfolio.
+    - Con `agrupacion=semana`, las filas arrancaron en lunes.
+    - Con el token de demo1 dio 403, y con el período invertido y con `agrupacion=mes`, 400.
+- [X] T037 Preparar la descripción del PR contra `dev` con la línea de "Release notes" del [plan.md](plan.md).
 
 ---
 

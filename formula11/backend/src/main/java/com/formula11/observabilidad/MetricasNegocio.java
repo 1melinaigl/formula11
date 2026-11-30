@@ -63,12 +63,10 @@ public class MetricasNegocio {
         }
     }
 
-    /** Empieza a medir un recálculo; se cierra con {@link #registrarRecalculo}. */
     public Timer.Sample iniciarMedicion() {
         return Timer.start(registry);
     }
 
-    /** Cierra la medición de un recálculo con su resultado ({@code ok} o {@code error}). */
     public void registrarRecalculo(Timer.Sample muestra, boolean ok) {
         if (muestra == null) {
             return;

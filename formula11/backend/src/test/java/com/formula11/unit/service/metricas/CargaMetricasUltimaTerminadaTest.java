@@ -28,7 +28,6 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-/** 016: la última carga terminada, que usa el health indicator de la carga de métricas. */
 class CargaMetricasUltimaTerminadaTest {
     private EjecucionMetricasRepository ejecuciones;
     private CargaMetricasService service;

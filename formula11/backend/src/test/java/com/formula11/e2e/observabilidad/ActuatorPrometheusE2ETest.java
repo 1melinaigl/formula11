@@ -34,7 +34,6 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-/** Las métricas de negocio en el formato de Prometheus, de punta a punta por HTTP. */
 @SpringBootTest
 @AutoConfigureMockMvc
 @AutoConfigureObservability(tracing = false)
