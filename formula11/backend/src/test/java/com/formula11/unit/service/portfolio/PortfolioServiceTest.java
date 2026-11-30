@@ -36,6 +36,7 @@ import com.formula11.model.mercado.AuditoriaMercado;
 import com.formula11.model.mercado.Cuenta;
 import com.formula11.model.mercado.Tenencia;
 import com.formula11.model.mercado.Transaccion;
+import com.formula11.model.mercado.PrecioOperacion;
 import com.formula11.model.usuarios.Rol;
 import com.formula11.model.usuarios.Usuario;
 
@@ -124,14 +125,14 @@ class PortfolioServiceTest {
         Instant compra = Instant.parse("2026-10-25T23:30:00Z");
         Instant venta = Instant.parse("2026-10-26T00:30:00Z");
         Transaccion compraTransaccion = new Transaccion(
-                Transaccion.Tipo.COMPRA, usuario, jugador, 2, new BigDecimal("2.0000"),
-                contraparte, compra, "activa", 1);
+                Transaccion.Tipo.COMPRA, usuario, jugador, 2, PrecioOperacion.deCotizacion(new BigDecimal("2.0000"), "activa", 1),
+                contraparte, compra);
         Transaccion ventaTransaccion = new Transaccion(
-                Transaccion.Tipo.VENTA, usuario, jugador, 1, new BigDecimal("3.0000"),
-                contraparte, venta, "activa", 1);
+                Transaccion.Tipo.VENTA, usuario, jugador, 1, PrecioOperacion.deCotizacion(new BigDecimal("3.0000"), "activa", 1),
+                contraparte, venta);
         Transaccion segundaCompra = new Transaccion(
-                Transaccion.Tipo.COMPRA, usuario, segundoJugador, 1, new BigDecimal("5.0000"),
-                contraparte, venta, "activa", 1);
+                Transaccion.Tipo.COMPRA, usuario, segundoJugador, 1, PrecioOperacion.deCotizacion(new BigDecimal("5.0000"), "activa", 1),
+                contraparte, venta);
         when(transacciones.findFirstFechaByUsuarioId(1L)).thenReturn(Optional.of(compra));
         when(transacciones.findByUsuarioIdOrderByFechaAscIdAsc(1L))
                 .thenReturn(List.of(compraTransaccion, ventaTransaccion, segundaCompra));
@@ -176,8 +177,8 @@ class PortfolioServiceTest {
     void filtraEnBaseOrdenaYCompletaSaldoDesdeUnaConsultaDeAuditoria() {
         Usuario contraparte = new Usuario("Super", "super-history@example.com", "hash", ahora);
         Transaccion transaccion = new Transaccion(
-                Transaccion.Tipo.COMPRA, usuario, jugador, 2, new BigDecimal("2.0000"),
-                contraparte, ahora, "activa", 1);
+                Transaccion.Tipo.COMPRA, usuario, jugador, 2, PrecioOperacion.deCotizacion(new BigDecimal("2.0000"), "activa", 1),
+                contraparte, ahora);
         ReflectionTestUtils.setField(transaccion, "id", 7L);
         var auditoria = new AuditoriaMercado(
                 usuario, transaccion, "{\"saldoUsuario\":100.0000}",
@@ -213,8 +214,8 @@ class PortfolioServiceTest {
     void auditoriaFaltanteEsErrorExplicito() {
         Usuario contraparte = new Usuario("Super", "super-history-missing@example.com", "hash", ahora);
         Transaccion transaccion = new Transaccion(
-                Transaccion.Tipo.COMPRA, usuario, jugador, 1, BigDecimal.ONE,
-                contraparte, ahora, null, null);
+                Transaccion.Tipo.COMPRA, usuario, jugador, 1, PrecioOperacion.deCotizacion(BigDecimal.ONE, null, null),
+                contraparte, ahora);
         ReflectionTestUtils.setField(transaccion, "id", 8L);
         when(transacciones.buscarHistorial(anyLong(), isNull(), isNull(), any(Pageable.class)))
                 .thenReturn(new PageImpl<>(List.of(transaccion)));

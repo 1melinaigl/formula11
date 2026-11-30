@@ -5,6 +5,7 @@ import com.formula11.model.jugadores.Jugador;
 import com.formula11.model.jugadores.Liga;
 import com.formula11.model.usuarios.Rol;
 import com.formula11.model.mercado.Transaccion;
+import com.formula11.model.mercado.PrecioOperacion;
 import com.formula11.model.usuarios.Usuario;
 import com.formula11.persistence.mercado.CuentaRepository;
 import com.formula11.persistence.jugadores.JugadorRepository;
@@ -93,8 +94,8 @@ class PortfolioEvolucionE2ETest {
                 new Jugador("Messi", "Inter Miami", Liga.LA_LIGA, "Delantero"));
         cuentas.saveAndFlush(new Cuenta(usuario, new BigDecimal("100")));
         transacciones.saveAndFlush(new Transaccion(
-                Transaccion.Tipo.COMPRA, usuario, jugador, 2, new BigDecimal("2.0000"),
-                contraparte, Instant.parse("2026-10-25T23:30:00Z"), "activa", 1));
+                Transaccion.Tipo.COMPRA, usuario, jugador, 2, PrecioOperacion.deCotizacion(new BigDecimal("2.0000"), "activa", 1),
+                contraparte, Instant.parse("2026-10-25T23:30:00Z")));
 
         mockMvc.perform(get("/api/usuarios/" + usuario.getId() + "/portfolio/evolucion")
                         .param("desde", "2026-10-26")

@@ -27,6 +27,7 @@ import com.formula11.model.mercado.AuditoriaMercado;
 import com.formula11.model.mercado.Cuenta;
 import com.formula11.model.mercado.Tenencia;
 import com.formula11.model.mercado.Transaccion;
+import com.formula11.model.mercado.PrecioOperacion;
 import com.formula11.model.usuarios.Rol;
 import com.formula11.model.usuarios.Usuario;
 
@@ -143,9 +144,10 @@ public class MercadoService {
     /** Registra la transacción y su auditoría con el estado anterior y el posterior a la operación. */
     private ResultadoOperacion confirmar(Transaccion.Tipo tipo, Operacion operacion, Tenencia tenencia, String antes) {
         CotizacionVigentePort.CotizacionVigente cotizacion = operacion.cotizacion();
+        PrecioOperacion precio = PrecioOperacion.deCotizacion(cotizacion.precio(), cotizacion.estrategia(), cotizacion.version());
         Transaccion transaccion = transaccionRepository.save(new Transaccion(
-                tipo, operacion.usuario(), operacion.jugador(), operacion.cantidad(), cotizacion.precio(),
-                operacion.superusuario(), operacion.fecha(), cotizacion.estrategia(), cotizacion.version()));
+                tipo, operacion.usuario(), operacion.jugador(), operacion.cantidad(), precio,
+                operacion.superusuario(), operacion.fecha()));
         String despues = snapshot(operacion.cuenta(), tenencia, operacion.stock());
         auditoriaRepository.save(new AuditoriaMercado(operacion.usuario(), transaccion, antes, despues, operacion.fecha()));
         log.info("mercado_operacion_confirmada tipo={} usuarioId={} jugadorId={} cantidad={} correlationId={}",

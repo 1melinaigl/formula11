@@ -4,6 +4,7 @@ import com.formula11.model.mercado.AuditoriaMercado;
 import com.formula11.model.jugadores.Jugador;
 import com.formula11.model.jugadores.Liga;
 import com.formula11.model.mercado.Transaccion;
+import com.formula11.model.mercado.PrecioOperacion;
 import com.formula11.model.usuarios.Usuario;
 import com.formula11.persistence.mercado.AuditoriaMercadoRepository;
 import com.formula11.persistence.jugadores.JugadorRepository;
@@ -125,8 +126,8 @@ class PortfolioHistorialE2ETest {
     private void guardarOperacion(Usuario usuario, Usuario contraparte, Jugador jugador,
                                   Transaccion.Tipo tipo, Instant fecha, String saldo) {
         Transaccion transaccion = transacciones.saveAndFlush(new Transaccion(
-                tipo, usuario, jugador, 1, BigDecimal.ONE, contraparte,
-                fecha, "activa", 1));
+                tipo, usuario, jugador, 1, PrecioOperacion.deCotizacion(BigDecimal.ONE, "activa", 1), contraparte,
+                fecha));
         auditorias.save(new AuditoriaMercado(
                 usuario, transaccion, "{\"saldoUsuario\":100}",
                 "{\"saldoUsuario\":" + saldo + "}", fecha));

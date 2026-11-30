@@ -3,6 +3,7 @@ package com.formula11.unit.observabilidad;
 import com.formula11.model.jugadores.Jugador;
 import com.formula11.model.jugadores.Liga;
 import com.formula11.model.mercado.Transaccion;
+import com.formula11.model.mercado.PrecioOperacion;
 import com.formula11.model.usuarios.Usuario;
 import com.formula11.observabilidad.MetricasNegocio;
 import com.formula11.observabilidad.MetricasNegocioAspect;
@@ -97,8 +98,8 @@ class MetricasNegocioAspectTest {
     private static ResultadoOperacion resultado(Transaccion.Tipo tipo) {
         Usuario usuario = new Usuario("Ana", "ana@example.com", "hash");
         Jugador jugador = new Jugador("Messi", "Inter Miami", Liga.LA_LIGA, "DEL");
-        Transaccion transaccion = new Transaccion(tipo, usuario, jugador, 1, BigDecimal.ONE,
-                new Usuario("Super", "super@example.com", "hash"), Instant.parse("2026-11-26T12:00:00Z"), null, null);
+        Transaccion transaccion = new Transaccion(tipo, usuario, jugador, 1, PrecioOperacion.deCotizacion(BigDecimal.ONE, null, null),
+                new Usuario("Super", "super@example.com", "hash"), Instant.parse("2026-11-26T12:00:00Z"));
         return new ResultadoOperacion(transaccion, BigDecimal.TEN);
     }
 }
