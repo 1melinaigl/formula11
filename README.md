@@ -87,3 +87,25 @@ docker compose -f formula11\backend\docker\prometheus\docker-compose.yml up -d
 ```
 
 Se abre en `http://localhost:9090`. El token vence en una hora: se reemplaza el archivo y Prometheus lo toma en la lectura siguiente. El archivo `token` no se versiona.
+
+### Grafana local
+
+El mismo Compose levanta Grafana con un dashboard de Formula11 provisionado desde
+`formula11/backend/docker/prometheus/grafana/`; no hace falta importar nada desde la
+UI. Con el backend disponible y el token vigente preparado como arriba, ejecutar:
+
+```powershell
+docker compose -f formula11\backend\docker\prometheus\docker-compose.yml up -d
+```
+
+Abrir [http://localhost:3000](http://localhost:3000). El acceso anónimo es de solo
+lectura (`Viewer`). El datasource provisionado tiene el UID fijo
+`formula11-prometheus`, usado por todos los paneles. La interfaz queda enlazada solo
+a `127.0.0.1`; no es una configuración para despliegue productivo.
+
+Para administrar Grafana, usar los valores por defecto documentados por la imagen
+`grafana/grafana:11.2.0` (`admin` / `admin`) o definir `GF_SECURITY_ADMIN_USER` y
+`GF_SECURITY_ADMIN_PASSWORD` en el entorno local antes de levantar el Compose. No
+versionar credenciales. Grafana no persiste datos en un volumen: el datasource y el
+dashboard se recrean desde provisioning al reiniciar. Las métricas se generan usando
+la aplicación; no hace falta cargar datos de partidos de WhoScored.
