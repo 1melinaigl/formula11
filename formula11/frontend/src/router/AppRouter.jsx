@@ -6,6 +6,7 @@ import CuentaCreadaPage from '../pages/CuentaCreadaPage'
 import CatalogoPage from '../pages/CatalogoPage'
 import HistorialPage from '../pages/HistorialPage'
 import InicioPage from '../pages/InicioPage'
+import MercadoP2PPage from '../pages/MercadoP2PPage'
 import RankingPage from '../pages/RankingPage'
 import SenalesPage from '../pages/SenalesPage'
 
@@ -26,6 +27,7 @@ export default function AppRouter() {
         <Route element={<PortfolioPage />} path="/portfolio" />
         <Route element={<HistorialPage />} path="/operaciones" />
         <Route element={<SenalesPage />} path="/senales" />
+        <Route element={<MercadoP2PPage />} path="/mercado" />
         <Route element={<DetalleJugadorPage />} path="/jugadores/:id" />
         <Route element={<Navigate replace to="/" />} path="*" />
       </Routes>

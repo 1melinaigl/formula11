@@ -17,6 +17,8 @@ public class Tenencia {
     @ManyToOne(fetch = FetchType.LAZY, optional = false) @JoinColumn(name = "jugador_id", nullable = false) private Jugador jugador;
     @Column(nullable = false) private int cantidad;
     @Column(name = "precio_promedio", nullable = false, precision = 19, scale = 4) private BigDecimal precioPromedio;
+    /** Tokens comprometidos en ofertas de venta P2P abiertas (feature 019). Siguen siendo del usuario. */
+    @Column(name = "cantidad_reservada", nullable = false) private int cantidadReservada;
     protected Tenencia() { }
     public Tenencia(Usuario usuario, Jugador jugador, int cantidad, BigDecimal precioPromedio) {
         this.usuario = DatoInvalidoException.requerido(usuario, "El usuario es obligatorio");
@@ -32,11 +34,33 @@ public class Tenencia {
         this.precioPromedio = anterior.add(p.multiply(BigDecimal.valueOf(cantidad)))
                 .divide(BigDecimal.valueOf(this.cantidad), 4, RoundingMode.HALF_UP);
     }
+    /** Vende tokens disponibles: los reservados en ofertas de venta no se pueden vender por otro lado. */
     public void vender(int cantidad) {
         if (cantidad <= 0) throw new DatoInvalidoException("La cantidad debe ser positiva");
-        if (this.cantidad < cantidad) throw new CantidadInsuficienteException("La tenencia es insuficiente");
+        if (getDisponible() < cantidad) throw new CantidadInsuficienteException("La tenencia es insuficiente");
         this.cantidad -= cantidad;
     }
+    /** Compromete tokens disponibles en una oferta de venta. */
+    public void reservar(int cantidad) {
+        if (cantidad <= 0) throw new DatoInvalidoException("La cantidad debe ser positiva");
+        if (getDisponible() < cantidad) throw new CantidadInsuficienteException("Los tokens disponibles son insuficientes");
+        this.cantidadReservada += cantidad;
+    }
+    /** Devuelve al disponible tokens reservados (al cancelar una oferta de venta). */
+    public void liberar(int cantidad) {
+        if (cantidad <= 0) throw new DatoInvalidoException("La cantidad debe ser positiva");
+        if (cantidadReservada < cantidad) throw new DatoInvalidoException("No se pueden liberar más tokens de los reservados");
+        this.cantidadReservada -= cantidad;
+    }
+    /** Entrega tokens reservados al comprador de una oferta de venta: baja la cantidad y la reserva. */
+    public void entregarReservados(int cantidad) {
+        if (cantidad <= 0) throw new DatoInvalidoException("La cantidad debe ser positiva");
+        if (cantidadReservada < cantidad) throw new CantidadInsuficienteException("Los tokens reservados son insuficientes");
+        this.cantidadReservada -= cantidad;
+        this.cantidad -= cantidad;
+    }
+    public int getDisponible() { return cantidad - cantidadReservada; }
+    public int getCantidadReservada() { return cantidadReservada; }
     private static BigDecimal dineroNoNegativo(BigDecimal valor) {
         if (valor == null || valor.signum() < 0) throw new DatoInvalidoException("El precio promedio no puede ser negativo");
         return valor.setScale(4, RoundingMode.HALF_UP);

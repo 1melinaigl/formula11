@@ -239,3 +239,39 @@
   .signals-liga, .signals-table .player-position, .aciertos-optional { display: none; }
   .signal-buy { padding: 4px 8px; font-size: 14px; white-space: normal; }
 }
+
+/* Mercado P2P (009): pestañas Comprar, Vender y Mis ofertas; publicar se abre como panel. */
+.p2p-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 8px 0 14px; }
+.p2p-toolbar .market-note { margin: 0; }
+.p2p-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; color: var(--muted); }
+.p2p-filter strong a { color: var(--txt); }
+.p2p-publish-open { padding: 6px 18px; font-size: 18px; }
+.p2p-publish { max-width: 520px; margin-bottom: 18px; }
+.p2p-publish-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.p2p-tabs { display: flex; gap: 4px; border-bottom: 2px solid rgba(244, 233, 184, .35); }
+.p2p-tab { padding: 8px 22px; border: 1px solid transparent; border-bottom: 0; background: transparent; color: var(--muted); font: 400 22px var(--disp); letter-spacing: .06em; cursor: pointer; }
+.p2p-tab:hover { color: var(--txt); }
+.p2p-tab[aria-selected="true"] { border-color: rgba(244, 233, 184, .35); background: rgba(6, 33, 15, .85); color: var(--gold); box-shadow: inset 0 3px 0 var(--gold); }
+.p2p-tab:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.p2p-panel { min-width: 0; border-top: 0; }
+.p2p-help { margin: 0 0 12px; }
+.p2p-panel .ranking-filters { margin: 0 0 12px; }
+.p2p-table td { vertical-align: middle; }
+.p2p-actions { white-space: nowrap; text-align: right; }
+.p2p-open { padding: 4px 12px; font-size: 15px; }
+.p2p-accept { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; }
+.p2p-accept input { width: 72px; min-height: 34px; padding: 4px 8px; border: 1px solid rgba(220, 240, 200, .4); background: rgba(0, 0, 0, .55); color: var(--txt); font: 600 15px var(--body); }
+.p2p-accept input[aria-invalid="true"] { border-color: var(--red); }
+.p2p-accept .market-error { flex-basis: 100%; min-height: 0; text-align: right; }
+.p2p-confirm, .p2p-close { padding: 4px 12px; font-size: 15px; }
+.p2p-confirm:disabled { cursor: progress; opacity: .6; }
+.p2p-own { display: inline-block; padding: 2px 8px; border: 1px solid var(--muted); color: var(--muted); font-size: 12px; font-weight: 600; text-transform: uppercase; }
+.p2p-state { font-size: 13px; font-weight: 600; text-transform: uppercase; }
+.p2p-state.abierta { color: var(--green); }
+.p2p-state.completada { color: var(--cyan); }
+.p2p-state.cancelada { color: var(--muted); }
+.p2p-link { margin: 0; }
+
+@media (max-width: 760px) {
+  .p2p-tab { flex: 1; padding: 8px 6px; font-size: 18px; }
+}

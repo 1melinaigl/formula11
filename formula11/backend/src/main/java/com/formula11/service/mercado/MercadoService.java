@@ -76,8 +76,10 @@ public class MercadoService {
         Operacion operacion = prepararOperacion(usuarioId, jugadorId, cantidad, clock);
         Tenencia tenencia = tenenciaRepository.findByUsuarioIdAndJugadorIdForUpdate(usuarioId, jugadorId)
                 .orElseThrow(() -> new OperacionNoValidaException("El usuario no tiene tokens de ese jugador"));
-        if (tenencia.getCantidad() < cantidad) {
-            throw new OperacionNoValidaException("El usuario no tiene esa cantidad de tokens del jugador");
+        if (tenencia.getDisponible() < cantidad) {
+            throw new OperacionNoValidaException(tenencia.getCantidadReservada() > 0
+                    ? "El usuario no tiene esa cantidad de tokens disponibles del jugador (hay tokens reservados en ofertas abiertas)"
+                    : "El usuario no tiene esa cantidad de tokens del jugador");
         }
 
         Tenencia stock = operacion.stock();
@@ -95,8 +97,10 @@ public class MercadoService {
         BigDecimal precio = operacion.cotizacion().precio();
         Tenencia tenencia = tenenciaRepository.findByUsuarioIdAndJugadorIdForUpdate(usuarioId, jugadorId)
                 .orElseGet(() -> new Tenencia(operacion.usuario(), operacion.jugador(), 0, precio));
-        if (operacion.cuenta().getSaldo().compareTo(operacion.total()) < 0) {
-            throw new OperacionNoValidaException("El usuario no tiene saldo suficiente");
+        if (operacion.cuenta().getSaldoDisponible().compareTo(operacion.total()) < 0) {
+            throw new OperacionNoValidaException(operacion.cuenta().getSaldoReservado().signum() > 0
+                    ? "El usuario no tiene saldo disponible suficiente (hay saldo reservado en ofertas abiertas)"
+                    : "El usuario no tiene saldo suficiente");
         }
         if (operacion.stock().getCantidad() < cantidad) {
             throw new ConflictoMercadoException("El superusuario no tiene tokens suficientes de ese jugador");

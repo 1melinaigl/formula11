@@ -3,7 +3,7 @@
     "name": "Formula11 - Registro y catalogo",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
-  "variable": [{"key": "baseUrl", "value": "http://localhost:8080"}, {"key": "token", "value": ""}, {"key": "jugadorId", "value": "1"}, {"key": "usuarioId", "value": "1"}, {"key": "ejecucionId", "value": "1"}, {"key": "codigoEstrategia", "value": "CONSISTENCIA"}],
+  "variable": [{"key": "baseUrl", "value": "http://localhost:8080"}, {"key": "token", "value": ""}, {"key": "jugadorId", "value": "1"}, {"key": "usuarioId", "value": "1"}, {"key": "ejecucionId", "value": "1"}, {"key": "codigoEstrategia", "value": "CONSISTENCIA"}, {"key": "ofertaId", "value": "1"}],
   "item": [
     {
       "name": "Registrar usuario",
@@ -89,6 +89,11 @@
     {"name": "Health (Actuator, publico)", "request": {"method": "GET", "header": [], "url": {"raw": "{{baseUrl}}/actuator/health", "host": ["{{baseUrl}}"], "path": ["actuator", "health"]}}},
     {"name": "Info de la aplicacion (Actuator, superusuario)", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": {"raw": "{{baseUrl}}/actuator/info", "host": ["{{baseUrl}}"], "path": ["actuator", "info"]}}},
     {"name": "Metricas para Prometheus (Actuator, superusuario)", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": {"raw": "{{baseUrl}}/actuator/prometheus", "host": ["{{baseUrl}}"], "path": ["actuator", "prometheus"]}}},
-    {"name": "Cambiar nivel del log de auditoria (Actuator, superusuario)", "request": {"method": "POST", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\"configuredLevel\": \"WARN\"}"}, "url": {"raw": "{{baseUrl}}/actuator/loggers/AUDITORIA", "host": ["{{baseUrl}}"], "path": ["actuator", "loggers", "AUDITORIA"]}}}
+    {"name": "Cambiar nivel del log de auditoria (Actuator, superusuario)", "request": {"method": "POST", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\"configuredLevel\": \"WARN\"}"}, "url": {"raw": "{{baseUrl}}/actuator/loggers/AUDITORIA", "host": ["{{baseUrl}}"], "path": ["actuator", "loggers", "AUDITORIA"]}}},
+    {"name": "Publicar oferta P2P", "request": {"method": "POST", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\"jugadorId\":{{jugadorId}},\"tipo\":\"COMPRA\",\"cantidad\":5,\"precioUnitario\":1.2}"}, "url": {"raw": "{{baseUrl}}/api/ofertas", "host": ["{{baseUrl}}"], "path": ["api", "ofertas"]}}},
+    {"name": "Ofertas P2P abiertas", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": {"raw": "{{baseUrl}}/api/ofertas?jugadorId={{jugadorId}}&tipo=COMPRA&page=0&size=20", "host": ["{{baseUrl}}"], "path": ["api", "ofertas"], "query": [{"key": "jugadorId", "value": "{{jugadorId}}"}, {"key": "tipo", "value": "COMPRA"}, {"key": "page", "value": "0"}, {"key": "size", "value": "20"}]}}},
+    {"name": "Mis ofertas P2P", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": {"raw": "{{baseUrl}}/api/ofertas/mias?page=0&size=20", "host": ["{{baseUrl}}"], "path": ["api", "ofertas", "mias"], "query": [{"key": "page", "value": "0"}, {"key": "size", "value": "20"}]}}},
+    {"name": "Aceptar oferta P2P", "request": {"method": "POST", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\"cantidad\":2}"}, "url": {"raw": "{{baseUrl}}/api/ofertas/{{ofertaId}}/aceptar", "host": ["{{baseUrl}}"], "path": ["api", "ofertas", "{{ofertaId}}", "aceptar"]}}},
+    {"name": "Cancelar oferta P2P", "request": {"method": "DELETE", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": {"raw": "{{baseUrl}}/api/ofertas/{{ofertaId}}", "host": ["{{baseUrl}}"], "path": ["api", "ofertas", "{{ofertaId}}"]}}}
   ]
 }

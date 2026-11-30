@@ -1,0 +1,411 @@
+openapi: 3.0.3
+info:
+  title: Formula11 - Mercado P2P (feature 019)
+  version: 1.0.0
+  description: |
+    Contrato de la feature 019-mercado-p2p (entrega 3). Lo implementa el backend y lo consume el frontend
+    (frontend/specs/009-mercado-p2p) con MSW.
+
+    Sigue las convenciones del contrato de la Entrega 2 (specs/005-contratos-entrega2/contracts/openapi.yaml):
+    rutas en castellano bajo /api, JWT obligatorio, X-Correlation-Id, errores con el esquema Error, montos con
+    hasta 4 decimales y paginación con content, page, size, totalElements y totalPages.
+    Los esquemas JugadorResponse, OperacionResponse y Error son los del contrato 005.
+
+    Cambio compatible sobre el contrato 005: en OperacionResponse (también en el historial de transacciones),
+    contraparte es "superusuario" en las operaciones con el superusuario y el nombre del otro usuario en las P2P.
+servers:
+  - url: http://localhost:8080
+tags:
+  - name: Mercado P2P
+security:
+  - bearerAuth: []
+paths:
+  /api/ofertas:
+    post:
+      tags: [Mercado P2P]
+      summary: Publica una oferta de compra o de venta
+      description: |
+        El publicador es el usuario del JWT. Una oferta de compra reserva precio × cantidad del saldo disponible;
+        una de venta reserva los tokens disponibles. El precio tiene que estar entre el 50 % y el 150 % de la
+        cotización vigente del jugador.
+      x-feature: 019-mercado-p2p
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OfertaRequest'
+      responses:
+        '201':
+          description: Oferta publicada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfertaResponse'
+        '400':
+          $ref: '#/components/responses/ErrorValidacion'
+        '401':
+          $ref: '#/components/responses/ErrorNoAutorizado'
+        '403':
+          $ref: '#/components/responses/ErrorSuperusuarioNoOpera'
+        '404':
+          $ref: '#/components/responses/ErrorNoEncontrado'
+        '422':
+          description: Saldo o tokens disponibles insuficientes, o precio fuera de la banda permitida.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                mensaje: El precio tiene que estar entre 0.6000 y 1.8000 créditos (±50 % de la cotización vigente).
+                timestamp: '2026-11-28T15:00:00Z'
+                correlationId: 3f2c1a9e-8b7d-4e6f-9a0b-1c2d3e4f5a6b
+    get:
+      tags: [Mercado P2P]
+      summary: Lista las ofertas abiertas
+      description: |
+        Ofertas ABIERTA de todos los usuarios, incluidas las propias (marcadas con propia=true). Con tipo=VENTA se
+        ordenan por precio ascendente; con tipo=COMPRA, por precio descendente; sin tipo, de la más nueva a la más
+        vieja. A igual precio, la más antigua primero. El superusuario también puede consultarlas.
+      x-feature: 019-mercado-p2p
+      parameters:
+        - name: jugadorId
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+        - name: tipo
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/TipoOferta'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Size'
+      responses:
+        '200':
+          description: Página de ofertas abiertas, posiblemente vacía.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfertasPageResponse'
+        '400':
+          $ref: '#/components/responses/ErrorValidacion'
+        '401':
+          $ref: '#/components/responses/ErrorNoAutorizado'
+  /api/ofertas/mias:
+    get:
+      tags: [Mercado P2P]
+      summary: Lista las ofertas del usuario autenticado
+      description: Todas las ofertas propias, de la más nueva a la más vieja, con filtro opcional por estado.
+      x-feature: 019-mercado-p2p
+      parameters:
+        - name: estado
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/EstadoOferta'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Size'
+      responses:
+        '200':
+          description: Página de ofertas propias, posiblemente vacía.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfertasPageResponse'
+        '400':
+          $ref: '#/components/responses/ErrorValidacion'
+        '401':
+          $ref: '#/components/responses/ErrorNoAutorizado'
+        '403':
+          $ref: '#/components/responses/ErrorSuperusuarioNoOpera'
+  /api/ofertas/{ofertaId}/aceptar:
+    post:
+      tags: [Mercado P2P]
+      summary: Acepta una oferta abierta
+      description: |
+        Quien acepta es el usuario del JWT. Si la oferta es de compra, vende; si es de venta, compra. Se puede aceptar
+        una parte de la cantidad pendiente. Se opera al precio de la oferta. Registra una transacción y una auditoría
+        para cada usuario y devuelve la operación de quien acepta.
+      x-feature: 019-mercado-p2p
+      parameters:
+        - $ref: '#/components/parameters/OfertaId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AceptarOfertaRequest'
+      responses:
+        '201':
+          description: Operación realizada. contraparte es el nombre del publicador.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperacionResponse'
+        '400':
+          $ref: '#/components/responses/ErrorValidacion'
+        '401':
+          $ref: '#/components/responses/ErrorNoAutorizado'
+        '403':
+          $ref: '#/components/responses/ErrorSuperusuarioNoOpera'
+        '404':
+          $ref: '#/components/responses/ErrorNoEncontrado'
+        '409':
+          description: La oferta ya no está abierta o no tiene esa cantidad pendiente.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Es una oferta propia, o quien acepta no tiene saldo o tokens disponibles suficientes.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/ofertas/{ofertaId}:
+    delete:
+      tags: [Mercado P2P]
+      summary: Cancela una oferta propia abierta
+      description: Libera lo reservado que seguía pendiente y deja la oferta CANCELADA.
+      x-feature: 019-mercado-p2p
+      parameters:
+        - $ref: '#/components/parameters/OfertaId'
+      responses:
+        '200':
+          description: Oferta cancelada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfertaResponse'
+        '401':
+          $ref: '#/components/responses/ErrorNoAutorizado'
+        '403':
+          description: La oferta es de otro usuario, o quien la cancela es el superusuario.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          $ref: '#/components/responses/ErrorNoEncontrado'
+        '409':
+          description: La oferta ya está completada o cancelada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    OfertaId:
+      name: ofertaId
+      in: path
+      required: true
+      schema:
+        type: integer
+        format: int64
+    Page:
+      name: page
+      in: query
+      description: Índice de página base 0.
+      schema:
+        type: integer
+        format: int32
+        minimum: 0
+        default: 0
+    Size:
+      name: size
+      in: query
+      schema:
+        type: integer
+        format: int32
+        minimum: 1
+        maximum: 100
+        default: 20
+  responses:
+    ErrorValidacion:
+      description: Datos o parámetros ausentes o con formato inválido.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    ErrorNoAutorizado:
+      description: JWT ausente, inválido o vencido.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    ErrorSuperusuarioNoOpera:
+      description: El superusuario no puede operar en el mercado.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    ErrorNoEncontrado:
+      description: El jugador o la oferta no existe.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+  schemas:
+    Error:
+      type: object
+      required: [mensaje, timestamp, correlationId]
+      properties:
+        mensaje:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+        correlationId:
+          type: string
+    Creditos:
+      type: number
+      minimum: 0
+      description: Créditos con hasta 4 decimales.
+      example: 1.2500
+    TipoOferta:
+      type: string
+      enum: [COMPRA, VENTA]
+      description: COMPRA = el publicador quiere comprar; VENTA = el publicador quiere vender.
+    EstadoOferta:
+      type: string
+      enum: [ABIERTA, COMPLETADA, CANCELADA]
+    JugadorResponse:
+      description: El del contrato 005.
+      type: object
+      required: [id, nombre, equipo, liga, posicion]
+      properties:
+        id:
+          type: integer
+          format: int64
+        nombre:
+          type: string
+        equipo:
+          type: string
+        liga:
+          type: string
+        posicion:
+          type: string
+    OfertaRequest:
+      type: object
+      required: [jugadorId, tipo, cantidad, precioUnitario]
+      properties:
+        jugadorId:
+          type: integer
+          format: int64
+        tipo:
+          $ref: '#/components/schemas/TipoOferta'
+        cantidad:
+          type: integer
+          minimum: 1
+          maximum: 100
+        precioUnitario:
+          type: number
+          minimum: 0.0001
+          description: Hasta 4 decimales.
+          example: 1.2500
+    AceptarOfertaRequest:
+      type: object
+      required: [cantidad]
+      properties:
+        cantidad:
+          type: integer
+          minimum: 1
+          maximum: 100
+          description: Tiene que ser menor o igual a la cantidad pendiente de la oferta.
+    OfertaResponse:
+      type: object
+      required: [id, tipo, jugador, publicador, cantidadTotal, cantidadPendiente, precioUnitario, importePendiente, estado, fechaCreacion, fechaCierre, propia]
+      properties:
+        id:
+          type: integer
+          format: int64
+        tipo:
+          $ref: '#/components/schemas/TipoOferta'
+        jugador:
+          $ref: '#/components/schemas/JugadorResponse'
+        publicador:
+          type: string
+          description: Nombre del usuario que publicó la oferta (nunca el email).
+          example: Ana Formula
+        cantidadTotal:
+          type: integer
+        cantidadPendiente:
+          type: integer
+        precioUnitario:
+          $ref: '#/components/schemas/Creditos'
+        importePendiente:
+          $ref: '#/components/schemas/Creditos'
+        estado:
+          $ref: '#/components/schemas/EstadoOferta'
+        fechaCreacion:
+          type: string
+          format: date-time
+        fechaCierre:
+          type: string
+          format: date-time
+          nullable: true
+        propia:
+          type: boolean
+          description: true si la publicó el usuario que consulta.
+    OfertasPageResponse:
+      type: object
+      required: [content, page, size, totalElements, totalPages]
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/OfertaResponse'
+        page:
+          type: integer
+          format: int32
+        size:
+          type: integer
+          format: int32
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
+    OperacionResponse:
+      description: El del contrato 005; en las operaciones P2P, estrategia y version son null.
+      type: object
+      required: [id, tipo, jugador, cantidad, precioUnitario, total, saldoPosterior, contraparte, fecha, estrategia, version]
+      properties:
+        id:
+          type: integer
+          format: int64
+        tipo:
+          type: string
+          enum: [COMPRA, VENTA]
+        jugador:
+          $ref: '#/components/schemas/JugadorResponse'
+        cantidad:
+          type: integer
+        precioUnitario:
+          $ref: '#/components/schemas/Creditos'
+        total:
+          $ref: '#/components/schemas/Creditos'
+        saldoPosterior:
+          $ref: '#/components/schemas/Creditos'
+        contraparte:
+          type: string
+          example: Bruno Mercado
+        fecha:
+          type: string
+          format: date-time
+        estrategia:
+          type: string
+          nullable: true
+        version:
+          type: integer
+          format: int32
+          nullable: true
