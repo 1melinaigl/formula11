@@ -16,6 +16,7 @@ export default function MenuPrincipal() {
     usuario && { label: 'Señales', subtitle: 'Jugadores subvaluados', action: 'senales' },
     { label: 'Mi portfolio', subtitle: 'Tus tokens, valor y ganancias', action: 'portfolio' },
     usuario && { label: 'Mercado P2P', subtitle: 'Comprá y vendé tokens entre usuarios', action: 'mercado' },
+    usuario?.rol === 'SUPERUSUARIO' && { label: 'Métricas avanzadas', subtitle: 'Tablero del mercado', action: 'metricas' },
   ].filter((item) => item && !(['portfolio', 'mercado'].includes(item.action) && usuario?.rol === 'SUPERUSUARIO'))
 
   useEffect(() => {
@@ -34,6 +35,7 @@ export default function MenuPrincipal() {
     if (item.action === 'senales') navigate('/senales')
     if (item.action === 'portfolio') navigate('/portfolio')
     if (item.action === 'mercado') navigate('/mercado')
+    if (item.action === 'metricas') navigate('/metricas')
   }
 
   function handleKeyDown(event) {

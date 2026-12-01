@@ -26,4 +26,6 @@ export const endpoints = {
   misOfertas: '/api/ofertas/mias',
   oferta: (id) => `/api/ofertas/${encodeURIComponent(id)}`,
   aceptarOferta: (id) => `/api/ofertas/${encodeURIComponent(id)}/aceptar`,
+  // Métricas avanzadas (backend/specs/017-metricas-avanzadas/contracts/metricas-avanzadas.md).
+  metricasAvanzadas: (consulta = '') => `/api/metricas/avanzadas${consulta ? `?${consulta}` : ''}`,
 }
