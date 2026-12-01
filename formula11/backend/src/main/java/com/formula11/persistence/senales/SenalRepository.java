@@ -14,6 +14,8 @@ import java.util.Optional;
 public interface SenalRepository extends JpaRepository<Senal, Long> {
     List<Senal> findByFecha(LocalDate fecha);
 
+    List<Senal> findByFechaBetween(LocalDate desde, LocalDate hasta);
+
     @Query("select max(s.fecha) from Senal s")
     Optional<LocalDate> findMaxFecha();
 

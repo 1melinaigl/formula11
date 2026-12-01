@@ -76,6 +76,17 @@ El health tiene un componente propio, `cargaMetricas`. Da `DOWN` (y el health re
 - `formula11_mercado_operaciones_total{tipo="compra|venta|p2p"}`: operaciones de mercado confirmadas. Los tres tipos están desde el arranque; el P2P lo registra su feature con `MetricasNegocio.registrarOperacionMercado(TipoOperacionMercado.P2P)`.
 - `formula11_cotizaciones_recalculo_seconds{resultado="ok|error"}`: duración de cada recálculo de cotizaciones, manual o del job semanal.
 
+### Métricas avanzadas
+
+`GET /api/metricas/avanzadas?desde=&hasta=&agrupacion=dia|semana` (solo superusuario) devuelve un tablero del período. Por defecto son los últimos 30 días, agrupados por día, con un máximo de 366 días. Trae:
+
+- el volumen operado por día o semana, separando las operaciones contra el superusuario de las P2P (cada operación P2P cuenta una vez);
+- el top 10 de jugadores más negociados y el de mayores subas y bajas de cotización en la estrategia activa;
+- los usuarios activos del período y el ranking de los 10 portfolios más valiosos de hoy;
+- el porcentaje de aciertos de las señales del período.
+
+Cada bloque sale de una consulta agregada en PostgreSQL (`MetricasAvanzadasRepository`).
+
 Prometheus local (opcional), con la app corriendo en el puerto 8080:
 
 ```powershell

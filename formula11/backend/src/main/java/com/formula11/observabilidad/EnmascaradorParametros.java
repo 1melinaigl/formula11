@@ -28,7 +28,7 @@ public class EnmascaradorParametros {
     public static final String MARCA_RECORTE = "…(recortado)";
     public static final String MASCARA = "****";
 
-    /** Nombres de campo (en minúsculas) que nunca se escriben: contraseñas y credenciales. */
+    /** En minúsculas: los nombres se comparan sin distinguir mayúsculas. */
     private static final Set<String> CAMPOS_SENSIBLES =
             Set.of("password", "contrasena", "token", "accesstoken", "refreshtoken", "secret");
 

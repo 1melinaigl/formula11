@@ -137,8 +137,20 @@ public class SenalService implements GeneradorSenalesPort {
 
     @Transactional(readOnly = true)
     public MedidorAciertos.Resultado aciertos() {
+        return medirAciertos(senales.findAll());
+    }
+
+    /** Aciertos de las señales con fecha entre {@code desde} y {@code hasta}, inclusive; sin rango, de todas. */
+    @Transactional(readOnly = true)
+    public MedidorAciertos.Resultado aciertos(LocalDate desde, LocalDate hasta) {
+        return medirAciertos(desde == null || hasta == null
+                ? senales.findAll()
+                : senales.findByFechaBetween(desde, hasta));
+    }
+
+    private MedidorAciertos.Resultado medirAciertos(List<Senal> aMedir) {
         Map<LocalDate, List<Senal>> porFecha = new TreeMap<>();
-        for (Senal senal : senales.findAll()) {
+        for (Senal senal : aMedir) {
             porFecha.computeIfAbsent(senal.getFecha(), fecha -> new ArrayList<>()).add(senal);
         }
         List<MedidorAciertos.SemanaAMedir> semanas = new ArrayList<>();
