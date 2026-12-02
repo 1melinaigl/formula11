@@ -16,7 +16,6 @@ public class Cuenta {
     @OneToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "usuario_id", nullable = false, unique = true) private Usuario usuario;
     @Column(nullable = false, precision = 19, scale = SCALE) private BigDecimal saldo;
-    /** Parte del saldo comprometida en ofertas de compra P2P abiertas (feature 019). Sigue siendo del usuario. */
     @Column(name = "saldo_reservado", nullable = false, precision = 19, scale = SCALE)
     private BigDecimal saldoReservado = BigDecimal.ZERO.setScale(SCALE);
     protected Cuenta() { }
@@ -24,26 +23,22 @@ public class Cuenta {
         this.usuario = DatoInvalidoException.requerido(usuario, "El usuario es obligatorio");
         this.saldo = dineroNoNegativo(saldoInicial);
     }
-    /** Debita del saldo disponible: lo reservado en ofertas no se puede gastar. */
     public void debitar(BigDecimal importe) {
         BigDecimal valor = dineroNoNegativo(importe);
         if (getSaldoDisponible().compareTo(valor) < 0) throw new CantidadInsuficienteException("El saldo es insuficiente");
         saldo = saldo.subtract(valor).setScale(SCALE, RoundingMode.HALF_UP);
     }
     public void acreditar(BigDecimal importe) { saldo = saldo.add(dineroNoNegativo(importe)).setScale(SCALE, RoundingMode.HALF_UP); }
-    /** Compromete parte del saldo disponible en una oferta de compra. */
     public void reservar(BigDecimal importe) {
         BigDecimal valor = dineroNoNegativo(importe);
         if (getSaldoDisponible().compareTo(valor) < 0) throw new CantidadInsuficienteException("El saldo disponible es insuficiente");
         saldoReservado = saldoReservado.add(valor).setScale(SCALE, RoundingMode.HALF_UP);
     }
-    /** Devuelve al disponible un importe reservado (al cancelar una oferta de compra). */
     public void liberar(BigDecimal importe) {
         BigDecimal valor = dineroNoNegativo(importe);
         if (saldoReservado.compareTo(valor) < 0) throw new DatoInvalidoException("No se puede liberar más saldo del reservado");
         saldoReservado = saldoReservado.subtract(valor).setScale(SCALE, RoundingMode.HALF_UP);
     }
-    /** Paga con saldo reservado: baja el saldo y la reserva en el mismo importe (al aceptarse una oferta de compra). */
     public void debitarReservado(BigDecimal importe) {
         BigDecimal valor = dineroNoNegativo(importe);
         if (saldoReservado.compareTo(valor) < 0) throw new CantidadInsuficienteException("El saldo reservado es insuficiente");

@@ -9,7 +9,6 @@ import static org.junit.jupiter.api.Assertions.*;
 class WhoScoredHtmlParserTest {
     private final ObjectMapper objectMapper = new ObjectMapper();
 
-    /** Mismo formato que una página real guardada con Ctrl+U (claves sin comillas dentro de args). */
     @Test
     void extraeMatchIdYLosDosObjetosDelFormatoReal() throws Exception {
         String html = """

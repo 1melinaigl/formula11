@@ -38,7 +38,6 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-/** Flujo HTTP completo del mercado P2P (feature 019), con seguridad, services y PostgreSQL. */
 @SpringBootTest
 @AutoConfigureMockMvc
 @Testcontainers

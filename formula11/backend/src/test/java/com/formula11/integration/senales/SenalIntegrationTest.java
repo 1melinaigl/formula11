@@ -37,12 +37,6 @@ import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * Generación, regeneración, listado y aciertos de señales contra PostgreSQL real.
- * El jugador "Atrasado" vale 1 y sus cinco pares con el mismo score valen 1,30: PRECIO_ATRASADO del 30 %.
- * El jugador "Divergente" vale 1 en la activa y 1,25 en la otra: ENTRE_ESTRATEGIAS del 25 %.
- * El jugador "Suplente" diverge mucho pero no jugó: no recibe señal.
- */
 @SpringBootTest
 @Testcontainers
 @ActiveProfiles("test")
@@ -183,7 +177,6 @@ class SenalIntegrationTest {
 
         MedidorAciertos.Resultado resultado = service.aciertos();
 
-        // Mercado: el atrasado +20 % y los otros siete 0 % -> +2,5 %.
         assertEquals(1, resultado.semanas().size());
         MedidorAciertos.SemanaMedida semana = resultado.semanas().get(0);
         assertEquals(SEMANA, semana.fecha());

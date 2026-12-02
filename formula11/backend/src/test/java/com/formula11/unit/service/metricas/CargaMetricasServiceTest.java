@@ -78,7 +78,6 @@ class CargaMetricasServiceTest {
         EjecucionMetricas ejecucion = service.iniciar(null);
 
         assertEquals("EN_CURSO", ejecucion.getEstado());
-        // Sin fecha: carga incremental desde el primer día del mes anterior.
         verify(proxy).ejecutarAsync(any(), eq(LocalDate.of(2026, 9, 1)), any());
         assertTrue(service.estaEnCurso());
     }

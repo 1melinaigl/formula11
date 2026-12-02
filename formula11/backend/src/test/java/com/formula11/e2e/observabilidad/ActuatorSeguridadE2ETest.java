@@ -35,10 +35,6 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-/**
- * Quién puede ver cada endpoint de Actuator. {@code @AutoConfigureObservability} hace que el test tenga
- * el registry de Prometheus, que Spring Boot apaga por defecto en los tests.
- */
 @SpringBootTest
 @AutoConfigureMockMvc
 @AutoConfigureObservability(tracing = false)
@@ -151,7 +147,6 @@ class ActuatorSeguridadE2ETest {
             assertFalse(archivoAuditoria().contains("[corr:" + apagada + "]"),
                     "Con AUDITORIA en WARN no se escriben líneas de auditoría");
         } finally {
-            // Se restaura el nivel explícito: con null heredaría el root, que en el perfil e2e es WARN.
             cambiarNivel(nivelAnterior);
         }
 

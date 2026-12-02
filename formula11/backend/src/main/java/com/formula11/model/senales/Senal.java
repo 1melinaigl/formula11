@@ -10,7 +10,6 @@ import java.time.Instant;
 import java.time.LocalDate;
 import com.formula11.model.jugadores.Jugador;
 
-/** Señal de jugador subvaluado detectada en una semana. Única por jugador, fecha y tipo. */
 @Entity
 @Table(name = "senal", uniqueConstraints = @UniqueConstraint(name = "ux_senal_jugador_fecha_tipo",
         columnNames = {"jugador_id", "fecha", "tipo"}))
@@ -42,7 +41,7 @@ public class Senal {
     protected Senal() {
     }
 
-    @SuppressWarnings("java:S107") // una señal tiene ocho datos obligatorios; un builder no agrega claridad
+    @SuppressWarnings("java:S107")
     public Senal(Jugador jugador, LocalDate fecha, Tipo tipo, String estrategia, BigDecimal brecha,
                  BigDecimal precio, BigDecimal precioEstimado, Instant creadaEn) {
         this.jugador = DatoInvalidoException.requerido(jugador, "El jugador es obligatorio");
@@ -52,7 +51,6 @@ public class Senal {
         asignarValores(estrategia, brecha, precio, precioEstimado);
     }
 
-    /** Actualiza los valores de una señal que sigue aplicando al regenerar la semana; conserva el id. */
     public void actualizar(String estrategia, BigDecimal brecha, BigDecimal precio, BigDecimal precioEstimado) {
         asignarValores(estrategia, brecha, precio, precioEstimado);
     }

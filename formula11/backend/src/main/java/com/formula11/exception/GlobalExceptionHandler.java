@@ -42,13 +42,11 @@ public class GlobalExceptionHandler {
         return responder(HttpStatus.BAD_REQUEST, exception.getMessage());
     }
 
-    /** Invariante del dominio violada por un dato (excepción propia del modelo). */
     @ExceptionHandler(DatoInvalidoException.class)
     public ResponseEntity<ErrorResponse> datoInvalido(DatoInvalidoException exception) {
         return responder(HttpStatus.BAD_REQUEST, exception.getMessage());
     }
 
-    /** El modelo rechaza una operación por falta de créditos o de tokens. */
     @ExceptionHandler(CantidadInsuficienteException.class)
     public ResponseEntity<ErrorResponse> cantidadInsuficiente(CantidadInsuficienteException exception) {
         return responder(HttpStatus.CONFLICT, exception.getMessage());

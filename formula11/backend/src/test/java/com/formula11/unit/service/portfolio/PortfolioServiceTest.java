@@ -41,7 +41,6 @@ import com.formula11.model.usuarios.Rol;
 import com.formula11.model.usuarios.Usuario;
 
 @ExtendWith(MockitoExtension.class)
-// El @BeforeEach prepara al usuario y su cuenta; los casos de acceso denegado cortan antes de usarlos.
 @org.mockito.junit.jupiter.MockitoSettings(strictness = org.mockito.quality.Strictness.LENIENT)
 class PortfolioServiceTest {
     @Mock UsuarioRepository usuarios;

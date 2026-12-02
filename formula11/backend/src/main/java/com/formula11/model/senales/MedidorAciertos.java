@@ -9,10 +9,6 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Mide si los jugadores señalados subieron más que el mercado una semana después.
- * Regla de dominio pura: sin Spring ni base de datos.
- */
 public final class MedidorAciertos {
     private static final BigDecimal CIEN = BigDecimal.valueOf(100);
     private static final BigDecimal CERO = BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP);
@@ -20,10 +16,6 @@ public final class MedidorAciertos {
     private MedidorAciertos() {
     }
 
-    /**
-     * Una semana con señales. {@code jugadoresSenalados} trae un id por señal (un jugador con dos señales aparece
-     * dos veces). Los mapas son el precio de cada jugador esa semana y la siguiente, en la estrategia de las señales.
-     */
     public record SemanaAMedir(LocalDate fecha, List<Long> jugadoresSenalados,
                                Map<Long, BigDecimal> preciosSemana, Map<Long, BigDecimal> preciosSiguiente) {
     }
@@ -65,7 +57,6 @@ public final class MedidorAciertos {
         return new Resultado(List.copyOf(medidas), tasa, diferencia);
     }
 
-    /** Variación porcentual a una semana de cada jugador con precio positivo en las dos semanas. */
     private static List<BigDecimal> variaciones(List<Long> jugadores, SemanaAMedir semana) {
         List<BigDecimal> resultado = new ArrayList<>();
         for (Long jugadorId : jugadores) {

@@ -40,7 +40,6 @@ public record OperacionResponse(
                 transaccion.getVersionCotizacion());
     }
 
-    /** "superusuario" en las operaciones con el mercado; en las P2P (feature 019), el nombre del otro usuario. */
     private static String contraparte(Transaccion transaccion) {
         Usuario contraparte = transaccion.getContraparte();
         return contraparte.esSuperusuario() ? "superusuario" : contraparte.getNombre();

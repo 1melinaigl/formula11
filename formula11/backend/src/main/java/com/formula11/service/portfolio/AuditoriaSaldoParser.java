@@ -4,7 +4,6 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.math.BigDecimal;
 
-// lee saldoUsuario del snapshot despues de una auditoría de mercado
 public final class AuditoriaSaldoParser {
     private static final ObjectMapper MAPPER = new ObjectMapper();
 

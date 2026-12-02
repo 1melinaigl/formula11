@@ -14,10 +14,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.Clock;
 import java.time.LocalDate;
 
-/**
- * Tablero de métricas avanzadas para el superusuario (017). Valida el período y junta los bloques, que
- * salen de consultas agregadas del repositorio; los aciertos reutilizan {@code MedidorAciertos}.
- */
 @Service
 public class MetricasAvanzadasService {
     private static final Logger log = LoggerFactory.getLogger(MetricasAvanzadasService.class);
@@ -32,9 +28,6 @@ public class MetricasAvanzadasService {
         this.clock = clock;
     }
 
-    /**
-     * @throws IllegalArgumentException si el período es inválido o la agrupación es desconocida (400)
-     */
     @Transactional(readOnly = true)
     public MetricasAvanzadasResultado calcular(LocalDate desde, LocalDate hasta, String agrupacion) {
         long inicio = System.nanoTime();

@@ -1,9 +1,5 @@
 package com.formula11.observabilidad;
 
-/**
- * Una línea del archivo de auditoría: quién llamó a qué operación, con qué parámetros,
- * cuánto tardó y cómo terminó. La fecha y el correlation ID los agrega el patrón de logback.
- */
 public record LineaAuditoria(String usuario, String operacion, String parametros, long duracionMs, String resultado) {
     public static final String OK = "OK";
     private static final String SIN_PARAMETROS = "{}";

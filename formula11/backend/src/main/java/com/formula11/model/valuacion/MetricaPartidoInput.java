@@ -5,7 +5,6 @@ import com.formula11.model.excepciones.DatoInvalidoException;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-/** Persistence-neutral match statistics consumed by valuation strategies. */
 public record MetricaPartidoInput(long jugadorId, String liga, String posicion, LocalDate fecha,
                                   Integer minutos, Boolean titular, Integer goles, Integer asistencias,
                                   Integer tiros, Integer pasesClave, Integer regates, Integer entradas,

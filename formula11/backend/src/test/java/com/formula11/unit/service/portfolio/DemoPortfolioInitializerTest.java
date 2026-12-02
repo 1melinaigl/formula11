@@ -56,7 +56,6 @@ class DemoPortfolioInitializerTest {
     @Test
     void primerArranqueCompraUnJugadorPorLigaConCantidadesDistintasPorUsuario() {
         when(usuarios.existsByEmail("demo1@formula11.com")).thenReturn(false);
-        // Un jugador por liga (ids 1 a 5) y otro de La Liga con id mayor, que no debe elegirse.
         List<Jugador> jugadoresDemo = new java.util.ArrayList<>();
         Liga[] ligas = Liga.values();
         for (int indice = 0; indice < ligas.length; indice++) {

@@ -24,7 +24,6 @@ public class RecalculoService {
     private final CotizacionRepository cotizaciones;
     private final CotizacionCacheInvalidator cache;
     private final AtomicBoolean ejecutando = new AtomicBoolean();
-    /** 010: generadores de señales que se invocan después de cada semana; puede ser null. */
     private final ObjectProvider<GeneradorSenalesPort> generadoresSenales;
 
     public RecalculoService(Clock clock, RecalculoSemanaService semanas, EstrategiaRepository estrategias,
@@ -71,10 +70,6 @@ public class RecalculoService {
         }
     }
 
-    /**
-     * Sin rango, se recalcula la última semana cerrada. Con desde y hasta, el recálculo se extiende hasta la última
-     * cotización persistida si es posterior a hasta.
-     */
     private LocalDate calcularFin(RangoRecalculo request) {
         if (request == null || request.hasta() == null) {
             return ultimaSemanaCerrada();
@@ -87,7 +82,6 @@ public class RecalculoService {
         return ultimaPersistida.isAfter(hasta) ? ultimaPersistida : hasta;
     }
 
-    /** Las señales son un extra: si fallan, se registra y el recálculo sigue. */
     private void generarSenales(LocalDate domingo) {
         if (generadoresSenales == null) {
             return;

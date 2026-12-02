@@ -28,7 +28,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-/** Mercado P2P (feature 019): ofertas de compra y de venta de tokens entre usuarios. */
 @RestController
 @Validated
 @RequestMapping("/api/ofertas")

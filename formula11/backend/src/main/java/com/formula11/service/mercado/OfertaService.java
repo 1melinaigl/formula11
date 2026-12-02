@@ -37,13 +37,6 @@ import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.Instant;
 
-/**
- * Mercado P2P (feature 019): publicar, aceptar y cancelar ofertas de tokens entre usuarios, y listarlas.
- *
- * <p>Las tres operaciones que cambian datos son métodos reutilizables (constitución, sección 10). Toman los locks
- * siempre en el mismo orden: la oferta, después las cuentas por id de usuario y después las tenencias por id de
- * usuario (research R4). Nunca bloquean filas del superusuario.</p>
- */
 @Service
 public class OfertaService {
     private static final Logger log = LoggerFactory.getLogger(OfertaService.class);
@@ -79,10 +72,6 @@ public class OfertaService {
         this.clock = clock;
     }
 
-    /**
-     * Publica una oferta y reserva lo que compromete: el importe total si es de compra, los tokens si es de venta.
-     * El precio tiene que estar dentro de la banda de la cotización vigente.
-     */
     @Transactional
     public Oferta publicar(Long usuarioId, Long jugadorId, Oferta.Tipo tipo, int cantidad, BigDecimal precioUnitario) {
         validarCantidad(cantidad);
@@ -109,10 +98,6 @@ public class OfertaService {
         return guardada;
     }
 
-    /**
-     * Acepta una oferta, entera o una parte, al precio de la oferta. Si la oferta es de compra, quien acepta vende;
-     * si es de venta, compra. Registra una transacción y una auditoría por cada usuario y devuelve las de quien acepta.
-     */
     @Transactional
     public ResultadoOperacion aceptar(Long usuarioId, Long ofertaId, int cantidad) {
         validarCantidad(cantidad);
@@ -159,7 +144,6 @@ public class OfertaService {
                 : new ResultadoOperacion(compra, cuentas.comprador().getSaldo());
     }
 
-    /** Cancela una oferta propia abierta y libera lo reservado que seguía pendiente. */
     @Transactional
     public Oferta cancelar(Long usuarioId, Long ofertaId) {
         usuarioQueOpera(usuarioId);
@@ -183,17 +167,12 @@ public class OfertaService {
         return oferta;
     }
 
-    /**
-     * Ofertas abiertas de todos los usuarios. Con tipo, ordenadas por mejor precio (venta: más barata primero; compra:
-     * más cara primero) y, a igual precio, la más antigua primero. Sin tipo, de la más nueva a la más vieja.
-     */
     @Transactional(readOnly = true)
     public PaginaOfertas listarAbiertas(Long jugadorId, Oferta.Tipo tipo, int page, int size) {
         Page<Oferta> pagina = ofertaRepository.buscarAbiertas(jugadorId, tipo, PageRequest.of(page, size, ordenMercado(tipo)));
         return pagina(pagina);
     }
 
-    /** Ofertas del usuario en cualquier estado (o en el pedido), de la más nueva a la más vieja. */
     @Transactional(readOnly = true)
     public PaginaOfertas listarPropias(Long usuarioId, Oferta.Estado estado, int page, int size) {
         usuarioQueOpera(usuarioId);
@@ -263,7 +242,6 @@ public class OfertaService {
                 .orElseThrow(() -> new RecursoNoEncontradoException("La cuenta del usuario no existe"));
     }
 
-    /** Bloquea las dos cuentas en orden de id de usuario, para que dos aceptaciones cruzadas no se esperen en círculo. */
     private Cuentas bloquearCuentas(Participantes partes) {
         boolean compradorPrimero = partes.comprador().getId() < partes.vendedor().getId();
         Cuenta primera = cuentaBloqueada(compradorPrimero ? partes.comprador().getId() : partes.vendedor().getId());
@@ -271,7 +249,6 @@ public class OfertaService {
         return compradorPrimero ? new Cuentas(primera, segunda) : new Cuentas(segunda, primera);
     }
 
-    /** Bloquea las dos tenencias en orden de id de usuario. Si el comprador no tenía tokens del jugador, la crea. */
     private Tenencias bloquearTenencias(Participantes partes, Jugador jugador, BigDecimal precio) {
         Long compradorId = partes.comprador().getId();
         Long vendedorId = partes.vendedor().getId();
@@ -297,7 +274,6 @@ public class OfertaService {
                 .orElseThrow(() -> new OperacionNoValidaException("El usuario no tiene esa cantidad de tokens disponibles del jugador"));
     }
 
-    /** Lo del publicador está reservado; lo de quien acepta tiene que estar disponible. */
     private static void validarDisponibleDeQuienAcepta(boolean ofertaDeCompra, Cuentas cuentas, Tenencias tenencias,
                                                        int cantidad, BigDecimal importe) {
         if (ofertaDeCompra && tenencias.vendedor().getDisponible() < cantidad) {
@@ -321,7 +297,6 @@ public class OfertaService {
         tenencias.comprador().comprar(cantidad, precio);
     }
 
-    /** Estado de un usuario y de la oferta, para la auditoría de su transacción (research R3). */
     private static String snapshot(Cuenta cuenta, Tenencia tenencia, Oferta oferta) {
         return "{\"saldoUsuario\":" + cuenta.getSaldo().toPlainString()
                 + ",\"saldoReservadoUsuario\":" + cuenta.getSaldoReservado().toPlainString()

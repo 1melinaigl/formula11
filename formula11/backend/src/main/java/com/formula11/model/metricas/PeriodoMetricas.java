@@ -6,10 +6,6 @@ import java.time.ZoneId;
 import java.time.temporal.ChronoUnit;
 import java.util.Locale;
 
-/**
- * Período del tablero de métricas avanzadas (017): fechas inclusive y agrupación
- * por día o por semana. Por defecto, los últimos 30 días hasta hoy, por día.
- */
 public record PeriodoMetricas(LocalDate desde, LocalDate hasta, Agrupacion agrupacion) {
     static final int DIAS_POR_DEFECTO = 30;
     static final int DIAS_MAXIMOS = 366;
@@ -36,7 +32,6 @@ public record PeriodoMetricas(LocalDate desde, LocalDate hasta, Agrupacion agrup
         }
     }
 
-    /** Completa lo que falta con los valores por defecto y valida. {@code hoy} sale del Clock. */
     public static PeriodoMetricas de(LocalDate desde, LocalDate hasta, String agrupacion, LocalDate hoy) {
         LocalDate fin = hasta != null ? hasta : hoy;
         LocalDate inicio = desde != null ? desde : fin.minusDays(DIAS_POR_DEFECTO - 1L);
@@ -54,17 +49,14 @@ public record PeriodoMetricas(LocalDate desde, LocalDate hasta, Agrupacion agrup
         };
     }
 
-    /** Primer instante del período: {@code desde} a las 00:00 en la zona dada (la de negocio). */
     public Instant inicioInstante(ZoneId zona) {
         return desde.atStartOfDay(zona).toInstant();
     }
 
-    /** Primer instante después del período: el día siguiente a {@code hasta} a las 00:00 en la zona dada. */
     public Instant finInstanteExclusivo(ZoneId zona) {
         return hasta.plusDays(1).atStartOfDay(zona).toInstant();
     }
 
-    /** Unidad para {@code date_trunc} y {@code generate_series} de PostgreSQL. */
     public String unidad() {
         return agrupacion.unidad;
     }

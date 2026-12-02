@@ -5,10 +5,6 @@ import com.formula11.model.mercado.Oferta;
 import java.math.BigDecimal;
 import java.time.Instant;
 
-/**
- * Oferta P2P del contrato de la feature 019. Del publicador solo se muestra el nombre; {@code propia} indica si la
- * publicó el usuario que consulta.
- */
 public record OfertaResponse(
         Long id,
         String tipo,

@@ -11,25 +11,17 @@ import java.time.Instant;
 import com.formula11.model.jugadores.Jugador;
 import com.formula11.model.usuarios.Usuario;
 
-/**
- * Oferta del mercado P2P (feature 019): un usuario publica que compra o vende tokens de un jugador a un precio.
- * Otro usuario la acepta, entera o en partes, hasta que la cantidad pendiente llega a cero o el publicador la cancela.
- */
 @Entity
 @Table(name = "ofertas")
 public class Oferta {
     public enum Tipo { COMPRA, VENTA }
     public enum Estado { ABIERTA, COMPLETADA, CANCELADA }
 
-    /** El precio de una oferta puede apartarse hasta un 50% de la cotización vigente al publicarla. */
     public static final BigDecimal MARGEN_PRECIO = new BigDecimal("0.50");
     public static final int CANTIDAD_MAXIMA = 100;
     private static final int SCALE = 4;
 
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY) private Long id;
-    // EAGER: la consulta con lock trae la oferta sola y Hibernate carga publicador y jugador con selects aparte, así el
-    // lock queda en la fila de la oferta (no en el jugador) y la respuesta se arma fuera de la transacción sin proxies.
-    // Los listados los traen con join fetch.
     @ManyToOne(fetch = FetchType.EAGER, optional = false) @JoinColumn(name = "usuario_id", nullable = false) private Usuario usuario;
     @ManyToOne(fetch = FetchType.EAGER, optional = false) @JoinColumn(name = "jugador_id", nullable = false) private Jugador jugador;
     @Enumerated(EnumType.STRING) @Column(nullable = false, length = 10) private Tipo tipo;
@@ -62,7 +54,6 @@ public class Oferta {
         this.estado = Estado.ABIERTA;
     }
 
-    /** true si el precio está entre el 50% y el 150% de la cotización de referencia (bordes incluidos). */
     public static boolean precioEnBanda(BigDecimal precio, BigDecimal referencia) {
         if (precio == null || referencia == null || referencia.signum() <= 0) {
             return false;
@@ -78,7 +69,6 @@ public class Oferta {
         return referencia.multiply(BigDecimal.ONE.add(MARGEN_PRECIO)).setScale(SCALE, RoundingMode.HALF_UP);
     }
 
-    /** Descuenta tokens de la cantidad pendiente; al llegar a cero la oferta queda completada. */
     public void aceptar(int cantidad, Instant fecha) {
         verificarAbierta();
         if (cantidad <= 0) throw new DatoInvalidoException("La cantidad debe ser positiva");
@@ -96,7 +86,6 @@ public class Oferta {
         cerrar(Estado.CANCELADA, fecha);
     }
 
-    /** Importe de una cantidad de tokens al precio de la oferta. */
     public BigDecimal importe(int cantidad) {
         return precioUnitario.multiply(BigDecimal.valueOf(cantidad)).setScale(SCALE, RoundingMode.HALF_UP);
     }

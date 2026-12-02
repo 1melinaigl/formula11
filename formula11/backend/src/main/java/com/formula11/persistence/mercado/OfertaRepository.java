@@ -11,7 +11,6 @@ import org.springframework.data.repository.query.Param;
 import java.util.Optional;
 
 public interface OfertaRepository extends JpaRepository<Oferta, Long> {
-    /** Bloquea la fila de la oferta: aceptar y cancelar la misma oferta se hacen de a una (research R4). */
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select o from Oferta o where o.id = :id")
     Optional<Oferta> findByIdForUpdate(@Param("id") Long id);
@@ -35,7 +34,6 @@ public interface OfertaRepository extends JpaRepository<Oferta, Long> {
                                  @Param("tipo") Oferta.Tipo tipo,
                                  Pageable pageable);
 
-    /** Ofertas abiertas, con filtros opcionales por jugador y tipo. */
     default Page<Oferta> buscarAbiertas(Long jugadorId, Oferta.Tipo tipo, Pageable pageable) {
         return buscarPorEstado(Oferta.Estado.ABIERTA, jugadorId, tipo, pageable);
     }

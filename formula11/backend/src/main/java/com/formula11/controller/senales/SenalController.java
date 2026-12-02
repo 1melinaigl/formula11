@@ -12,7 +12,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-/** Endpoints de la feature 010: señales de jugadores subvaluados y panel de aciertos. */
 @RestController
 @RequestMapping("/api/senales")
 public class SenalController {

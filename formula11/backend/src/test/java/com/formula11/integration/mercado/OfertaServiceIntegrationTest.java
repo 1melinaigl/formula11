@@ -45,7 +45,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** Mercado P2P (feature 019) contra PostgreSQL real: flujos, consistencia, listados y convivencia con la 007. */
 @SpringBootTest
 @Testcontainers
 @ActiveProfiles("test")
@@ -87,7 +86,6 @@ class OfertaServiceIntegrationTest {
         bruno = usuarios.saveAndFlush(new Usuario("Bruno", "bruno-p2p@example.com", "hash"));
         cuentas.saveAndFlush(new Cuenta(ana, new BigDecimal("100")));
         cuentas.saveAndFlush(new Cuenta(bruno, new BigDecimal("100")));
-        // El superusuario ya vendió 10 tokens a Bruno: la suma de las tenencias del jugador es 100.
         tenencias.saveAndFlush(new Tenencia(superusuario, jugador, 90, BigDecimal.ONE));
         tenencias.saveAndFlush(new Tenencia(bruno, jugador, 10, BigDecimal.ONE));
     }
@@ -154,7 +152,6 @@ class OfertaServiceIntegrationTest {
         HistorialTransaccionesResultado deAna = portfolioService.historial(ana.getId(), ana.getId(), null, null, 0, 20);
         HistorialTransaccionesResultado deBruno = portfolioService.historial(bruno.getId(), bruno.getId(), null, null, 0, 20);
 
-        // El DTO se arma fuera de la transacción, como en el controller: la contraparte tiene que venir cargada.
         OperacionResponse compra = OperacionResponse.from(deAna.contenido().get(0).transaccion(), deAna.contenido().get(0).saldoPosterior());
         OperacionResponse venta = OperacionResponse.from(deBruno.contenido().get(0).transaccion(), deBruno.contenido().get(0).saldoPosterior());
         assertEquals("COMPRA", compra.tipo());

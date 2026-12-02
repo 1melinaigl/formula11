@@ -31,7 +31,6 @@ import com.formula11.model.usuarios.Rol;
 import com.formula11.model.usuarios.Usuario;
 
 @ExtendWith(org.mockito.junit.jupiter.MockitoExtension.class)
-// El @BeforeEach prepara el escenario completo de compra; los casos de rechazo cortan antes y no usan todos los stubs.
 @org.mockito.junit.jupiter.MockitoSettings(strictness = org.mockito.quality.Strictness.LENIENT)
 class MercadoServiceTest {
     @Mock UsuarioRepository usuarios;

@@ -12,19 +12,10 @@ import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
-/**
- * Alimenta las métricas de negocio desde los services sin tocarlos: cuenta las compras y ventas
- * confirmadas y mide cada recálculo de cotizaciones (manual o del job semanal). Corre por fuera de
- * {@code @Transactional}, así que cuando cuenta una operación el commit ya ocurrió.
- */
 @Aspect
 @Component
 @Order(MetricasNegocioAspect.ORDEN)
 public class MetricasNegocioAspect {
-    /**
-     * Después del ExposeInvocationInterceptor de Spring (HIGHEST_PRECEDENCE + 1), que necesita
-     * {@code @AfterReturning}, y antes que {@code @Transactional} (LOWEST_PRECEDENCE).
-     */
     static final int ORDEN = Ordered.HIGHEST_PRECEDENCE + 10;
 
     private static final Logger log = LoggerFactory.getLogger(MetricasNegocioAspect.class);
@@ -42,7 +33,6 @@ public class MetricasNegocioAspect {
             if (resultado == null || resultado.transaccion() == null) {
                 return;
             }
-            // Por nombre: si el modelo suma un tipo (por ejemplo, P2P), se cuenta sin tocar este aspecto.
             String tipo = resultado.transaccion().getTipo().name();
             metricas.registrarOperacionMercado(TipoOperacionMercado.valueOf(tipo));
         } catch (RuntimeException e) {
@@ -63,7 +53,6 @@ public class MetricasNegocioAspect {
         }
     }
 
-    /** Una falla al medir no puede tapar el resultado ni la excepción del recálculo. */
     private void cerrar(Timer.Sample muestra, boolean ok) {
         try {
             metricas.registrarRecalculo(muestra, ok);

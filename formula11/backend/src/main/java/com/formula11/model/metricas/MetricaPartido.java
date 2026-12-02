@@ -63,7 +63,6 @@ public class MetricaPartido {
         this.fuente = builder.fuente;
     }
 
-    /** Arma la métrica de un jugador en un partido; las estadísticas que no se indiquen quedan en cero. */
     public static Builder builder(Jugador jugador, LocalDate fechaPartido) {
         return new Builder(jugador, fechaPartido);
     }

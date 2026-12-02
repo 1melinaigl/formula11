@@ -5,14 +5,12 @@ import java.math.MathContext;
 import java.math.RoundingMode;
 import java.util.List;
 
-/** The two normalization levels used by valuation strategies. */
 public final class Normalizador {
     private static final MathContext MC = new MathContext(16, RoundingMode.HALF_UP);
 
     private Normalizador() {
     }
 
-    /** Unbounded z-score. A constant (or one-element) group has z-score zero. */
     public static double zScore(double value, List<Double> group) {
         if (group == null || group.isEmpty()) return 0d;
         double mean = group.stream().mapToDouble(Double::doubleValue).average().orElse(0d);
@@ -29,7 +27,6 @@ public final class Normalizador {
         return zScore(value, mean, deviation);
     }
 
-    /** Final score: z-score clipped to [-2, 2], then mapped to [0, 1]. */
     public static double scoreFinal(double value, List<Double> group) {
         if (group == null || group.size() < 2) return 0.5d;
         double mean = group.stream().mapToDouble(Double::doubleValue).average().orElse(0d);

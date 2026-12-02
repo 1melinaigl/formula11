@@ -36,10 +36,8 @@ class VariacionCotizacionTest {
 
     @Test
     void redondeaHalfUpADosDecimales() {
-        // (2.0001 / 2 - 1) * 100 = 0.005 exacto: HALF_UP sube a 0.01.
         assertEquals(new BigDecimal("0.01"),
                 VariacionCotizacion.porcentaje(new BigDecimal("2.0000"), new BigDecimal("2.0001")));
-        // (1 / 3 - 1) * 100 = -66.666...
         assertEquals(new BigDecimal("-66.67"),
                 VariacionCotizacion.porcentaje(new BigDecimal("3.0000"), new BigDecimal("1.0000")));
     }

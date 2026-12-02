@@ -33,11 +33,6 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/**
- * Orquesta la carga de métricas de WhoScored: recorre ligas y meses, saltea los partidos no terminados
- * o ya cargados (sin volver a descargarlos), y guarda cada partido en su propia transacción.
- * Una sola carga a la vez: la manual (asincrónica) y la del job semanal (sincrónica) comparten el lock.
- */
 @Service
 public class CargaMetricasService {
     private static final Logger log = LoggerFactory.getLogger(CargaMetricasService.class);
@@ -57,7 +52,7 @@ public class CargaMetricasService {
     private final ObjectProvider<CargaMetricasService> self;
     private final AtomicBoolean enCurso = new AtomicBoolean();
 
-    @SuppressWarnings("java:S107") // Las dependencias son las del servicio; agruparlas no aclara nada.
+    @SuppressWarnings("java:S107")
     public CargaMetricasService(WhoScoredPort port, WhoScoredProperties properties,
                                 CargaPartidoService cargaPartidoService,
                                 EjecucionMetricasRepository ejecucionRepository,
@@ -74,11 +69,6 @@ public class CargaMetricasService {
         this.self = self;
     }
 
-    /**
-     * Carga manual asincrónica. Sin fecha, carga los partidos nuevos (mes anterior y actual).
-     *
-     * @throws IllegalStateException si ya hay una carga en curso (se responde 409)
-     */
     public EjecucionMetricas iniciar(LocalDate desde) {
         if (!enCurso.compareAndSet(false, true)) {
             throw new IllegalStateException("Ya hay una carga de métricas en curso");
@@ -94,10 +84,6 @@ public class CargaMetricasService {
         }
     }
 
-    /**
-     * Carga sincrónica. La usa el job semanal (a través de ActualizacionMetricasPort).
-     * Si ya hay una carga en curso, no inicia otra y devuelve null.
-     */
     public EjecucionMetricas cargarSincronico(LocalDate desde) {
         if (!enCurso.compareAndSet(false, true)) {
             log.info("Carga de métricas omitida porque ya hay otra en curso");
@@ -111,7 +97,6 @@ public class CargaMetricasService {
         }
     }
 
-    /** Carga incremental: los partidos nuevos del mes anterior y del actual. */
     public void actualizarIncremental() {
         cargarSincronico(null);
     }
@@ -171,7 +156,6 @@ public class CargaMetricasService {
         return completa;
     }
 
-    /** Devuelve false si falló algún partido del mes. Se procesan todos aunque falle uno. */
     private boolean procesarMes(EjecucionMetricaLiga resumen, Liga liga, YearMonth mes, LocalDate desde) {
         boolean completo = true;
         for (PartidoWhoScoredResumen partido : port.listarPartidos(liga, mes)) {
@@ -180,7 +164,6 @@ public class CargaMetricasService {
         return completo;
     }
 
-    /** Devuelve false si el partido falló. Los no terminados y los ya cargados no se descargan. */
     private boolean procesarPartido(EjecucionMetricaLiga resumen, PartidoWhoScoredResumen partido,
                                     LocalDate desde) {
         resumen.sumarEncontrados();
@@ -208,7 +191,6 @@ public class CargaMetricasService {
                 && !cargaPartidoService.yaCargado(partido.idExterno());
     }
 
-    /** Sin fecha: incremental. Nunca antes del inicio de la temporada configurada. */
     LocalDate normalizarDesde(LocalDate desde) {
         LocalDate inicioTemporada = properties.getInicioTemporada();
         LocalDate efectiva = desde != null ? desde
@@ -245,13 +227,11 @@ public class CargaMetricasService {
                 .orElseThrow(() -> new NoSuchElementException("Ejecución no encontrada"));
     }
 
-    /** La última carga terminada (completada, parcial o fallida); las que siguen en curso no cuentan. */
     public Optional<EjecucionMetricas> ultimaTerminada() {
         return ejecucionRepository.findFirstByEstadoInAndFinNotNullOrderByFinDescIdDesc(
                 List.of(COMPLETADA, PARCIAL, FALLIDA));
     }
 
-    /** Estado de una ejecución con el resumen de cada liga procesada. */
     public ResumenEjecucion estado(Long ejecucionId) {
         return resumen(obtener(ejecucionId), ligaRepository.findByEjecucionId(ejecucionId));
     }
@@ -276,7 +256,6 @@ public class CargaMetricasService {
                 ejecucion.getFin(), resumenes, ejecucion.getCorrelationId());
     }
 
-    /** El contrato admite EN_CURSO, COMPLETADA o FALLIDA por liga. */
     private static String estadoLiga(EjecucionMetricas ejecucion, EjecucionMetricaLiga liga) {
         if (liga.getPartidosFallidos() > 0) {
             return FALLIDA;

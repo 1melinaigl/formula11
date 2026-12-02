@@ -12,7 +12,6 @@ import java.time.ZoneOffset;
 @Configuration
 public class ClockConfig {
 
-    /** Zona del negocio: define las semanas (lunes a domingo) y las fechas de cotización. */
     public static final ZoneId ZONA_NEGOCIO = ZoneId.of("America/Argentina/Buenos_Aires");
 
     @Bean

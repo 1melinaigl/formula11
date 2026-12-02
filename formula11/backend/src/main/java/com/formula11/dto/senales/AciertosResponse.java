@@ -6,7 +6,6 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
-/** Esquema {@code AciertosResponse}. */
 public record AciertosResponse(List<Semana> semanas, BigDecimal tasaAcierto, BigDecimal diferenciaPromedio) {
     public record Semana(LocalDate fecha, int senales, BigDecimal variacionSenalados, BigDecimal variacionMercado,
                          int aciertos) {

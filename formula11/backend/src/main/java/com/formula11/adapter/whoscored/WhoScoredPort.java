@@ -10,11 +10,6 @@ public interface WhoScoredPort {
 
     DatosPartidoWhoScored obtenerDatos(long partidoId);
 
-    /**
-     * Libera los recursos de una carga (por ejemplo, el navegador). Se llama al terminar cada carga,
-     * haya salido bien o mal. Por defecto no hace nada.
-     */
     default void finalizarCarga() {
-        // Las implementaciones sin recursos externos no necesitan liberar nada.
     }
 }

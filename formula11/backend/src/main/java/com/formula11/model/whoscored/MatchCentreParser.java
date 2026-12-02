@@ -68,7 +68,6 @@ public final class MatchCentreParser {
         }
     }
 
-    /** Los jugadores sin estadísticas no entraron a la cancha y se descartan. */
     private List<Jugador> parseEquipo(JsonNode team, int maxMinute, JsonNode events, JsonNode eventTypes) {
         List<Jugador> jugadores = new ArrayList<>();
         for (JsonNode player : team.path(PLAYERS)) {

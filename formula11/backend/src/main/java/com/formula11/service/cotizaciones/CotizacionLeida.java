@@ -7,7 +7,6 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
 
-/** Cotización leída para la API: precio y score con 4 decimales y variación contra la anterior. */
 public record CotizacionLeida(Long jugadorId, LocalDate fecha, BigDecimal precio, BigDecimal score,
                               BigDecimal variacion, String estrategia, int version) {
     private static final int DECIMALES = 4;

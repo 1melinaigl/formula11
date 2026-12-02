@@ -17,10 +17,6 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-/**
- * El health indicator de la carga de métricas contra PostgreSQL. Las cargas del test terminan en 2100
- * para quedar últimas aunque otros tests de la suite hayan guardado cargas, y se borran al final.
- */
 @SpringBootTest
 @ActiveProfiles("test")
 class CargaMetricasHealthIntegrationTest {

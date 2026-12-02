@@ -22,12 +22,6 @@ import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 import static com.tngtech.archunit.library.Architectures.layeredArchitecture;
 import static com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.slices;
 
-/**
- * Hace cumplir la arquitectura en capas descripta en el README.
- *
- * Las reglas se ejecutan desde métodos @Test de JUnit (y no con campos @ArchTest) porque
- * Surefire no ejecuta los tests del motor de ArchUnit en este proyecto: los reporta como 0 tests.
- */
 class ArquitecturaTest {
 
     private static final Set<String> AREAS = Set.of(
@@ -42,9 +36,6 @@ class ArquitecturaTest {
                 .importPackages("com.formula11");
     }
 
-    // Dto puede acceder a Service porque los DTOs de respuesta se construyen a partir de los
-    // resultados que devuelven los services (por ejemplo, RankingResultado). La dirección inversa
-    // (Service -> Dto) sigue prohibida por dtoSoloEsAccedidoPorControllerYDto.
     @Test
     void capasRespetanDependencias() {
         verificar(layeredArchitecture()

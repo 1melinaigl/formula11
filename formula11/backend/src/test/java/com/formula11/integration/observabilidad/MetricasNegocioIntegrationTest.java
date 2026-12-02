@@ -35,10 +35,6 @@ import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-/**
- * Las métricas de negocio con los services reales (el aspecto envuelve los proxies). Usa su propia base
- * para no mezclar operaciones con otros tests, y compara antes y después porque el registry es del contexto.
- */
 @SpringBootTest
 @Testcontainers
 @ActiveProfiles("test")

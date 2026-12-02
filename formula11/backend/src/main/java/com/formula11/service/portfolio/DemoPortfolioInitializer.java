@@ -27,7 +27,6 @@ import com.formula11.model.usuarios.Usuario;
 @Profile("local")
 @Order(2)
 public class DemoPortfolioInitializer implements ApplicationRunner {
-    // tokens que compra cada usuario de demo de cada jugador distintos para que los portfolios se diferencien.
     private static final int[] CANTIDADES = {10, 8, 5, 3};
     private final UsuarioRepository usuarioRepository;
     private final JugadorRepository jugadorRepository;
@@ -81,7 +80,6 @@ public class DemoPortfolioInitializer implements ApplicationRunner {
         }
     }
 
-    // el primer jugador (menor id) de cada liga, en el orden de Liga: uno por liga también sirve para mostrar en la demo la cotización de un jugador de cada liga.
     private static List<Jugador> unoPorLiga(List<Jugador> todos) {
         Map<Liga, Jugador> primeros = todos.stream().collect(Collectors.toMap(
                 Jugador::getLiga, jugador -> jugador,

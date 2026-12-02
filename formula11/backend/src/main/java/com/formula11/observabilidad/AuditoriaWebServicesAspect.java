@@ -13,17 +13,12 @@ import org.springframework.stereotype.Component;
 
 import java.util.concurrent.TimeUnit;
 
-/**
- * Deja una línea en el logger {@value #LOGGER_AUDITORIA} por cada llamada a un endpoint de la API,
- * termine bien o con error. Una falla al armar la línea nunca cambia la respuesta del endpoint.
- */
 @Aspect
 @Component
 public class AuditoriaWebServicesAspect {
     public static final String LOGGER_AUDITORIA = "AUDITORIA";
     public static final String ANONIMO = "anónimo";
 
-    // Un único logger: las fallas al registrar también quedan en el archivo de auditoría.
     private static final Logger AUDITORIA = LoggerFactory.getLogger(LOGGER_AUDITORIA);
 
     private final EnmascaradorParametros enmascarador;

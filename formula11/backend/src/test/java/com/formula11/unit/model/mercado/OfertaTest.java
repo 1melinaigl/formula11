@@ -20,7 +20,6 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** Reglas de una oferta P2P (feature 019), sin framework ni base de datos. */
 class OfertaTest {
     private static final Instant CREACION = Instant.parse("2026-11-28T12:00:00Z");
     private static final Instant CIERRE = Instant.parse("2026-11-28T13:00:00Z");

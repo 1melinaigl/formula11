@@ -6,7 +6,6 @@ import java.time.LocalDate;
 import java.util.*;
 import java.util.stream.Collectors;
 
-/** Continuity strategy based on the last six matches, with performance fallback. */
 public final class Consistencia implements EstrategiaValuacion {
     private final RendimientoPosicion rendimiento;
 
@@ -50,7 +49,6 @@ public final class Consistencia implements EstrategiaValuacion {
                     .map(Map.Entry::getValue).toList();
             scores.put(e.getKey(), Normalizador.scoreFinal(e.getValue(), group));
         }
-        // Players with insufficient history use the already normalized performance score.
         fallback.scores().forEach(scores::putIfAbsent);
         return new ResultadoValuacion(scores, raw, fallback.filasSinMinutos());
     }

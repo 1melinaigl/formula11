@@ -32,7 +32,6 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 class MetricasAvanzadasServiceTest {
-    /** 01:00 UTC del 30 es todavía el 29 en Buenos Aires: "hoy" sale de la zona de negocio. */
     private static final Clock RELOJ = Clock.fixed(Instant.parse("2026-11-30T01:00:00Z"), ZoneOffset.UTC);
     private static final LocalDate HOY = LocalDate.of(2026, 11, 29);
     private static final MedidorAciertos.Resultado SIN_ACIERTOS =

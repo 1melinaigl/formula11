@@ -20,7 +20,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.time.LocalDate;
 
-/** Endpoints de lectura de la feature 008: detalle de jugador, ranking, historial y cotización a una fecha. */
 @RestController
 @Validated
 @RequestMapping("/api/jugadores")

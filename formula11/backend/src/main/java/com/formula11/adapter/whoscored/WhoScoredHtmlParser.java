@@ -6,18 +6,6 @@ import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/**
- * Extrae los datos de una página de partido de WhoScored guardada desde el navegador.
- * Formato verificado en una página real (Ctrl+U):
- * <pre>
- * require.config.params["args"] = {
- *     matchId:1994169,
- *     matchCentreData: {...},
- *     matchCentreEventTypeJson: {...},
- *     ...
- * </pre>
- * Las claves no llevan comillas, así que se busca cada clave seguida de dos puntos.
- */
 public final class WhoScoredHtmlParser {
     private static final String DATA_KEY = "matchCentreData";
     private static final String TYPES_KEY = "matchCentreEventTypeJson";
@@ -69,13 +57,11 @@ public final class WhoScoredHtmlParser {
         }
     }
 
-    /** Sigue llaves y strings de JSON para saber dónde termina el objeto. */
     private static final class EstadoLectura {
         private int profundidad;
         private boolean dentroDeString;
         private boolean escape;
 
-        /** Devuelve true cuando el carácter cierra el objeto de nivel superior. */
         boolean avanzar(char actual) {
             if (dentroDeString) {
                 avanzarDentroDeString(actual);

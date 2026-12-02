@@ -23,7 +23,6 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
-/** 010: el recálculo genera señales después de cada semana y no falla si la generación falla. */
 class RecalculoServiceSenalesTest {
     private static final LocalDate PRIMER_DOMINGO = LocalDate.of(2026, 10, 18);
     private static final LocalDate SEGUNDO_DOMINGO = LocalDate.of(2026, 10, 25);

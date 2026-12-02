@@ -4,7 +4,6 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
-/** Tablero de métricas avanzadas (017): cada bloque sale de una consulta agregada. */
 public record MetricasAvanzadasResultado(PeriodoMetricas periodo,
                                          List<VolumenPeriodo> volumen,
                                          List<JugadorNegociado> jugadoresMasNegociados,
@@ -14,7 +13,6 @@ public record MetricasAvanzadasResultado(PeriodoMetricas periodo,
                                          List<PortfolioRanking> rankingPortfolios,
                                          AciertosSenales aciertosSenales) {
 
-    /** Operaciones y monto de un día o una semana, por canal. {@code inicio} es el día o el lunes. */
     public record VolumenPeriodo(LocalDate inicio, long operacionesSuperusuario, BigDecimal montoSuperusuario,
                                  long operacionesP2p, BigDecimal montoP2p) {
     }

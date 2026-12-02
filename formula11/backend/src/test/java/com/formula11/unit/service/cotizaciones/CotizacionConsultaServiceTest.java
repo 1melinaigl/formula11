@@ -48,7 +48,6 @@ import static org.mockito.Mockito.*;
 class CotizacionConsultaServiceTest {
     private static final String ACTIVA = "RENDIMIENTO_POSICION";
     private static final String OTRA = "CONSISTENCIA";
-    // 02:00 UTC del 29/10 son las 23:00 del 28/10 en Buenos Aires: la fecha de negocio es el 28.
     private static final Instant AHORA = Instant.parse("2026-10-29T02:00:00Z");
     private static final LocalDate HOY_NEGOCIO = LocalDate.of(2026, 10, 28);
     private static final LocalDate DOMINGO_1 = LocalDate.of(2026, 10, 11);
@@ -91,8 +90,6 @@ class CotizacionConsultaServiceTest {
     private static Cotizacion cotizacion(Jugador jugador, LocalDate fecha, String precio, String score, String estrategia) {
         return new Cotizacion(jugador, fecha, new BigDecimal(precio), new BigDecimal(score), estrategia, 1, Map.of());
     }
-
-    // ---------------------------------------------------------------- estrategia
 
     @Test
     void sinEstrategiaUsaLaActiva() {
@@ -143,8 +140,6 @@ class CotizacionConsultaServiceTest {
         assertTrue(resultado.cotizaciones().isEmpty());
     }
 
-    // ---------------------------------------------------------------- detalle
-
     @Test
     void detalleDevuelveLaUltimaCotizacionDeLaActivaConVariacion() {
         Cotizacion actual = cotizacion(jugador, DOMINGO_3, "1.1000", "0.73456789", ACTIVA);
@@ -179,8 +174,6 @@ class CotizacionConsultaServiceTest {
     void detalleDeJugadorInexistenteDa404() {
         assertThrows(RecursoNoEncontradoException.class, () -> service.detalle(99L));
     }
-
-    // ---------------------------------------------------------------- historial
 
     @Test
     void historialPideLasMasRecientesYCalculaLaVariacionDeLaPrimeraContraLaAnterior() {
@@ -231,8 +224,6 @@ class CotizacionConsultaServiceTest {
         assertThrows(RecursoNoEncontradoException.class, () -> service.historial(99L, null, null, null, 0, 20, false));
     }
 
-    // ---------------------------------------------------------------- vigente
-
     @Test
     void vigenteSinFechaUsaLaFechaDeNegocio() {
         Cotizacion actual = cotizacion(jugador, DOMINGO_3, "1.1000", "0.6", ACTIVA);
@@ -281,8 +272,6 @@ class CotizacionConsultaServiceTest {
 
         assertThrows(RecursoNoEncontradoException.class, () -> service.vigente(7L, null, null, false));
     }
-
-    // ---------------------------------------------------------------- ranking
 
     @Test
     @SuppressWarnings("unchecked")

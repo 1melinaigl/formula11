@@ -8,7 +8,6 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import java.math.BigDecimal;
 
-/** Cuerpo de POST /api/ofertas (feature 019). El publicador es el usuario del JWT. */
 public record OfertaRequest(
         @NotNull(message = "El jugador es obligatorio") Long jugadorId,
         @NotNull(message = "El tipo de oferta es obligatorio")

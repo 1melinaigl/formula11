@@ -5,7 +5,6 @@ import com.formula11.model.excepciones.DatoInvalidoException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
-/** Applies the weekly price formula without depending on persistence or Spring. */
 public final class CalculadoraPrecio {
     private CalculadoraPrecio() {
     }

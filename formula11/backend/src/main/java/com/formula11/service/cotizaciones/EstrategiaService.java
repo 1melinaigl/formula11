@@ -22,11 +22,6 @@ public class EstrategiaService {
         this.repository = repository; this.clock = clock; this.cacheInvalidator = cacheInvalidator;
     }
 
-    /**
-     * Una fila por estrategia: su versión vigente (la más nueva), marcada como activa si ese código es el activo.
-     * La marca se toma por código porque, al crear una versión de la estrategia activa, la fila activa sigue
-     * siendo la anterior.
-     */
     public List<EstrategiaResultado> listar() {
         List<Estrategia> todas = repository.findAll();
         Set<String> activas = new HashSet<>();
@@ -56,7 +51,6 @@ public class EstrategiaService {
     public EstrategiaResultado activar(String codigo) {
         Estrategia seleccionada = repository.findTopByCodigoOrderByVersionDesc(codigo)
                 .orElseThrow(() -> new NoSuchElementException("La estrategia no existe"));
-        // La base admite una sola activa (ux_estrategia_activa): la anterior tiene que bajarse antes de marcar la nueva.
         repository.findByActivaTrue().ifPresent(actual -> {
             actual.activar(false);
             repository.saveAndFlush(actual);

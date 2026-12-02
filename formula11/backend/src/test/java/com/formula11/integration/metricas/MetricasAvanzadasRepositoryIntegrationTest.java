@@ -38,14 +38,6 @@ import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-/**
- * Consultas agregadas del tablero contra PostgreSQL. Base propia: el {@code @BeforeEach} borra las
- * operaciones y los usuarios de prueba y carga un escenario con fechas controladas.
- *
- * <p>Escenario: el 2026-11-02, dos compras al superusuario (1 token a 1.5 y 2 tokens a 1.0) y una operación
- * P2P de 3 tokens a 0.4 (compra más venta con la misma oferta); el 2026-11-04 a las 23:30 de Buenos Aires
- * (02:30 UTC del 5), una venta al superusuario de 1 token a 2.0.
- */
 @SpringBootTest
 @Testcontainers
 @ActiveProfiles("test")

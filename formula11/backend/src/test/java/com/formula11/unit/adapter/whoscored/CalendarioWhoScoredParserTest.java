@@ -17,7 +17,6 @@ class CalendarioWhoScoredParserTest {
     private static final ZoneId BUENOS_AIRES = ZoneId.of("America/Argentina/Buenos_Aires");
     private final CalendarioWhoScoredParser parser = new CalendarioWhoScoredParser(new ObjectMapper());
 
-    /** Formato real de /tournaments/25544/data/?d=202610&isAggregate=false (recortado). */
     @Test
     void parseaElFormatoRealDelCalendario() {
         String json = """
@@ -41,7 +40,6 @@ class CalendarioWhoScoredParserTest {
         assertEquals("Leeds", terminado.equipoVisitante());
         assertEquals("FT", terminado.elapsed());
         assertEquals(Liga.PREMIER_LEAGUE, terminado.liga());
-        // 12:30 en Londres (horario de verano, UTC+1) son las 08:30 en Buenos Aires.
         assertEquals(LocalDateTime.of(2026, 10, 10, 8, 30), terminado.startTime().toLocalDateTime());
         assertEquals("-", partidos.get(1).elapsed());
     }
@@ -51,7 +49,6 @@ class CalendarioWhoScoredParserTest {
         assertTrue(parser.parse("{\"tournaments\":[]}", Liga.SERIE_A, LONDRES, BUENOS_AIRES).isEmpty());
     }
 
-    /** Casos: partido sin fecha, sin equipo visitante y sin id. */
     @ParameterizedTest
     @ValueSource(strings = {
             """
