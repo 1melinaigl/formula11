@@ -6,7 +6,6 @@ import App from '../../src/App'
 import { SesionProvider } from '../../src/context/SesionContext'
 import { server } from '../../src/test/server'
 
-// PortfolioResponse del contrato: totales y posiciones ya valuados por el backend; porcentajes en %.
 const portfolio = {
   usuarioId: 11,
   fechaValuacion: '2026-10-19',
@@ -98,11 +97,11 @@ describe('portfolio del usuario', () => {
     expect(screen.getByRole('table', { name: 'Tokens por jugador' })).toBeInTheDocument()
   })
 
-  it('muestra el error del portfolio con correlationId', async () => {
+  it('muestra el error del portfolio sin mostrar el código técnico', async () => {
     server.use(http.get('/api/usuarios/:id/portfolio', () => HttpResponse.json({ mensaje: 'Portfolio no disponible.', correlationId: 'pf-503' }, { status: 503 })))
     renderPortfolio()
     expect(await screen.findByRole('alert')).toHaveTextContent('Portfolio no disponible.')
-    expect(screen.getByText(/pf-503/)).toBeInTheDocument()
+    expect(screen.queryByText(/pf-503/)).not.toBeInTheDocument()
   })
 
   it('no consulta la API sin sesión', () => {

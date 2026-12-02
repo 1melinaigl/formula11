@@ -101,6 +101,8 @@
 
 @media (max-width: 760px) {
   .site-header { gap: 8px; }
+  .quick-nav { flex-wrap: wrap; }
+  .quick-nav a { flex: 1 0 auto; padding: 8px 10px; font-size: 18px; text-align: center; }
   .logo { font-size: 31px; }
   .breadcrumb { display: none; }
   .session-chip { margin-left: auto; }
@@ -149,7 +151,7 @@
 .ranking-strategy .btn:disabled { cursor: not-allowed; opacity: .4; }
 .ranking-strategy .alert, .ranking-strategy-note { flex-basis: 100%; margin: 0; }
 .ranking-strategy-note { color: var(--muted); font-size: 13px; }
-.ranking-filters .filter-chip { padding: 6px 12px; font-size: 13px; }
+.ranking-filters .filter-chip { padding: 8px 14px; font-size: 14px; }
 .ranking-filters .filter-chip[aria-pressed="true"] { background: var(--gold); color: var(--navy); }
 .ranking-table { width: 100%; border: 1px solid rgba(220, 240, 200, .35); border-collapse: collapse; background: rgba(3, 22, 10, .82); box-shadow: 5px 5px 0 rgba(0, 0, 0, .5); }
 .ranking-table th { padding: 10px 12px; border-bottom: 2px solid var(--cyan); color: var(--cyan); font: 400 16px var(--disp); letter-spacing: 1px; text-align: left; text-transform: uppercase; }
@@ -218,9 +220,11 @@
 @media (max-width: 760px) {
   .history-optional, .history-table .player-position { display: none; }
   .history-date { font-size: 12px; white-space: normal; }
+  .history-table th { padding: 8px 4px; font-size: 13px; letter-spacing: 0; }
+  .history-table td { padding: 8px 4px; font-size: 13px; }
+  .history-type { padding: 2px 4px; font-size: 10px; }
 }
 
-/* 008: señales y panel de aciertos. Reusan la tabla del ranking y las tarjetas del portfolio. */
 .signal-type { display: inline-block; padding: 2px 8px; border: 1px solid var(--gold); color: var(--gold); font-size: 12px; font-weight: 600; text-transform: uppercase; }
 .signal-help { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; }
 .signal-buy { padding: 4px 12px; font-size: 16px; white-space: nowrap; }
@@ -238,4 +242,83 @@
 @media (max-width: 760px) {
   .signals-liga, .signals-table .player-position, .aciertos-optional { display: none; }
   .signal-buy { padding: 4px 8px; font-size: 14px; white-space: normal; }
+}
+
+.p2p-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 8px 0 18px; padding: 12px 16px; border: 1px solid rgba(220, 240, 200, .35); border-left: 4px solid var(--cyan); background: rgba(3, 22, 10, .82); box-shadow: 5px 5px 0 rgba(0, 0, 0, .5); }
+.p2p-toolbar .market-note { margin: 0; color: var(--txt); }
+.p2p-toolbar a { color: var(--gold); font-weight: 600; text-decoration: none; }
+.p2p-toolbar a:hover { text-decoration: underline; }
+.p2p-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; color: var(--cyan); font: 400 16px var(--disp); letter-spacing: 1px; text-transform: uppercase; }
+.p2p-filter strong { font: 600 16px var(--body); letter-spacing: 0; text-transform: none; }
+.p2p-publish-open { padding: 6px 18px; font-size: 18px; }
+.p2p-publish { margin-bottom: 18px; }
+.p2p-publish-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.p2p-publish .market-form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; }
+.p2p-publish .market-form > * { grid-column: 2; }
+.p2p-publish .market-form > .market-type { grid-column: 1 / -1; }
+.p2p-publish .market-form > .market-balance { grid-column: 1; grid-row: 2 / span 7; align-self: start; margin: 0; padding: 12px 16px; border: 1px solid rgba(220, 240, 200, .25); background: rgba(6, 33, 15, .7); }
+.p2p-publish .market-submit { justify-self: start; }
+.p2p-tabs { display: flex; gap: 4px; border-bottom: 2px solid rgba(244, 233, 184, .35); }
+.p2p-tab { padding: 8px 22px; border: 1px solid transparent; border-bottom: 0; background: transparent; color: var(--muted); font: 400 22px var(--disp); letter-spacing: .06em; cursor: pointer; }
+.p2p-tab:hover { color: var(--txt); }
+.p2p-tab[aria-selected="true"] { border-color: rgba(244, 233, 184, .35); background: rgba(6, 33, 15, .85); color: var(--gold); box-shadow: inset 0 3px 0 var(--gold); }
+.p2p-tab:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.p2p-panel { min-width: 0; min-height: 0; padding-top: 16px; border-top: 0; }
+.p2p-help { margin: 0 0 14px; padding-bottom: 12px; border-bottom: 1px dashed rgba(220, 240, 200, .2); }
+.p2p-panel .ranking-filters { margin: 0 0 12px; }
+.p2p-panel .ranking-table { border: 0; background: transparent; box-shadow: none; }
+.p2p-panel .ranking-table th { padding-top: 6px; }
+.p2p-empty { margin: 18px 0 8px; color: var(--cyan); font: 400 22px var(--disp); letter-spacing: 1px; text-align: center; text-transform: uppercase; }
+.p2p-table td { vertical-align: middle; }
+.p2p-actions { white-space: nowrap; text-align: right; }
+.p2p-open { padding: 4px 12px; font-size: 15px; }
+.p2p-accept { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; }
+.p2p-accept input { width: 72px; min-height: 34px; padding: 4px 8px; border: 1px solid rgba(220, 240, 200, .4); background: rgba(0, 0, 0, .55); color: var(--txt); font: 600 15px var(--body); }
+.p2p-accept input[aria-invalid="true"] { border-color: var(--red); }
+.p2p-accept .market-error { flex-basis: 100%; min-height: 0; text-align: right; }
+.p2p-confirm, .p2p-close { padding: 4px 12px; font-size: 15px; }
+.p2p-confirm:disabled { cursor: progress; opacity: .6; }
+.p2p-own { display: inline-block; padding: 2px 8px; border: 1px solid var(--muted); color: var(--muted); font-size: 12px; font-weight: 600; text-transform: uppercase; }
+.p2p-state { font-size: 13px; font-weight: 600; text-transform: uppercase; }
+.p2p-state.abierta { color: var(--green); }
+.p2p-state.completada { color: var(--cyan); }
+.p2p-state.cancelada { color: var(--muted); }
+.p2p-link { margin: 0; }
+
+@media (max-width: 760px) {
+  .p2p-tab { flex: 1; padding: 8px 6px; font-size: 18px; }
+  .p2p-publish .market-form { grid-template-columns: minmax(0, 1fr); }
+  .p2p-publish .market-form > *, .p2p-publish .market-form > .market-balance { grid-column: 1; grid-row: auto; }
+  .p2p-publish .market-submit { justify-self: stretch; }
+}
+
+.metrics-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; margin: 12px 0 4px; padding: 14px 16px; border: 1px solid rgba(220, 240, 200, .35); background: rgba(3, 22, 10, .82); box-shadow: 5px 5px 0 rgba(0, 0, 0, .5); }
+.metrics-field { display: grid; gap: 4px; }
+.metrics-field label { color: var(--cyan); font: 400 14px var(--disp); letter-spacing: 1px; text-transform: uppercase; }
+.metrics-field input { min-height: 39px; padding: 6px 9px; border: 1px solid rgba(220, 240, 200, .4); background: rgba(0, 0, 0, .55); color: var(--txt); font: 600 14px var(--body); color-scheme: dark; }
+.metrics-field input:focus { border-color: var(--gold); outline: 2px solid var(--gold); outline-offset: 2px; }
+.metrics-filters .metrics-grouping { margin: 0; }
+.metrics-filters .btn { margin-left: auto; padding: 6px 22px; font-size: 18px; }
+.metrics-filters .btn:disabled { cursor: progress; opacity: .6; }
+.metrics-error { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 12px; }
+.metrics-chart { position: relative; min-height: 0; overflow: hidden; }
+.metrics-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 22px; align-items: start; }
+.metrics-section { min-width: 0; }
+.metrics-table { margin-bottom: 4px; }
+.metrics-player { display: grid; gap: 2px; }
+.metrics-player a, .metrics-player strong { color: var(--txt); font-weight: 600; text-decoration: none; }
+.metrics-player a:hover { color: var(--gold); text-decoration: underline; }
+.metrics-sub { color: var(--muted); font-size: 12px; }
+.metrics-hits { max-width: 640px; margin-top: 0; }
+
+@media (max-width: 900px) {
+  .metrics-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 760px) {
+  .metrics-optional { display: none; }
+  .metrics-table th { padding: 8px 4px; font-size: 13px; letter-spacing: 0; }
+  .metrics-table td { padding: 8px 4px; font-size: 13px; }
+  .metrics-player { overflow-wrap: anywhere; }
+  .metrics-filters .btn { flex: 1 1 100%; margin-left: 0; }
 }

@@ -1,4 +1,3 @@
-// Códigos del contrato (CodigoEstrategia): A = RENDIMIENTO_POSICION, B = CONSISTENCIA.
 export const ESTRATEGIAS = {
   RENDIMIENTO_POSICION: { nombre: 'Rendimiento por posición', color: '#ff8a1f' },
   CONSISTENCIA: { nombre: 'Consistencia', color: '#f4e9b8' },
@@ -17,12 +16,10 @@ export function colorEstrategia(estrategia, indice = 0) {
   return ESTRATEGIAS[estrategia]?.color || COLORES_EXTRA[indice % COLORES_EXTRA.length]
 }
 
-// El contrato manda porcentajes (12.5 = 12,5 %); en el front se manejan como fracción (0.125).
 export function porcentajeAFraccion(porcentaje) {
   return porcentaje == null ? null : Number(porcentaje) / 100
 }
 
-// HistorialCotizacionesResponse: { jugadorId, estrategia, cotizaciones: Cotizacion[] }, ordenadas por fecha ascendente.
 export function normalizarCotizaciones(data) {
   return (data?.cotizaciones || [])
     .filter((cotizacion) => cotizacion?.fecha && Number.isFinite(Number(cotizacion.precio)))
@@ -55,7 +52,6 @@ export function estrategiasPresentes(cotizaciones) {
   })
 }
 
-// Una fila por fecha con el precio de cada estrategia como columna, el formato que espera el gráfico.
 export function seriesPorFecha(cotizaciones) {
   const filas = new Map()
   for (const { fecha, estrategia, precio } of cotizaciones) {
@@ -74,7 +70,6 @@ export function resumenPorEstrategia(cotizaciones, estrategias = estrategiasPres
   })
 }
 
-// Las fechas llegan como YYYY-MM-DD; se formatean sin pasar por Date para no correrlas de día por la zona horaria.
 export function formatearFecha(fecha, { corta = false } = {}) {
   const [anio, mes, dia] = String(fecha).slice(0, 10).split('-')
   if (!anio || !mes || !dia) return String(fecha)

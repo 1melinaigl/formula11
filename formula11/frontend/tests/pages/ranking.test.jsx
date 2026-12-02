@@ -8,7 +8,6 @@ import { server } from '../../src/test/server'
 
 const jugador = (id, nombre, equipo, liga, posicion) => ({ id, nombre, equipo, liga, posicion })
 
-// RankingItem del contrato: variacion en porcentaje (20 = 20 %), null en la primera semana.
 const items = [
   { puesto: 1, jugador: jugador(5, 'Harry Kane', 'FC Bayern München', 'Bundesliga', 'DEL'), precio: 1.44, variacion: 20, score: 0.91 },
   { puesto: 2, jugador: jugador(7, 'Nicolò Barella', 'FC Internazionale Milano', 'Serie A', 'MED'), precio: 1.21, variacion: 10, score: 0.75 },
@@ -169,7 +168,7 @@ describe('ranking de jugadores', () => {
     renderRanking()
     expect(await screen.findByRole('heading', { name: 'Ranking de jugadores' })).toBeInTheDocument()
     expect(screen.getByRole('alert')).toHaveTextContent(mensaje)
-    expect(screen.getByText(new RegExp(`ranking-${status}`))).toBeInTheDocument()
+    expect(screen.queryByText(new RegExp(`ranking-${status}`))).not.toBeInTheDocument()
   })
 
   it('usa los fallbacks de clienteApi cuando falta mensaje o correlationId', async () => {
@@ -191,11 +190,11 @@ describe('ranking de jugadores', () => {
     renderRanking()
 
     expect(await screen.findByRole('alert')).toHaveTextContent('No se pudo completar la solicitud.')
-    expect(screen.getByText(/correlationId:/)).not.toHaveTextContent('No disponible')
+    expect(screen.queryByText(/correlationId/)).not.toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: 'Mediocampista' }))
     expect(await screen.findByRole('alert')).toHaveTextContent('La segunda consulta falló.')
-    expect(screen.getByText(/correlationId:/)).not.toHaveTextContent('No disponible')
+    expect(screen.queryByText(/correlationId/)).not.toBeInTheDocument()
   })
 
   it('limpia la sesión ante un 401 y renderiza el acceso denegado', async () => {

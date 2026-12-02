@@ -1,5 +1,6 @@
 .site-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 16px;
   padding: 14px 0 10px;
@@ -32,6 +33,11 @@ a.logo:hover { filter: brightness(1.15); }
   letter-spacing: 2px;
   text-transform: uppercase;
 }
+
+.quick-nav { display: flex; flex: 1 0 100%; gap: 6px; border: 1px solid rgba(220, 240, 200, .3); background: rgba(3, 22, 10, .82); overflow-x: auto; }
+.quick-nav a { padding: 6px 12px; border-bottom: 3px solid transparent; color: var(--txt); font: 400 20px var(--disp); letter-spacing: 1px; text-decoration: none; white-space: nowrap; text-transform: uppercase; }
+.quick-nav a:hover { color: var(--gold); }
+.quick-nav a.active { border-bottom-color: var(--gold); color: var(--gold); }
 
 .session-chip {
   padding: 6px 14px;
@@ -168,9 +174,12 @@ a.logo:hover { filter: brightness(1.15); }
 }
 
 .alert.show { display: block; }
-.alert code { display: block; margin-top: 4px; font-size: 11px; opacity: .7; }
 .status-message,
 .empty-state { color: var(--cyan); text-align: center; }
+
+.empty-state { margin: 14px 0; padding: 24px 20px; border: 1px solid rgba(220, 240, 200, .35); background: rgba(3, 22, 10, .82); box-shadow: 5px 5px 0 rgba(0, 0, 0, .5); }
+.empty-state h2 { margin: 0 0 6px; font: 400 26px var(--disp); letter-spacing: 1px; text-transform: uppercase; }
+.empty-state p { margin: 0; color: var(--txt); }
 
 .eyebrow { margin: 0; color: var(--cyan); font: 400 13px var(--body); letter-spacing: 2px; }
 .catalog-toolbar { display: grid; grid-template-columns: minmax(180px, 1.5fr) repeat(4, minmax(120px, 1fr)) auto; gap: 10px; align-items: end; margin: 18px 0 8px; padding: 14px; border: 1px solid rgba(220, 240, 200, .3); background: rgba(0, 0, 0, .35); }
@@ -179,7 +188,7 @@ a.logo:hover { filter: brightness(1.15); }
 .catalog-filter select:focus, .catalog-search input:focus { border-color: var(--gold); outline: 2px solid var(--gold); outline-offset: 2px; }
 .catalog-clear { padding: 7px 16px; font-size: 18px; }
 .filter-chips { display: flex; grid-column: 1 / -1; flex-wrap: wrap; gap: 6px; }
-.filter-chip { padding: 4px 9px; border: 1px solid var(--gold); background: rgba(240, 212, 106, .15); color: var(--gold); cursor: pointer; font: 600 12px var(--body); }
+.filter-chip { padding: 4px 9px; border: 1px solid var(--gold); background: rgba(3, 22, 10, .85); color: var(--gold); cursor: pointer; font: 600 12px var(--body); }
 .catalog-pagination { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 18px; color: var(--cyan); font: 400 18px var(--disp); letter-spacing: 1px; text-transform: uppercase; }
 .catalog-pagination .btn { padding: 7px 16px; font-size: 18px; }
 .catalog-pagination .btn:disabled { cursor: not-allowed; opacity: .4; }
@@ -198,9 +207,8 @@ a.logo:hover { filter: brightness(1.15); }
 .player-details dt { color: var(--cyan); font: 400 17px var(--disp); text-transform: uppercase; }
 .player-details dd { margin: 0; }
 .back-to-list { display: none; font-size: 18px; }
-.catalog-empty, .correlation-id { display: block; padding: 28px 20px; color: var(--cyan); text-align: center; }
-.catalog-empty { border: 1px solid rgba(220, 240, 200, .35); }
-.correlation-id { padding: 0; margin-top: -8px; color: var(--muted); font-size: 12px; }
+.catalog-empty { display: block; padding: 28px 20px; color: var(--cyan); text-align: center; }
+.catalog-empty { border: 1px solid rgba(220, 240, 200, .35); background: rgba(3, 22, 10, .82); }
 
 @media (max-width: 1024px) {
   .catalog-toolbar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -219,7 +227,6 @@ a.logo:hover { filter: brightness(1.15); }
   .catalog-toolbar { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* 008: alerta global de señales. El mockup no la tiene: reusa .panel, .btn y los colores de ganancia. */
 .signal-alert { position: fixed; top: 76px; right: 20px; z-index: 20; width: min(360px, calc(100vw - 40px)); padding: 12px 16px 14px; border-left: 6px solid var(--gold); }
 .signal-alert-title { margin: 0 0 8px; color: var(--gold); font: 400 24px var(--disp); letter-spacing: 1px; text-transform: uppercase; }
 .signal-alert-list { display: grid; gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; font-size: 14px; }
@@ -231,5 +238,4 @@ a.logo:hover { filter: brightness(1.15); }
 @media (max-width: 760px) {
   .signal-alert { position: static; width: auto; margin: 8px 12px 0; }
 }
-/* El contenido principal recibe el foco por código al cerrar la alerta; no necesita contorno. */
 #contenido:focus { outline: none; }

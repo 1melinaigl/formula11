@@ -2,8 +2,7 @@ package com.formula11.model.senales;
 
 import com.formula11.model.excepciones.DatoInvalidoException;
 
-import com.formula11.model.Senal;
-import com.formula11.model.VariacionCotizacion;
+import com.formula11.model.cotizaciones.VariacionCotizacion;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -14,14 +13,6 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-/**
- * Detecta jugadores subvaluados en una semana. Regla de dominio pura: sin Spring ni base de datos.
- * <ul>
- *   <li>ENTRE_ESTRATEGIAS: la otra estrategia valora al jugador al menos un umbral más que la activa.</li>
- *   <li>PRECIO_ATRASADO: la mediana de precios de sus pares (misma posición, score parecido) supera su precio
- *   al menos en el umbral.</li>
- * </ul>
- */
 public final class DetectorSenales {
     private static final BigDecimal DOS = BigDecimal.valueOf(2);
     private static final Comparator<Detectada> POR_BRECHA = Comparator
@@ -31,7 +22,6 @@ public final class DetectorSenales {
     private DetectorSenales() {
     }
 
-    /** Jugador que jugó en la semana, con su precio y score de la estrategia activa y su precio en la otra. */
     public record Candidato(long jugadorId, String posicion, BigDecimal precio, BigDecimal score,
                             BigDecimal precioOtraEstrategia) {
         public Candidato {
@@ -112,7 +102,6 @@ public final class DetectorSenales {
                 candidato.precio().setScale(4, RoundingMode.HALF_UP), estimado.setScale(4, RoundingMode.HALF_UP)));
     }
 
-    /** Mediana de una lista ordenada; con cantidad par, el promedio de los dos centrales con 4 decimales. */
     static BigDecimal mediana(List<BigDecimal> ordenados) {
         int medio = ordenados.size() / 2;
         if (ordenados.size() % 2 == 1) {

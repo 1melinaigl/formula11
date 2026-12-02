@@ -8,7 +8,6 @@ import { server } from '../../src/test/server'
 
 const barella = { id: 7, nombre: 'Nicolò Barella', equipo: 'FC Internazionale Milano', liga: 'Serie A', posicion: 'MED' }
 
-// Formas del contrato: PortfolioResponse, MercadoJugadorResponse y OperacionResponse.
 function portfolio(saldo, posiciones = []) {
   return { usuarioId: 11, fechaValuacion: '2026-10-19', saldo, invertido: 0, valorTenencias: 0, ganancia: 0, gananciaPorcentaje: 0, posiciones }
 }
@@ -155,7 +154,7 @@ describe('mercado: compra y venta de tokens', () => {
   it.each([
     [409, 'El superusuario no tiene tokens suficientes de ese jugador.'],
     [422, 'El usuario no tiene saldo suficiente.'],
-  ])('muestra el error %i del backend con mensaje y correlationId', async (status, mensaje) => {
+  ])('muestra el error %i del backend sin mostrar el código técnico', async (status, mensaje) => {
     usarDatos({ portfolios: [portfolio(50)] })
     server.use(http.post('/api/ordenes/compra', () => HttpResponse.json(
       { mensaje, timestamp: '2026-10-24T12:00:00Z', correlationId: `orden-${status}` },
@@ -167,7 +166,7 @@ describe('mercado: compra y venta de tokens', () => {
 
     await user.click(panel.getByRole('button', { name: 'Comprar 1 token' }))
     expect(await panel.findByRole('alert')).toHaveTextContent(mensaje)
-    expect(panel.getByText(new RegExp(`orden-${status}`))).toBeInTheDocument()
+    expect(panel.queryByText(new RegExp(`orden-${status}`))).not.toBeInTheDocument()
     expect(panel.queryByRole('status')).not.toBeInTheDocument()
   })
 
@@ -319,7 +318,7 @@ describe('mercado: roles, doble envío y recuperación (005)', () => {
 
     await user.click(panel.getByRole('button', { name: 'Comprar 1 token' }))
     expect(await panel.findByRole('alert')).toHaveTextContent('Portfolio no disponible.')
-    expect(panel.getByText(/recarga-503/)).toBeInTheDocument()
+    expect(panel.queryByText(/recarga-503/)).not.toBeInTheDocument()
     expect(panel.getByRole('status')).toHaveTextContent('Compraste 1 token')
 
     await user.click(panel.getByRole('button', { name: 'Reintentar' }))
@@ -375,7 +374,7 @@ describe('mercado: roles, doble envío y recuperación (005)', () => {
     renderDetalle()
     const panel = await panelOperar()
     expect(panel.getByRole('alert')).toHaveTextContent('Portfolio no disponible.')
-    expect(panel.getByText(/portfolio-503/)).toBeInTheDocument()
+    expect(panel.queryByText(/portfolio-503/)).not.toBeInTheDocument()
     expect(panel.queryByLabelText('Cantidad de tokens')).not.toBeInTheDocument()
   })
 

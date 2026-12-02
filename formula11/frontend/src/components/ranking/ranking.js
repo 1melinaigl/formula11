@@ -2,8 +2,6 @@ import { porcentajeAFraccion } from '../cotizaciones/cotizaciones'
 
 export const TAMANO_PAGINA_RANKING = 20
 
-// RankingPageResponse: página con estrategia, versión y fecha de la última cotización,
-// y filas { puesto, jugador, precio, variacion (%), score } ya ordenadas por el backend.
 export function normalizarRanking(data) {
   return {
     filas: (data?.content || [])

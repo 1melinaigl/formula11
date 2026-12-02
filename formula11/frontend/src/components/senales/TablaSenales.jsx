@@ -3,11 +3,8 @@ import PosicionJugador from '../catalogo/PosicionJugador'
 import { formatearFecha, formatearPrecio } from '../cotizaciones/cotizaciones'
 import { TIPOS_SENAL, formatearPorcentaje } from './senales'
 
-// El botón de compra solo se muestra si puedeComprar (rol USUARIO). Mientras una compra está en curso
-// se deshabilitan todos, para no mandar dos órdenes a la vez.
 export default function TablaSenales({ senales, puedeComprar, enviandoId, comprar }) {
   return (
-    // El contenedor scrollea si la tabla no entra: la página nunca supera el ancho de la ventana.
     <div className="signals-table-wrap">
     <table className="ranking-table signals-table">
       <caption className="visually-hidden">Señales de jugadores subvaluados</caption>

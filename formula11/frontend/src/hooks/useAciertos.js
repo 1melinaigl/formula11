@@ -3,7 +3,6 @@ import { endpoints } from '../api/endpoints'
 import { normalizarAciertos } from '../components/senales/senales'
 import { useSesion } from './useSesion'
 
-// Panel de aciertos: una sola consulta al entrar a /senales, independiente de la lista.
 export function useAciertos() {
   const { usuario, solicitarProtegida } = useSesion()
   const [estado, setEstado] = useState({ aciertos: normalizarAciertos(null), cargando: Boolean(usuario), error: null })

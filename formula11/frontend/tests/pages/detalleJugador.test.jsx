@@ -8,7 +8,6 @@ import { server } from '../../src/test/server'
 
 const barella = { id: 7, nombre: 'Nicolò Barella', equipo: 'FC Internazionale Milano', liga: 'Serie A', posicion: 'MED', cotizacionActual: null }
 
-// HistorialCotizacionesResponse del contrato: variacion en porcentaje (10 = 10 %), null en la primera semana.
 const historial = {
   RENDIMIENTO_POSICION: {
     jugadorId: 7,
@@ -112,7 +111,7 @@ describe('detalle de jugador con cotizaciones', () => {
     const resumen = await screen.findByRole('list', { name: 'Cotización vigente' })
     expect(within(resumen).getByText('Rendimiento por posición')).toBeInTheDocument()
     expect(screen.getByRole('alert')).toHaveTextContent('La estrategia alternativa no está permitida.')
-    expect(screen.getByText(/alternative-403/)).toBeInTheDocument()
+    expect(screen.queryByText(/alternative-403/)).not.toBeInTheDocument()
   })
 
   it('muestra Sin cotizaciones para la alternativa sin inventar un precio', async () => {
@@ -154,7 +153,7 @@ describe('detalle de jugador con cotizaciones', () => {
     renderDetalle()
     expect(await screen.findByRole('heading', { name: 'Nicolò Barella' })).toBeInTheDocument()
     expect(screen.getByRole('alert')).toHaveTextContent('No se pudieron obtener las cotizaciones.')
-    expect(screen.getByText(/quotes-500/)).toBeInTheDocument()
+    expect(screen.queryByText(/quotes-500/)).not.toBeInTheDocument()
   })
 
   it('limpia la sesión cuando una consulta protegida responde 401', async () => {
@@ -179,7 +178,7 @@ describe('detalle de jugador con cotizaciones', () => {
     renderDetalle('/jugadores/7', true, 'SUPERUSUARIO')
 
     expect(await screen.findByRole('alert')).toHaveTextContent('No se pudo obtener la configuración de estrategias.')
-    expect(screen.getByText(/correlationId:/)).toBeInTheDocument()
+    expect(screen.queryByText(/correlationId:/)).not.toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Nicolò Barella' })).toBeInTheDocument()
   })
 
@@ -200,6 +199,40 @@ describe('detalle de jugador con cotizaciones', () => {
     expect(screen.queryByText('Cargando jugador...')).not.toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: 'Detalle del jugador' })).not.toBeInTheDocument()
     expect(consultas).toBe(0)
+  })
+
+  it('pagina el historial sin cambiar la cotización vigente del resumen', async () => {
+    const paginas = []
+    server.use(http.get('/api/jugadores/:id/cotizaciones', ({ request }) => {
+      const url = new URL(request.url)
+      const page = Number(url.searchParams.get('page'))
+      paginas.push({ page, size: url.searchParams.get('size') })
+      const anteriores = [
+        { jugadorId: 7, fecha: '2026-09-28', precio: 0.9, score: 0.4, variacion: null, estrategia: 'RENDIMIENTO_POSICION', version: 1 },
+        { jugadorId: 7, fecha: '2026-10-05', precio: 1, score: 0.5, variacion: 11.11, estrategia: 'RENDIMIENTO_POSICION', version: 1 },
+      ]
+      return HttpResponse.json({
+        ...historial.RENDIMIENTO_POSICION,
+        cotizaciones: page === 0 ? historial.RENDIMIENTO_POSICION.cotizaciones : anteriores,
+        page,
+        size: 12,
+        totalElements: 4,
+        totalPages: 2,
+      })
+    }))
+    const user = userEvent.setup()
+    renderDetalle()
+
+    const paginacion = await screen.findByRole('navigation', { name: 'Paginación de las cotizaciones' })
+    expect(within(paginacion).getByText('Página 1 de 2')).toBeInTheDocument()
+    await user.click(within(paginacion).getByRole('button', { name: 'Más antiguas' }))
+
+    expect(await screen.findByText('05/10/2026')).toBeInTheDocument()
+    expect(within(paginacion).getByText('Página 2 de 2')).toBeInTheDocument()
+    expect(screen.queryByText('19/10/2026')).not.toBeInTheDocument()
+    const resumen = screen.getByRole('list', { name: 'Cotización vigente' })
+    expect(within(resumen).getByText(/1,21/)).toBeInTheDocument()
+    expect(paginas).toEqual([{ page: 0, size: '12' }, { page: 1, size: '12' }])
   })
 
   it('se abre desde la ficha del catálogo y vuelve al catálogo', async () => {

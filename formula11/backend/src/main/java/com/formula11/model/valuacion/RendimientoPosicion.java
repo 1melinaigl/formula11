@@ -6,7 +6,6 @@ import java.util.*;
 import java.util.function.ToDoubleFunction;
 import java.util.stream.Collectors;
 
-/** Performance strategy: aggregate matches, standardize metrics, weight, normalize by position. */
 public final class RendimientoPosicion implements EstrategiaValuacion {
     private static final String RATING = "rating";
     private static final Map<String, ToDoubleFunction<MetricaPartidoInput>> METRICS = Map.ofEntries(
@@ -86,13 +85,19 @@ public final class RendimientoPosicion implements EstrategiaValuacion {
         return partes[partes.length - 1];
     }
 
+    private static void acumularMetricas(MetricaPartidoInput value, Map<String, List<Double>> valuesByMetric) {
+        for (var metric : METRICS.entrySet()) {
+            double number = metric.getValue().applyAsDouble(value);
+            if (!Double.isNaN(number)) {
+                valuesByMetric.computeIfAbsent(metric.getKey(), k -> new ArrayList<>()).add(number);
+            }
+        }
+    }
+
     private static Map<String, Double> promedios(List<MetricaPartidoInput> values) {
         Map<String, List<Double>> valuesByMetric = new HashMap<>();
         for (var value : values) {
-            for (var metric : METRICS.entrySet()) {
-                double number = metric.getValue().applyAsDouble(value);
-                if (!Double.isNaN(number)) valuesByMetric.computeIfAbsent(metric.getKey(), k -> new ArrayList<>()).add(number);
-            }
+            acumularMetricas(value, valuesByMetric);
         }
         return valuesByMetric.entrySet().stream().collect(Collectors.toMap(Map.Entry::getKey,
                 e -> e.getValue().stream().mapToDouble(Double::doubleValue).average().orElse(0)));

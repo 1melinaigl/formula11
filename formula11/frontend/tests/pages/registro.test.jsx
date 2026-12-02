@@ -27,7 +27,7 @@ describe('registro', () => {
     expect(screen.getByText('La contraseña debe tener entre 8 y 72 caracteres.')).toBeInTheDocument()
   })
 
-  it('muestra un conflicto de email con mensaje y correlationId', async () => {
+  it('muestra un conflicto de email sin mostrar el código técnico', async () => {
     const user = userEvent.setup()
     renderRegistro()
     await user.type(screen.getByLabelText('Nombre'), 'Ana')
@@ -36,7 +36,7 @@ describe('registro', () => {
     await user.click(screen.getByRole('button', { name: 'Crear cuenta', exact: true }))
 
     expect(await screen.findByText('El email ya está registrado.')).toBeInTheDocument()
-    expect(screen.getByText(/correlationId:/)).toBeInTheDocument()
+    expect(screen.queryByText(/correlationId:/)).not.toBeInTheDocument()
   })
 
   it('muestra la cuenta creada sin token y deja la sesión iniciada', async () => {
@@ -63,6 +63,6 @@ describe('registro', () => {
     await user.click(screen.getByRole('button', { name: 'Crear cuenta', exact: true }))
 
     expect(await screen.findByText('Datos inválidos.')).toBeInTheDocument()
-    expect(screen.getByText(/registro-400/)).toBeInTheDocument()
+    expect(screen.queryByText(/registro-400/)).not.toBeInTheDocument()
   })
 })

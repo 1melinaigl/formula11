@@ -3,7 +3,6 @@ import { useActivarEstrategia } from '../../hooks/useActivarEstrategia'
 import AvisoError from '../comun/AvisoError'
 import { ESTRATEGIAS } from '../cotizaciones/cotizaciones'
 
-// Se elige y después se confirma con el botón, porque el cambio afecta a todo el mercado.
 export default function SelectorEstrategia({ estrategiaActiva, alActivar }) {
   const [elegida, setElegida] = useState(null)
   const { enviando, error, activar } = useActivarEstrategia(alActivar)
