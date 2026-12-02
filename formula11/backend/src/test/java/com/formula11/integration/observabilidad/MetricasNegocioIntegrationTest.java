@@ -84,7 +84,9 @@ class MetricasNegocioIntegrationTest {
         Usuario sinSaldo = usuarioConSaldo(BigDecimal.ZERO);
         double comprasAntes = operaciones("compra");
 
-        assertThrows(OperacionNoValidaException.class, () -> mercado.comprar(sinSaldo.getId(), jugador.getId(), 1));
+        long sinSaldoId = sinSaldo.getId();
+        long jugadorId = jugador.getId();
+        assertThrows(OperacionNoValidaException.class, () -> mercado.comprar(sinSaldoId, jugadorId, 1));
 
         assertEquals(comprasAntes, operaciones("compra"));
     }

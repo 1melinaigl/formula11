@@ -92,9 +92,11 @@ public class OfertaService {
             reservarTokens(usuarioId, jugadorId, cantidad);
         }
         Oferta guardada = ofertaRepository.save(oferta);
-        log.info("p2p_oferta_publicada ofertaId={} tipo={} usuarioId={} jugadorId={} cantidad={} precio={} correlationId={}",
-                guardada.getId(), tipo, usuarioId, jugadorId, cantidad, guardada.getPrecioUnitario().toPlainString(),
-                MDC.get(CorrelationIdFilter.MDC_KEY));
+        if (log.isInfoEnabled()) {
+            log.info("p2p_oferta_publicada ofertaId={} tipo={} usuarioId={} jugadorId={} cantidad={} precio={} correlationId={}",
+                    guardada.getId(), tipo, usuarioId, jugadorId, cantidad, guardada.getPrecioUnitario().toPlainString(),
+                    MDC.get(CorrelationIdFilter.MDC_KEY));
+        }
         return guardada;
     }
 
@@ -134,10 +136,12 @@ public class OfertaService {
         auditoriaRepository.save(new AuditoriaMercado(aceptante, venta, antesVendedor,
                 snapshot(cuentas.vendedor(), tenencias.vendedor(), oferta), fecha));
         metricasNegocio.registrarOperacionMercado(TipoOperacionMercado.P2P);
-        log.info("p2p_oferta_aceptada ofertaId={} aceptanteId={} compradorId={} vendedorId={} jugadorId={} cantidad={} "
-                        + "pendiente={} correlationId={}",
-                oferta.getId(), usuarioId, partes.comprador().getId(), partes.vendedor().getId(), jugador.getId(),
-                cantidad, oferta.getCantidadPendiente(), MDC.get(CorrelationIdFilter.MDC_KEY));
+        if (log.isInfoEnabled()) {
+            log.info("p2p_oferta_aceptada ofertaId={} aceptanteId={} compradorId={} vendedorId={} jugadorId={} cantidad={} "
+                            + "pendiente={} correlationId={}",
+                    oferta.getId(), usuarioId, partes.comprador().getId(), partes.vendedor().getId(), jugador.getId(),
+                    cantidad, oferta.getCantidadPendiente(), MDC.get(CorrelationIdFilter.MDC_KEY));
+        }
 
         return ofertaDeCompra
                 ? new ResultadoOperacion(venta, cuentas.vendedor().getSaldo())
@@ -162,8 +166,10 @@ public class OfertaService {
             tenenciaRepository.save(tenencia);
         }
         oferta.cancelar(Instant.now(clock));
-        log.info("p2p_oferta_cancelada ofertaId={} usuarioId={} liberado={} correlationId={}",
-                oferta.getId(), usuarioId, pendiente, MDC.get(CorrelationIdFilter.MDC_KEY));
+        if (log.isInfoEnabled()) {
+            log.info("p2p_oferta_cancelada ofertaId={} usuarioId={} liberado={} correlationId={}",
+                    oferta.getId(), usuarioId, pendiente, MDC.get(CorrelationIdFilter.MDC_KEY));
+        }
         return oferta;
     }
 
