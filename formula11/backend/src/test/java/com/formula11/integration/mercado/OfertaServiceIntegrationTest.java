@@ -178,9 +178,11 @@ class OfertaServiceIntegrationTest {
     void ofertaDeVentaConTokensReservados() {
         Oferta oferta = ofertaService.publicar(bruno.getId(), jugador.getId(), Oferta.Tipo.VENTA, 3, new BigDecimal("1.1"));
 
-        assertThrows(OperacionNoValidaException.class, () -> mercadoService.vender(bruno.getId(), jugador.getId(), 8));
+        long brunoId = bruno.getId();
+        long jugadorId = jugador.getId();
+        assertThrows(OperacionNoValidaException.class, () -> mercadoService.vender(brunoId, jugadorId, 8));
         assertThrows(OperacionNoValidaException.class,
-                () -> ofertaService.publicar(bruno.getId(), jugador.getId(), Oferta.Tipo.VENTA, 8, BigDecimal.ONE));
+                () -> ofertaService.publicar(brunoId, jugadorId, Oferta.Tipo.VENTA, 8, BigDecimal.ONE));
         mercadoService.vender(bruno.getId(), jugador.getId(), 7);
 
         ofertaService.aceptar(ana.getId(), oferta.getId(), 3);
@@ -197,7 +199,9 @@ class OfertaServiceIntegrationTest {
     void conSaldoReservadoNoSePuedeComprarAlSuperusuarioMasQueLoDisponible() {
         ofertaService.publicar(ana.getId(), jugador.getId(), Oferta.Tipo.COMPRA, 60, BigDecimal.ONE);
 
-        assertThrows(OperacionNoValidaException.class, () -> mercadoService.comprar(ana.getId(), jugador.getId(), 41));
+        long anaId = ana.getId();
+        long jugadorId = jugador.getId();
+        assertThrows(OperacionNoValidaException.class, () -> mercadoService.comprar(anaId, jugadorId, 41));
         mercadoService.comprar(ana.getId(), jugador.getId(), 40);
 
         assertEquals(new BigDecimal("60.0000"), cuentaDe(ana).getSaldo());
@@ -215,7 +219,9 @@ class OfertaServiceIntegrationTest {
         assertEquals(3, cancelada.getCantidadPendiente());
         assertEquals(new BigDecimal("98.0000"), cuentaDe(ana).getSaldo());
         assertEquals(new BigDecimal("0.0000"), cuentaDe(ana).getSaldoReservado());
-        assertThrows(ConflictoMercadoException.class, () -> ofertaService.aceptar(bruno.getId(), oferta.getId(), 1));
+        long brunoId = bruno.getId();
+        long ofertaId = oferta.getId();
+        assertThrows(ConflictoMercadoException.class, () -> ofertaService.aceptar(brunoId, ofertaId, 1));
     }
 
     @Test
@@ -238,7 +244,8 @@ class OfertaServiceIntegrationTest {
         assertEquals(4, todas.totalElements());
         assertEquals(3, deAna.totalElements());
         assertEquals(List.of(cancelada.getId()), ids(canceladasDeAna));
-        assertThrows(SuperusuarioNoOperaException.class, () -> ofertaService.listarPropias(superusuario.getId(), null, 0, 20));
+        long superusuarioId = superusuario.getId();
+        assertThrows(SuperusuarioNoOperaException.class, () -> ofertaService.listarPropias(superusuarioId, null, 0, 20));
     }
 
     private static List<Long> ids(PaginaOfertas pagina) {

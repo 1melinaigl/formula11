@@ -48,8 +48,10 @@ class ReservasMercadoTest {
     void noSePuedeReservarNiDebitarMasQueElDisponible() {
         cuenta.reservar(new BigDecimal("80"));
 
-        assertThrows(CantidadInsuficienteException.class, () -> cuenta.reservar(new BigDecimal("20.0001")));
-        assertThrows(CantidadInsuficienteException.class, () -> cuenta.debitar(new BigDecimal("21")));
+        BigDecimal reservaExcesiva = new BigDecimal("20.0001");
+        assertThrows(CantidadInsuficienteException.class, () -> cuenta.reservar(reservaExcesiva));
+        BigDecimal debitoExcesivo = new BigDecimal("21");
+        assertThrows(CantidadInsuficienteException.class, () -> cuenta.debitar(debitoExcesivo));
         cuenta.debitar(new BigDecimal("20"));
         assertEquals(new BigDecimal("80.0000"), cuenta.getSaldo());
         assertEquals(new BigDecimal("0.0000"), cuenta.getSaldoDisponible());
@@ -61,7 +63,8 @@ class ReservasMercadoTest {
         cuenta.liberar(new BigDecimal("4"));
 
         assertEquals(new BigDecimal("6.0000"), cuenta.getSaldoReservado());
-        assertThrows(DatoInvalidoException.class, () -> cuenta.liberar(new BigDecimal("6.0001")));
+        BigDecimal importeExcesivo = new BigDecimal("6.0001");
+        assertThrows(DatoInvalidoException.class, () -> cuenta.liberar(importeExcesivo));
     }
 
     @Test
@@ -72,7 +75,8 @@ class ReservasMercadoTest {
         assertEquals(new BigDecimal("95.0000"), cuenta.getSaldo());
         assertEquals(new BigDecimal("7.0000"), cuenta.getSaldoReservado());
         assertEquals(new BigDecimal("88.0000"), cuenta.getSaldoDisponible());
-        assertThrows(CantidadInsuficienteException.class, () -> cuenta.debitarReservado(new BigDecimal("7.0001")));
+        BigDecimal importeExcesivo = new BigDecimal("7.0001");
+        assertThrows(CantidadInsuficienteException.class, () -> cuenta.debitarReservado(importeExcesivo));
     }
 
     @Test
@@ -120,6 +124,7 @@ class ReservasMercadoTest {
         assertThrows(DatoInvalidoException.class, () -> tenencia.reservar(0));
         assertThrows(DatoInvalidoException.class, () -> tenencia.liberar(-1));
         assertThrows(DatoInvalidoException.class, () -> tenencia.entregarReservados(0));
-        assertThrows(DatoInvalidoException.class, () -> cuenta.reservar(new BigDecimal("-1")));
+        BigDecimal importeNegativo = new BigDecimal("-1");
+        assertThrows(DatoInvalidoException.class, () -> cuenta.reservar(importeNegativo));
     }
 }
