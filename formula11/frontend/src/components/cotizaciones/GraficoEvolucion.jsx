@@ -12,7 +12,7 @@ export default function GraficoEvolucion({ cotizaciones, estrategiaActiva }) {
         <LineChart data={datos} margin={{ top: 12, right: 16, bottom: 4, left: 0 }}>
           <CartesianGrid stroke={COLOR_GRILLA} strokeDasharray="3 3" />
           <XAxis dataKey="fecha" tick={EJE} tickFormatter={(fecha) => formatearFecha(fecha, { corta: true })} stroke={COLOR_EJE} />
-          <YAxis tick={EJE} tickFormatter={formatearPrecio} stroke={COLOR_EJE} width={56} domain={['auto', 'auto']} />
+          <YAxis tick={EJE} tickFormatter={formatearPrecio} stroke={COLOR_EJE} width={56} domain={[(minimo) => minimo * 0.9, (maximo) => maximo * 1.1]} />
           <Tooltip
             contentStyle={ESTILO_TOOLTIP}
             labelFormatter={(fecha) => formatearFecha(fecha)}

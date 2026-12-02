@@ -132,7 +132,7 @@ describe('pantalla de métricas avanzadas (010)', () => {
     expect(screen.getByRole('table', { name: 'Operaciones por semana' })).toBeInTheDocument()
   })
 
-  it('un 400 muestra el mensaje con su correlationId y conserva el tablero anterior', async () => {
+  it('un 400 muestra el mensaje sin mostrar el código técnico y conserva el tablero anterior', async () => {
     const user = userEvent.setup()
     usarMetricas((url, n) => (n === 1
       ? HttpResponse.json(TABLERO)
@@ -143,7 +143,7 @@ describe('pantalla de métricas avanzadas (010)', () => {
     await user.click(screen.getByRole('button', { name: 'Aplicar' }))
 
     expect(await screen.findByText('La fecha desde no puede ser posterior a hasta')).toBeInTheDocument()
-    expect(screen.getByText('correlationId: corr-400')).toBeInTheDocument()
+    expect(screen.queryByText('correlationId: corr-400')).not.toBeInTheDocument()
     expect(screen.getByRole('list', { name: 'Resumen del período' })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Reintentar' })).not.toBeInTheDocument()
   })
@@ -192,12 +192,12 @@ describe('pantalla de métricas avanzadas (010)', () => {
     expect(document.body).not.toHaveTextContent('metricas-token')
   })
 
-  it('un 403 muestra su mensaje con el correlationId', async () => {
+  it('un 403 muestra su mensaje sin mostrar el código técnico', async () => {
     usarMetricas(() => error(403, 'No tiene permisos para realizar esta operación', 'corr-403'))
     renderRuta('/metricas')
 
     expect(await screen.findByText('No tiene permisos para realizar esta operación')).toBeInTheDocument()
-    expect(screen.getByText('correlationId: corr-403')).toBeInTheDocument()
+    expect(screen.queryByText('correlationId: corr-403')).not.toBeInTheDocument()
   })
 
   it('un 500 muestra el error y Reintentar vuelve a pedir', async () => {

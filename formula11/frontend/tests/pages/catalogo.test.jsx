@@ -154,7 +154,7 @@ describe('catálogo de jugadores', () => {
     expect(consultas.at(-1)).toEqual({ page: '0', sort: 'equipo,desc' })
   })
 
-  it('muestra el estado de carga y luego el error con mensaje y correlationId', async () => {
+  it('muestra el estado de carga y luego el error sin mostrar el código técnico', async () => {
     let responder
     server.use(http.get('/api/jugadores', () => new Promise((resolve) => { responder = resolve })))
     renderCatalogo()
@@ -164,7 +164,7 @@ describe('catálogo de jugadores', () => {
 
     responder(HttpResponse.json({ mensaje: 'Servicio no disponible.', correlationId: 'catalog-503' }, { status: 503 }))
     expect(await screen.findByRole('alert')).toHaveTextContent('Servicio no disponible.')
-    expect(screen.getByText(/catalog-503/)).toBeInTheDocument()
+    expect(screen.queryByText(/catalog-503/)).not.toBeInTheDocument()
     expect(screen.queryByText(/catalog-token/)).not.toBeInTheDocument()
     expect(window.sessionStorage.getItem('formula11.session')).not.toBeNull()
   })
@@ -177,7 +177,7 @@ describe('catálogo de jugadores', () => {
     renderCatalogo()
 
     expect(await screen.findByText('Sesión vencida.')).toBeInTheDocument()
-    expect(screen.getByText(/catalog-401/)).toBeInTheDocument()
+    expect(screen.queryByText(/catalog-401/)).not.toBeInTheDocument()
     await waitFor(() => expect(window.sessionStorage.getItem('formula11.session')).toBeNull())
     expect(screen.getByRole('link', { name: 'Ingresar' })).toBeInTheDocument()
   })

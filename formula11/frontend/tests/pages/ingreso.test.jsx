@@ -24,7 +24,7 @@ describe('ingreso', () => {
     expect(screen.getByText('La contraseña debe tener entre 8 y 72 caracteres.')).toBeInTheDocument()
   })
 
-  it('muestra el mensaje del servidor y correlationId para credenciales inválidas', async () => {
+  it('muestra el mensaje del servidor sin el código técnico para credenciales inválidas', async () => {
     const user = userEvent.setup()
     renderIngreso()
     await user.type(screen.getByLabelText('Email'), 'invalida@example.com')
@@ -32,7 +32,7 @@ describe('ingreso', () => {
     await user.click(screen.getByRole('button', { name: 'Ingresar', exact: true }))
 
     expect(await screen.findByText('Email o contraseña incorrectos.')).toBeInTheDocument()
-    expect(screen.getByText(/correlationId:/)).toBeInTheDocument()
+    expect(screen.queryByText(/correlationId:/)).not.toBeInTheDocument()
     expect(window.sessionStorage.getItem('formula11.session')).toBeNull()
   })
 
