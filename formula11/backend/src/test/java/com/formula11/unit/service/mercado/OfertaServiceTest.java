@@ -136,10 +136,11 @@ class OfertaServiceTest {
 
     @Test
     void publicarCompraSinSaldoDisponibleNoGuarda() {
+        BigDecimal precio = new BigDecimal("1.2");
         cuentaAna.reservar(new BigDecimal("95"));
 
         assertThrows(OperacionNoValidaException.class,
-                () -> service.publicar(1L, 3L, Oferta.Tipo.COMPRA, 5, new BigDecimal("1.2")));
+                () -> service.publicar(1L, 3L, Oferta.Tipo.COMPRA, 5, precio));
         verify(ofertas, never()).save(any());
         assertEquals(new BigDecimal("95.0000"), cuentaAna.getSaldoReservado());
     }
@@ -155,23 +156,26 @@ class OfertaServiceTest {
 
     @Test
     void publicarVentaSinTokensDisponiblesNoGuarda() {
+        BigDecimal precio = new BigDecimal("1.1");
         tenenciaBruno.reservar(8);
 
         assertThrows(OperacionNoValidaException.class,
-                () -> service.publicar(2L, 3L, Oferta.Tipo.VENTA, 3, new BigDecimal("1.1")));
+                () -> service.publicar(2L, 3L, Oferta.Tipo.VENTA, 3, precio));
         assertThrows(OperacionNoValidaException.class,
-                () -> service.publicar(1L, 3L, Oferta.Tipo.VENTA, 1, new BigDecimal("1.1")));
+                () -> service.publicar(1L, 3L, Oferta.Tipo.VENTA, 1, precio));
         verify(ofertas, never()).save(any());
     }
 
     @Test
     void publicarFueraDeLaBandaDePrecio() {
+        BigDecimal precioAlto = new BigDecimal("1.8001");
+        BigDecimal precioBajo = new BigDecimal("0.5999");
         OperacionNoValidaException error = assertThrows(OperacionNoValidaException.class,
-                () -> service.publicar(1L, 3L, Oferta.Tipo.COMPRA, 1, new BigDecimal("1.8001")));
+                () -> service.publicar(1L, 3L, Oferta.Tipo.COMPRA, 1, precioAlto));
 
         assertTrue(error.getMessage().contains("0.6000") && error.getMessage().contains("1.8000"));
         assertThrows(OperacionNoValidaException.class,
-                () -> service.publicar(1L, 3L, Oferta.Tipo.COMPRA, 1, new BigDecimal("0.5999")));
+                () -> service.publicar(1L, 3L, Oferta.Tipo.COMPRA, 1, precioBajo));
         verify(ofertas, never()).save(any());
     }
 

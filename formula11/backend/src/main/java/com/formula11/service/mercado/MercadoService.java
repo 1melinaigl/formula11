@@ -145,9 +145,11 @@ public class MercadoService {
                 operacion.superusuario(), operacion.fecha()));
         String despues = snapshot(operacion.cuenta(), tenencia, operacion.stock());
         auditoriaRepository.save(new AuditoriaMercado(operacion.usuario(), transaccion, antes, despues, operacion.fecha()));
-        log.info("mercado_operacion_confirmada tipo={} usuarioId={} jugadorId={} cantidad={} correlationId={}",
-                tipo, operacion.usuario().getId(), operacion.jugador().getId(), operacion.cantidad(),
-                MDC.get(CorrelationIdFilter.MDC_KEY));
+        if (log.isInfoEnabled()) {
+            log.info("mercado_operacion_confirmada tipo={} usuarioId={} jugadorId={} cantidad={} correlationId={}",
+                    tipo, operacion.usuario().getId(), operacion.jugador().getId(), operacion.cantidad(),
+                    MDC.get(CorrelationIdFilter.MDC_KEY));
+        }
         return new ResultadoOperacion(transaccion, operacion.cuenta().getSaldo());
     }
 
