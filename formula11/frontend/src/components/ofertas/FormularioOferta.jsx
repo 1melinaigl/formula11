@@ -11,7 +11,6 @@ import {
   validarOferta,
 } from './ofertas'
 
-// mercado: lo que devuelve useMercado (precio vigente, saldo y tokens del usuario de ese jugador).
 export default function FormularioOferta({ jugadorId, mercado, enviando, publicar, limpiar }) {
   const [tipo, setTipo] = useState('COMPRA')
   const [cantidad, setCantidad] = useState('1')

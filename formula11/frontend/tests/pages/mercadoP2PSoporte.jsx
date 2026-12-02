@@ -7,7 +7,6 @@ import { server } from '../../src/test/server'
 
 export const barella = { id: 7, nombre: 'Nicolò Barella', equipo: 'FC Internazionale Milano', liga: 'Serie A', posicion: 'MED' }
 
-// Formas de backend/specs/019-mercado-p2p/contracts/openapi-p2p.yaml.
 export function oferta(id, tipo, { publicador = 'Bruno', pendiente = 5, total = pendiente, precio = 1.2, estado = 'ABIERTA', propia = false } = {}) {
   return {
     id, tipo, jugador: barella, publicador, cantidadTotal: total, cantidadPendiente: pendiente,
@@ -30,7 +29,6 @@ export function renderRuta(ruta, usuario = { id: 11, nombre: 'Ana Formula', rol:
   return render(<SesionProvider><App /></SesionProvider>)
 }
 
-// Cada lista puede ser un arreglo fijo o una función del número de pedido (para ver el refresco).
 export function usarMercado({ ventas = [], compras = [], mias = [], saldo = 100, tokens = 0, precio = 1.2 } = {}) {
   const llamadas = { ventas: 0, compras: 0, mias: 0, portfolio: 0, estados: [], jugadorIds: [] }
   const resolver = (lista, n) => (typeof lista === 'function' ? lista(n) : lista)

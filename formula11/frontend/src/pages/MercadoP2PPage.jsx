@@ -16,8 +16,6 @@ import { useOperacionesP2P } from '../hooks/useOperacionesP2P'
 import { useSesion } from '../hooks/useSesion'
 import AccesoDenegadoPage from './AccesoDenegadoPage'
 
-// Vuelve a pedir los datos cuando la página avisa que hubo una operación (cambia version), sin repetir el pedido
-// inicial: una pestaña que se abre después de una operación ya pide los datos nuevos al montarse.
 function useRefrescarAlCambiar(version, refrescar) {
   const ultima = useRef(version)
   useEffect(() => {
@@ -40,7 +38,6 @@ function ContenidoLista({ lista, vacio, children, etiquetaPaginacion }) {
   )
 }
 
-// Pestañas "Comprar" y "Vender": ofertas abiertas de un tipo, con la aceptación en la fila.
 function PestanaOfertas({ tipo, jugadorId, version, operaciones }) {
   const lista = useOfertasAbiertas({ tipo, jugadorId })
   useRefrescarAlCambiar(version, lista.refrescar)
@@ -80,7 +77,6 @@ function PestanaMisOfertas({ version, operaciones }) {
   )
 }
 
-// Se monta al abrir el panel: así useMercado arranca cargando y el formulario nace con el precio de referencia.
 function PanelPublicar({ jugadorId, version, operaciones, publicar, cerrar }) {
   const mercado = useMercado(jugadorId)
   useRefrescarAlCambiar(version, mercado.reintentar)
@@ -131,7 +127,6 @@ function Pestanas({ activa, cambiar }) {
   )
 }
 
-// Se monta con key={jugadorId}: al cambiar de jugador arranca de cero.
 function ContenidoMercado({ jugadorId }) {
   const navigate = useNavigate()
   const [pestana, setPestana] = useState('comprar')
@@ -139,7 +134,6 @@ function ContenidoMercado({ jugadorId }) {
   const [version, setVersion] = useState(0)
   const { jugador, error: errorJugador } = useJugador(jugadorId)
 
-  // Después de cada operación (o de un 409/422) se vuelven a pedir la pestaña abierta y, si está abierto, el saldo.
   const refrescar = useCallback(() => setVersion((actual) => actual + 1), [])
   const operaciones = useOperacionesP2P({ alTerminar: refrescar })
   const { publicar: publicarOferta, limpiar } = operaciones

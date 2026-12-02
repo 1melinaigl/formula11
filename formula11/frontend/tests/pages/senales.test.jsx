@@ -9,7 +9,6 @@ import { server } from '../../src/test/server'
 const rebbach = { id: 1467, nombre: 'Abde Rebbach', equipo: 'Deportivo Alavés', liga: 'La Liga', posicion: 'DEL' }
 const koski = { id: 1450, nombre: 'Ville Koski', equipo: 'Deportivo Alavés', liga: 'La Liga', posicion: 'DEF' }
 
-// Senal del contrato: brecha en porcentaje y fecha date del domingo de la semana.
 const entreEstrategias = { id: 269, jugador: rebbach, fecha: '2026-10-25', tipo: 'ENTRE_ESTRATEGIAS', brecha: 252.6, precio: 0.6791, precioEstimado: 2.3945 }
 const precioAtrasado = { id: 270, jugador: koski, fecha: '2026-10-25', tipo: 'PRECIO_ATRASADO', brecha: 18, precio: 0.9278, precioEstimado: 1.0948 }
 const desconocida = { id: 271, jugador: koski, fecha: '2026-10-25', tipo: 'OTRO', brecha: 10, precio: 1, precioEstimado: 1.1 }
@@ -28,7 +27,6 @@ function pagina(content, page = 0, totalPages = content.length ? 1 : 0, totalEle
   return { content, page, size: 20, totalElements, totalPages }
 }
 
-// La alerta (size=100) y la lista (size=20) usan la misma ruta; acá solo se registran los pedidos de la lista.
 function usarLista(responder) {
   const pedidos = []
   server.use(http.get('/api/senales', async ({ request }) => {
@@ -146,7 +144,6 @@ describe('pantalla de señales', () => {
     siguiente.focus()
     await user.keyboard('{Enter}')
     expect(await screen.findByText('al 23/08/2026')).toBeInTheDocument()
-    // La paginación no se desmonta al cambiar de página: el foco sigue en el botón.
     expect(screen.getByRole('button', { name: 'Siguiente' })).toBe(siguiente)
     expect(siguiente).toHaveFocus()
     expect(pedidos[2].searchParams.get('vigentes')).toBe('false')
@@ -155,7 +152,6 @@ describe('pantalla de señales', () => {
 
   it('una página fuera de rango vuelve una sola vez a la última válida', async () => {
     const user = userEvent.setup()
-    // Historial: primero 3 páginas; al pedir la 2.ª el total bajó a una sola página (fuera de rango).
     const pedidos = usarLista((url, numero) => {
       if (url.searchParams.get('vigentes') === 'true') return HttpResponse.json(pagina([entreEstrategias], 0, 1, 1))
       if (numero === 2) return HttpResponse.json(pagina([entreEstrategias], 0, 3, 41))
@@ -186,7 +182,6 @@ describe('pantalla de señales', () => {
     await user.click(await screen.findByRole('button', { name: 'Historial' }))
     expect(await screen.findByText('al 23/08/2026')).toBeInTheDocument()
     liberarVigentes()
-    // Se da tiempo a que la respuesta vieja llegue; no tiene que pisar el historial.
     await new Promise((resolve) => setTimeout(resolve, 50))
     expect(screen.queryByText('al 25/10/2026')).not.toBeInTheDocument()
     expect(screen.getByText('al 23/08/2026')).toBeInTheDocument()

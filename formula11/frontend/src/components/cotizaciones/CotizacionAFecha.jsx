@@ -4,8 +4,6 @@ import { useSesion } from '../../hooks/useSesion'
 import AvisoError from '../comun/AvisoError'
 import { formatearFecha, formatearPrecio, formatearVariacion, nombreEstrategia, porcentajeAFraccion } from './cotizaciones'
 
-// Cotización de un jugador a una fecha dada: GET /api/jugadores/{id}/cotizaciones/vigente?fecha=AAAA-MM-DD.
-// El backend devuelve la última cotización con fecha menor o igual (las cotizaciones son semanales, de domingo).
 export default function CotizacionAFecha({ jugadorId }) {
   const { solicitarProtegida } = useSesion()
   const [fecha, setFecha] = useState('')

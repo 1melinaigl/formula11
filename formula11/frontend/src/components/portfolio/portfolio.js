@@ -1,7 +1,5 @@
 import { porcentajeAFraccion } from '../cotizaciones/cotizaciones'
 
-// Colores validados contra el fondo oscuro de la cancha (#06210f) con el validador de paletas:
-// banda de luminosidad, croma y separación para daltonismo.
 export const COLORES = {
   valor: '#e07210',
   invertido: '#2690b0',
@@ -11,8 +9,6 @@ export const COLORES = {
 
 const MAXIMO_COMPOSICION = 7
 
-// PosicionPortfolio del contrato: { jugador, cantidad, precioPromedio, precioActual, invertido, valorActual,
-// ganancia, gananciaPorcentaje (%) }, ya valuada por el backend con la cotización vigente.
 export function enriquecerTenencias(posiciones) {
   return posiciones.map(({ jugador = {}, ...posicion }) => ({
     ...jugador,
@@ -27,7 +23,6 @@ export function enriquecerTenencias(posiciones) {
   }))
 }
 
-// Totales de PortfolioResponse; el valor total suma el saldo disponible y el valor de las tenencias.
 export function resumenPortfolio(data) {
   const saldo = Number(data?.saldo ?? 0)
   const invertido = Number(data?.invertido ?? 0)
@@ -43,7 +38,6 @@ export function resumenPortfolio(data) {
   }
 }
 
-// EvolucionPortfolioResponse: { usuarioId, puntos: [{ fecha, valor, invertido }] }.
 export function normalizarEvolucion(data) {
   return (data?.puntos || [])
     .filter((punto) => punto?.fecha && Number.isFinite(Number(punto.valor)))
@@ -51,8 +45,6 @@ export function normalizarEvolucion(data) {
     .sort((a, b) => a.fecha.localeCompare(b.fecha))
 }
 
-// Ordenada de mayor a menor valor; a partir del 8.º jugador se agrupa en "Otros".
-// Orden común de la tabla y la composición: mayor valor actual primero; a igual valor, por nombre.
 export function ordenarTenencias(tenencias) {
   return [...tenencias].sort((a, b) => b.valorActual - a.valorActual || a.nombre.localeCompare(b.nombre, 'es'))
 }

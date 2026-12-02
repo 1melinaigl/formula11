@@ -6,13 +6,8 @@ import { useSesion } from './useSesion'
 
 const SIN_OPERACION = { enviando: null, resultado: null, error: null }
 
-// Estos códigos significan que los datos en pantalla quedaron viejos (otro usuario tomó la oferta, cambió el
-// saldo reservado...): además de mostrar el error, se vuelven a pedir.
 const DATOS_DESACTUALIZADOS = new Set([409, 422])
 
-// Publicar, aceptar y cancelar. Una sola operación a la vez: mientras hay una en curso, las demás se ignoran
-// (evita el doble envío aunque se toque dos veces o se presione Enter). Nunca se reenvía una operación sola.
-// alTerminar() se llama después de una operación exitosa, para volver a pedir las listas y el saldo.
 export function useOperacionesP2P({ alTerminar } = {}) {
   const { solicitarProtegida } = useSesion()
   const [estado, setEstado] = useState(SIN_OPERACION)

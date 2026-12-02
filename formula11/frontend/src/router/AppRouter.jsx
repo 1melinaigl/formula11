@@ -10,7 +10,6 @@ import MercadoP2PPage from '../pages/MercadoP2PPage'
 import RankingPage from '../pages/RankingPage'
 import SenalesPage from '../pages/SenalesPage'
 
-// Carga diferida: estas páginas traen la librería de gráficos y no hace falta en el resto de las pantallas.
 const DetalleJugadorPage = lazy(() => import('../pages/DetalleJugadorPage'))
 const PortfolioPage = lazy(() => import('../pages/PortfolioPage'))
 const MetricasAvanzadasPage = lazy(() => import('../pages/MetricasAvanzadasPage'))

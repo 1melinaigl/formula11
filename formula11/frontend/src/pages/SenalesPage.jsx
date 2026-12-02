@@ -30,7 +30,6 @@ export default function SenalesPage() {
   const lista = useSenales()
   const compra = useCompraSenal()
   const aciertos = useAciertos()
-  // Una sesión sin rol cuenta como USUARIO; el superusuario no opera.
   const puedeComprar = usuario?.rol !== 'SUPERUSUARIO'
 
   useEffect(() => {
@@ -39,7 +38,6 @@ export default function SenalesPage() {
     return () => window.removeEventListener('keydown', volver)
   }, [navigate])
 
-  // Las vigentes que están a la vista ya no tienen que alertar.
   useEffect(() => {
     if (usuario && lista.vigentes && lista.senales.length > 0) agregarVistas(usuario.id, lista.senales.map((senal) => senal.id))
   }, [lista.senales, lista.vigentes, usuario])
@@ -63,7 +61,6 @@ export default function SenalesPage() {
         {lista.cargando && <EstadoCarga mensaje="Cargando señales..." />}
         {!lista.cargando && lista.error && <AvisoError error={lista.error} />}
         {!lista.cargando && !lista.error && <ContenidoSenales compra={compra} lista={lista} puedeComprar={puedeComprar} />}
-        {/* Queda montada mientras carga la página nueva: así el foco no se pierde al pulsar Anterior/Siguiente. */}
         {!lista.error && lista.totalPages > 1 && (
           <PaginacionCatalogo cambiarPagina={lista.cambiarPagina} etiqueta="Paginación de señales" page={lista.page} totalPages={lista.totalPages} />
         )}

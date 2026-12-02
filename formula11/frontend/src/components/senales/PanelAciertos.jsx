@@ -59,7 +59,6 @@ function ContenidoAciertos({ aciertos }) {
   )
 }
 
-// Tiene su propia carga y su propio error: un problema acá no oculta la lista de señales.
 export default function PanelAciertos({ aciertos, cargando, error }) {
   return (
     <section aria-labelledby="titulo-aciertos" className="aciertos-panel">

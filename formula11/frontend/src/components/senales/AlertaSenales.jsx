@@ -9,8 +9,6 @@ function titulo(cantidad) {
   return cantidad === 1 ? '1 oportunidad nueva' : `${cantidad} oportunidades nuevas`
 }
 
-// Alerta global: aparece sobre cualquier pantalla sin mover el foco. En /senales no se muestra,
-// porque la lista ya tiene las señales a la vista (y las marca como vistas).
 export default function AlertaSenales() {
   const { nuevas, cerrar, verSenales } = useAlertasSenales()
   const navigate = useNavigate()
@@ -19,7 +17,6 @@ export default function AlertaSenales() {
 
   if (nuevas.length === 0 || pathname === '/senales') return null
 
-  // Si el foco estaba en la alerta, al desaparecer quedaría en el body: se pasa al contenido principal.
   const devolverFoco = (accion) => () => {
     const teniaFoco = alerta.current?.contains(document.activeElement)
     accion()
@@ -30,7 +27,6 @@ export default function AlertaSenales() {
 
   const cerrarConEscape = (event) => {
     if (event.key !== 'Escape') return
-    // Sin esto, el Escape también dispararía el "volver" de la página de abajo.
     event.stopPropagation()
     cerrarAlerta()
   }

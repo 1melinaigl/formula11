@@ -6,7 +6,6 @@ import App from '../../src/App'
 import { SesionProvider } from '../../src/context/SesionContext'
 import { server } from '../../src/test/server'
 
-// PortfolioResponse del contrato: totales y posiciones ya valuados por el backend; porcentajes en %.
 const portfolio = {
   usuarioId: 11,
   fechaValuacion: '2026-10-19',

@@ -45,8 +45,6 @@ export function useCatalogo() {
   })
   const [equipoInput, setEquipoInput] = useState('')
 
-  // El equipo se escribe a mano: se espera a que el usuario deje de tipear para consultar. Solo se actualiza la
-  // consulta si el equipo cambió; si no, el efecto de la consulta no correría y quedaría cargando.
   useEffect(() => {
     if (equipoInput === consulta.equipo) return undefined
     const timer = window.setTimeout(() => {

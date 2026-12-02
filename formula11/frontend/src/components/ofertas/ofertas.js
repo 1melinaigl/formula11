@@ -1,8 +1,5 @@
-// Mercado P2P (backend/specs/019-mercado-p2p/contracts/openapi-p2p.yaml).
-
 export const TAMANO_PAGINA_OFERTAS = 10
 
-// Igual que el DTO del backend: cantidad entre 1 y 100 y precio con hasta 4 decimales.
 export const MAXIMO_TOKENS_POR_OFERTA = 100
 export const MARGEN_PRECIO = 0.5
 
@@ -21,15 +18,12 @@ export const FILTROS_MIS_OFERTAS = [['', 'Todas'], ['ABIERTA', 'Abiertas'], ['CO
 
 const formatoPrecioP2P = new Intl.NumberFormat('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 4 })
 
-// Los precios de una oferta pueden tener hasta 4 decimales: se muestran todos los que tenga.
 export function formatearPrecioOferta(precio) {
   return formatoPrecioP2P.format(precio)
 }
 
 const aNumero = (valor) => (valor == null ? null : Number(valor))
 
-// OfertaResponse: { id, tipo, jugador, publicador, cantidadTotal, cantidadPendiente, precioUnitario,
-// importePendiente, estado, fechaCreacion, fechaCierre, propia }.
 export function normalizarOferta({ jugador = {}, ...oferta } = {}) {
   return {
     ...oferta,
@@ -45,7 +39,6 @@ export function normalizarOferta({ jugador = {}, ...oferta } = {}) {
   }
 }
 
-// OfertasPageResponse: { content, page, size, totalElements, totalPages }.
 export function normalizarPaginaOfertas(data) {
   return {
     ofertas: (data?.content || []).filter((oferta) => TIPOS_OFERTA[oferta?.tipo]).map(normalizarOferta),
@@ -74,13 +67,11 @@ export function construirConsultaMias({ page, estado }) {
 
 const redondear4 = (valor) => Math.round(valor * 10000) / 10000
 
-// Rango que acepta el backend: entre el 50% y el 150% de la cotización vigente, con 4 decimales.
 export function rangoPrecio(referencia) {
   if (referencia == null || !(referencia > 0)) return null
   return { minimo: redondear4(referencia * (1 - MARGEN_PRECIO)), maximo: redondear4(referencia * (1 + MARGEN_PRECIO)) }
 }
 
-// Cantidad vacía o que no es un entero positivo; el máximo lo controla cada validación.
 function errorDeCantidad(cantidad) {
   if (cantidad === '' || cantidad == null) return 'Ingresá una cantidad de tokens.'
   const numero = Number(cantidad)
@@ -88,7 +79,6 @@ function errorDeCantidad(cantidad) {
   return null
 }
 
-// Devuelve el primer error en el orden de la spec, o null si la oferta se puede publicar.
 export function validarOferta({ tipo, cantidad, precio, referencia, saldo, tenencia = 0 }) {
   const errorCantidad = errorDeCantidad(cantidad)
   if (errorCantidad) return errorCantidad
@@ -114,7 +104,6 @@ export function validarOferta({ tipo, cantidad, precio, referencia, saldo, tenen
   return null
 }
 
-// Cantidad al aceptar: de 1 a la pendiente de la oferta.
 export function validarAceptacion({ oferta, cantidad }) {
   const errorCantidad = errorDeCantidad(cantidad)
   if (errorCantidad) return errorCantidad
@@ -122,7 +111,6 @@ export function validarAceptacion({ oferta, cantidad }) {
   return null
 }
 
-// Precio del formulario como número para el contrato (acepta coma decimal).
 export function precioParaEnviar(precio) {
   return Number(String(precio).trim().replace(',', '.'))
 }
@@ -136,7 +124,6 @@ export function describirOfertaPublicada(oferta) {
 
 export const MENSAJE_CANCELACION = 'Cancelaste la oferta. Se liberó lo reservado.'
 
-// Pestañas del mercado P2P. "Comprar" muestra lo que otros venden; "Vender", lo que otros quieren comprar.
 export const PESTANAS_MERCADO = [
   { id: 'comprar', etiqueta: 'Comprar', tipo: 'VENTA', ayuda: 'Tokens que otros usuarios venden. Elegí una oferta y comprá la cantidad que quieras.' },
   { id: 'vender', etiqueta: 'Vender', tipo: 'COMPRA', ayuda: 'Tokens que otros usuarios quieren comprar. Elegí una oferta y vendeles la cantidad que quieras.' },

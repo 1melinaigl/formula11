@@ -5,8 +5,6 @@ import { useSesion } from './useSesion'
 
 const SIN_COMPRA = { enviandoId: null, resultado: null, error: null }
 
-// Compra en un click: 1 token del jugador señalado, con la misma orden que el panel de la 005.
-// Se muestra un solo resultado a la vez; el saldo lo valida el backend (422).
 export function useCompraSenal() {
   const { solicitarProtegida } = useSesion()
   const [compra, setCompra] = useState(SIN_COMPRA)

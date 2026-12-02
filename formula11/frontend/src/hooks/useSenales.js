@@ -6,7 +6,6 @@ import { useConsultaPaginada } from './useConsultaPaginada'
 const construirUrl = (consulta) =>
   `${endpoints.senales}?${construirConsultaSenales({ ...consulta, size: TAMANO_PAGINA_SENALES })}`
 
-// Lista de /senales: vigentes (último recálculo) o historial completo, paginada de a 20.
 export function useSenales() {
   const { consulta, respuesta, cargando, error, actualizarConsulta } = useConsultaPaginada({
     consultaInicial: { vigentes: true, page: 0 },

@@ -3,7 +3,6 @@ import PosicionJugador from '../catalogo/PosicionJugador'
 import { formatearConSigno, formatearPrecio } from '../cotizaciones/cotizaciones'
 import { TIPOS_OPERACION, efectoEnSaldo, formatearFechaHora } from './historial'
 
-// Las operaciones P2P (feature 019) tienen como contraparte a otro usuario y se hacen al precio de la oferta.
 const esP2P = (operacion) => Boolean(operacion.contraparte) && operacion.contraparte !== 'superusuario'
 
 export default function TablaHistorial({ operaciones }) {

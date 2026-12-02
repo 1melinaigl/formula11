@@ -3,7 +3,6 @@ import { composicion, enriquecerTenencias, gananciasPorJugador, normalizarEvoluc
 
 const jugador = (id, nombre, posicion = 'DEL') => ({ id, nombre, equipo: 'Equipo', liga: 'Serie A', posicion })
 
-// PosicionPortfolio del contrato: valores ya calculados por el backend; gananciaPorcentaje en %.
 const tenencias = enriquecerTenencias([
   { jugador: jugador(1, 'Kane'), cantidad: 10, precioPromedio: 1, precioActual: '1.5', invertido: 10, valorActual: 15, ganancia: 5, gananciaPorcentaje: 50 },
   { jugador: jugador(2, 'Barella', 'MED'), cantidad: 4, precioPromedio: 1.25, precioActual: 1, invertido: 5, valorActual: 4, ganancia: -1, gananciaPorcentaje: -20 },

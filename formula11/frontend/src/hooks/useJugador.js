@@ -2,8 +2,6 @@ import { useEffect, useState } from 'react'
 import { endpoints } from '../api/endpoints'
 import { useSesion } from './useSesion'
 
-// Datos básicos de un jugador (nombre, equipo, posición) para encabezar el mercado P2P de ese jugador.
-// Con id null no consulta nada.
 export function useJugador(id) {
   const { usuario, solicitarProtegida } = useSesion()
   const activo = Boolean(usuario && id)
