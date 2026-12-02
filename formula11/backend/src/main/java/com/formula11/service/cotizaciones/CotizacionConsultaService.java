@@ -39,6 +39,8 @@ public class CotizacionConsultaService {
     static final Set<String> POSICIONES = Set.of("POR", "DEF", "MED", "DEL");
     static final String MENSAJE_SOLO_SUPERUSUARIO =
             "Solo el superusuario puede consultar una estrategia que no es la activa";
+    private static final String FECHA = "fecha";
+    private static final String JUGADOR = "jugador";
     private static final int MAX_SIZE = 100;
     private static final Map<String, Liga> LIGAS = Arrays.stream(Liga.values())
             .collect(Collectors.toUnmodifiableMap(
@@ -85,7 +87,7 @@ public class CotizacionConsultaService {
             return new HistorialCotizacionesResultado(jugadorId, null, List.of(), page, size, 0, 0);
         }
         Page<Cotizacion> pagina = cotizaciones.findAll(especificacionHistorial(jugadorId, codigo, desde, hasta),
-                PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "fecha")));
+                PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, FECHA)));
         List<Cotizacion> ascendentes = new ArrayList<>(pagina.getContent());
         Collections.reverse(ascendentes);
         return new HistorialCotizacionesResultado(jugadorId, codigo, conVariacion(jugadorId, codigo, ascendentes),
@@ -201,15 +203,15 @@ public class CotizacionConsultaService {
     private static Specification<Cotizacion> especificacionHistorial(long jugadorId, String codigo, LocalDate desde,
                                                                       LocalDate hasta) {
         Specification<Cotizacion> especificacion = (root, query, builder) -> builder.and(
-                builder.equal(root.get("jugador").get("id"), jugadorId),
+                builder.equal(root.get(JUGADOR).get("id"), jugadorId),
                 builder.equal(root.get("estrategia"), codigo));
         if (desde != null) {
             especificacion = especificacion.and((root, query, builder) ->
-                    builder.greaterThanOrEqualTo(root.get("fecha"), desde));
+                    builder.greaterThanOrEqualTo(root.get(FECHA), desde));
         }
         if (hasta != null) {
             especificacion = especificacion.and((root, query, builder) ->
-                    builder.lessThanOrEqualTo(root.get("fecha"), hasta));
+                    builder.lessThanOrEqualTo(root.get(FECHA), hasta));
         }
         return especificacion;
     }
@@ -218,14 +220,14 @@ public class CotizacionConsultaService {
                                                                     String posicion) {
         Specification<Cotizacion> especificacion = (root, query, builder) -> builder.and(
                 builder.equal(root.get("estrategia"), codigo),
-                builder.equal(root.get("fecha"), fecha));
+                builder.equal(root.get(FECHA), fecha));
         if (liga != null) {
             especificacion = especificacion.and((root, query, builder) ->
-                    builder.equal(root.get("jugador").get("liga"), liga));
+                    builder.equal(root.get(JUGADOR).get("liga"), liga));
         }
         if (posicion != null) {
             especificacion = especificacion.and((root, query, builder) ->
-                    builder.equal(root.get("jugador").get("posicion"), posicion));
+                    builder.equal(root.get(JUGADOR).get("posicion"), posicion));
         }
         return especificacion;
     }

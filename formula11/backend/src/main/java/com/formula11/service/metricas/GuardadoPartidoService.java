@@ -38,13 +38,13 @@ public class GuardadoPartidoService {
 
     @Transactional(readOnly = true)
     public boolean yaCargado(long idExterno) {
-        return partidoRepository.existsByFuenteAndIdExterno(FUENTE, String.valueOf(idExterno));
+        return existePartido(idExterno);
     }
 
     @Transactional
     public CargaPartidoService.ResultadoPartido guardar(PartidoWhoScoredResumen resumen,
                                                         MatchCentreParser.Partido partido) {
-        if (yaCargado(resumen.idExterno())) {
+        if (existePartido(resumen.idExterno())) {
             return new CargaPartidoService.ResultadoPartido(false, 0, 0);
         }
         Instant ahora = Instant.now(clock);
@@ -57,6 +57,10 @@ public class GuardadoPartidoService {
             }
         }
         return new CargaPartidoService.ResultadoPartido(true, vinculados, jugadores.size() - vinculados);
+    }
+
+    private boolean existePartido(long idExterno) {
+        return partidoRepository.existsByFuenteAndIdExterno(FUENTE, String.valueOf(idExterno));
     }
 
     private PartidoExterno crearPartidoExterno(PartidoWhoScoredResumen resumen, Instant ahora) {
