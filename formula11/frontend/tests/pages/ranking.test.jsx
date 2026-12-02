@@ -168,7 +168,7 @@ describe('ranking de jugadores', () => {
     renderRanking()
     expect(await screen.findByRole('heading', { name: 'Ranking de jugadores' })).toBeInTheDocument()
     expect(screen.getByRole('alert')).toHaveTextContent(mensaje)
-    expect(screen.getByText(new RegExp(`ranking-${status}`))).toBeInTheDocument()
+    expect(screen.queryByText(new RegExp(`ranking-${status}`))).not.toBeInTheDocument()
   })
 
   it('usa los fallbacks de clienteApi cuando falta mensaje o correlationId', async () => {
@@ -190,11 +190,11 @@ describe('ranking de jugadores', () => {
     renderRanking()
 
     expect(await screen.findByRole('alert')).toHaveTextContent('No se pudo completar la solicitud.')
-    expect(screen.getByText(/correlationId:/)).not.toHaveTextContent('No disponible')
+    expect(screen.queryByText(/correlationId/)).not.toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: 'Mediocampista' }))
     expect(await screen.findByRole('alert')).toHaveTextContent('La segunda consulta falló.')
-    expect(screen.getByText(/correlationId:/)).not.toHaveTextContent('No disponible')
+    expect(screen.queryByText(/correlationId/)).not.toBeInTheDocument()
   })
 
   it('limpia la sesión ante un 401 y renderiza el acceso denegado', async () => {

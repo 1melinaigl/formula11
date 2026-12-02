@@ -111,7 +111,7 @@ describe('detalle de jugador con cotizaciones', () => {
     const resumen = await screen.findByRole('list', { name: 'Cotización vigente' })
     expect(within(resumen).getByText('Rendimiento por posición')).toBeInTheDocument()
     expect(screen.getByRole('alert')).toHaveTextContent('La estrategia alternativa no está permitida.')
-    expect(screen.getByText(/alternative-403/)).toBeInTheDocument()
+    expect(screen.queryByText(/alternative-403/)).not.toBeInTheDocument()
   })
 
   it('muestra Sin cotizaciones para la alternativa sin inventar un precio', async () => {
@@ -153,7 +153,7 @@ describe('detalle de jugador con cotizaciones', () => {
     renderDetalle()
     expect(await screen.findByRole('heading', { name: 'Nicolò Barella' })).toBeInTheDocument()
     expect(screen.getByRole('alert')).toHaveTextContent('No se pudieron obtener las cotizaciones.')
-    expect(screen.getByText(/quotes-500/)).toBeInTheDocument()
+    expect(screen.queryByText(/quotes-500/)).not.toBeInTheDocument()
   })
 
   it('limpia la sesión cuando una consulta protegida responde 401', async () => {
@@ -178,7 +178,7 @@ describe('detalle de jugador con cotizaciones', () => {
     renderDetalle('/jugadores/7', true, 'SUPERUSUARIO')
 
     expect(await screen.findByRole('alert')).toHaveTextContent('No se pudo obtener la configuración de estrategias.')
-    expect(screen.getByText(/correlationId:/)).toBeInTheDocument()
+    expect(screen.queryByText(/correlationId:/)).not.toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Nicolò Barella' })).toBeInTheDocument()
   })
 

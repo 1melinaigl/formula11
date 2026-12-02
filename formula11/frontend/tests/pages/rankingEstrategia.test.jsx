@@ -72,7 +72,7 @@ describe('cambiar la estrategia activa desde el ranking', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Activar' }))
 
     await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent('Solo el superusuario puede activar estrategias'))
-    expect(screen.getByRole('alert')).toHaveTextContent('activar-403')
+    expect(screen.getByRole('alert')).not.toHaveTextContent('activar-403')
     expect(screen.getByRole('table')).toBeInTheDocument()
     expect(screen.getByText('Estrategia activa: Rendimiento por posición v1 · al 25/10/2026')).toBeInTheDocument()
   })

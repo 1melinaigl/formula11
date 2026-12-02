@@ -215,7 +215,7 @@ describe('pantalla de señales', () => {
     expect(boton).toBeEnabled()
   })
 
-  it('muestra el error de saldo insuficiente o de tokens agotados con su correlationId', async () => {
+  it('muestra el error de saldo insuficiente o de tokens agotados sin mostrar el código técnico', async () => {
     const user = userEvent.setup()
     usarLista(() => HttpResponse.json(pagina([entreEstrategias, precioAtrasado])))
     let intento = 0
@@ -228,11 +228,11 @@ describe('pantalla de señales', () => {
     await user.click(await screen.findByRole('button', { name: 'Comprar 1 token de Abde Rebbach' }))
     const alerta422 = await screen.findByRole('alert')
     expect(alerta422).toHaveTextContent('Saldo insuficiente.')
-    expect(alerta422).toHaveTextContent('correlationId: corr-422')
+    expect(alerta422).not.toHaveTextContent('correlationId: corr-422')
 
     await user.click(screen.getByRole('button', { name: 'Comprar 1 token de Ville Koski' }))
     await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent('No quedan tokens disponibles.'))
-    expect(screen.getByRole('alert')).toHaveTextContent('correlationId: corr-409')
+    expect(screen.getByRole('alert')).not.toHaveTextContent('correlationId: corr-409')
     expect(screen.getByRole('button', { name: 'Comprar 1 token de Ville Koski' })).toBeEnabled()
   })
 
@@ -293,7 +293,7 @@ describe('pantalla de señales', () => {
 
     const aviso = await screen.findByRole('alert')
     expect(aviso).toHaveTextContent('No se pudieron medir los aciertos.')
-    expect(aviso).toHaveTextContent('correlationId: corr-aciertos')
+    expect(aviso).not.toHaveTextContent('correlationId: corr-aciertos')
     expect(screen.getByRole('link', { name: 'Abde Rebbach' })).toBeInTheDocument()
     unmount()
 

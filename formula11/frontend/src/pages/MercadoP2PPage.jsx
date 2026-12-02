@@ -105,7 +105,7 @@ function Pestanas({ activa, cambiar }) {
     botones.current[destino]?.focus()
   }
   return (
-    <div className="p2p-tabs" role="tablist" aria-label="Secciones del mercado P2P">
+    <div className="p2p-tabs" role="tablist" aria-label="Secciones del mercado">
       {PESTANAS_MERCADO.map((pestana, indice) => (
         <button
           aria-controls={`panel-${pestana.id}`}
@@ -212,13 +212,13 @@ export default function MercadoP2PPage() {
     <section className="screen catalog-screen">
       <div className="catalog-content">
         <div className="catalog-title-row">
-          <div><p className="eyebrow">Ofertas entre usuarios</p><h1 className="panel-heading">Mercado P2P</h1></div>
+          <div><p className="eyebrow">Ofertas entre usuarios</p><h1 className="panel-heading">Mercado</h1></div>
           <div className="title-actions">
             <button className="btn ghost" type="button" onClick={() => navigate('/')}>Menú</button>
           </div>
         </div>
         {usuario.rol === 'SUPERUSUARIO'
-          ? <EstadoVacio titulo="Sin mercado P2P" detalle="El superusuario no opera en el mercado P2P." />
+          ? <EstadoVacio titulo="Sin mercado" detalle="El superusuario no opera en el mercado." />
           : <ContenidoMercado jugadorId={jugadorId} key={jugadorId ?? 'todos'} />}
       </div>
     </section>

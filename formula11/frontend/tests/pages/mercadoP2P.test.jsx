@@ -79,7 +79,7 @@ describe('mercado P2P: pestañas Comprar y Vender (009)', () => {
     expect(campo).toHaveAttribute('aria-invalid', 'true')
   })
 
-  it('muestra el 409 con su correlationId, no envía dos veces y vuelve a pedir las ofertas', async () => {
+  it('muestra el 409 sin mostrar el código técnico, no envía dos veces y vuelve a pedir las ofertas', async () => {
     const user = userEvent.setup()
     const llamadas = usarMercado({ ventas: (n) => (n === 1 ? [oferta(31, 'VENTA', { pendiente: 1 })] : []) })
     let envios = 0
@@ -95,7 +95,7 @@ describe('mercado P2P: pestañas Comprar y Vender (009)', () => {
     await user.dblClick(panel.getByRole('button', { name: 'Confirmar' }))
 
     expect(await screen.findByText('La oferta ya no está abierta')).toBeInTheDocument()
-    expect(screen.getByText('correlationId: corr-409')).toBeInTheDocument()
+    expect(screen.queryByText('correlationId: corr-409')).not.toBeInTheDocument()
     expect(envios).toBe(1)
     await waitFor(() => expect(llamadas.ventas).toBe(2))
     expect(await panel.findByText('No hay ofertas de venta abiertas.')).toBeInTheDocument()
@@ -177,7 +177,7 @@ describe('mercado P2P: publicar (009)', () => {
     await user.click(panel.getByRole('button', { name: 'Publicar oferta' }))
 
     expect(await screen.findByText('El usuario no tiene esa cantidad de tokens disponibles del jugador')).toBeInTheDocument()
-    expect(screen.getByText('correlationId: corr-422')).toBeInTheDocument()
+    expect(screen.queryByText('correlationId: corr-422')).not.toBeInTheDocument()
     expect(screen.getByRole('region', { name: 'Publicar oferta' })).toBeInTheDocument()
   })
 

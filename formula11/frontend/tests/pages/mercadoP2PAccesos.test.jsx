@@ -13,21 +13,21 @@ describe('mercado P2P: accesos (009)', () => {
     usarMercado()
 
     renderRuta('/')
-    await user.click(await screen.findByRole('button', { name: /Mercado P2P/ }))
+    await user.click(await screen.findByRole('button', { name: /Mercado/ }))
 
-    expect(await screen.findByRole('heading', { name: 'Mercado P2P' })).toBeInTheDocument()
-    expect(document.querySelector('.breadcrumb')).toHaveTextContent('Mercado P2P')
+    expect(await screen.findByRole('heading', { name: 'Mercado' })).toBeInTheDocument()
+    expect(document.querySelector('.breadcrumb')).toHaveTextContent('Mercado')
   })
 
   it('el superusuario no ve el acceso y /mercado le muestra un aviso sin consultar ofertas', async () => {
     renderRuta('/', { id: 1, nombre: 'Super', rol: 'SUPERUSUARIO' })
     await screen.findByRole('button', { name: /Catálogo de jugadores/ })
-    expect(screen.queryByRole('button', { name: /Mercado P2P/ })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Mercado/ })).not.toBeInTheDocument()
 
     window.history.pushState({}, '', '/mercado')
     window.dispatchEvent(new PopStateEvent('popstate'))
 
-    expect(await screen.findByText('El superusuario no opera en el mercado P2P.')).toBeInTheDocument()
+    expect(await screen.findByText('El superusuario no opera en el mercado.')).toBeInTheDocument()
     expect(screen.queryByRole('tablist')).not.toBeInTheDocument()
   })
 

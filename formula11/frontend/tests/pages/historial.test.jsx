@@ -100,7 +100,7 @@ describe('historial de operaciones', () => {
     server.use(http.get('/api/usuarios/:id/transacciones', () => HttpResponse.json({ mensaje: 'Historial no disponible.', correlationId: 'hist-500' }, { status: 500 })))
     renderHistorial()
     expect(await screen.findByRole('alert')).toHaveTextContent('Historial no disponible.')
-    expect(screen.getByText(/hist-500/)).toBeInTheDocument()
+    expect(screen.queryByText(/hist-500/)).not.toBeInTheDocument()
   })
 
   it('no consulta la API sin sesión', () => {

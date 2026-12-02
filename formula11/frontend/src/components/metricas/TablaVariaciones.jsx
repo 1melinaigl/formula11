@@ -5,7 +5,7 @@ import { formatearPorcentaje } from '../senales/senales'
 
 export default function TablaVariaciones({ variaciones, titulo, vacio }) {
   if (variaciones.length === 0) {
-    return <EstadoVacio titulo={vacio} detalle="Hacen falta dos cotizaciones semanales de la estrategia activa dentro del período." />
+    return <EstadoVacio titulo={vacio} detalle="No hubo cambios de precio en este sentido, o faltan dos semanas para comparar." />
   }
   return (
     <table className="ranking-table metrics-table">
