@@ -220,7 +220,6 @@
   .history-date { font-size: 12px; white-space: normal; }
 }
 
-/* 008: señales y panel de aciertos. Reusan la tabla del ranking y las tarjetas del portfolio. */
 .signal-type { display: inline-block; padding: 2px 8px; border: 1px solid var(--gold); color: var(--gold); font-size: 12px; font-weight: 600; text-transform: uppercase; }
 .signal-help { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; }
 .signal-buy { padding: 4px 12px; font-size: 16px; white-space: nowrap; }
@@ -240,7 +239,6 @@
   .signal-buy { padding: 4px 8px; font-size: 14px; white-space: normal; }
 }
 
-/* Mercado P2P (009): pestañas Comprar, Vender y Mis ofertas; publicar se abre como panel. */
 .p2p-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 8px 0 18px; padding: 12px 16px; border: 1px solid rgba(220, 240, 200, .35); border-left: 4px solid var(--cyan); background: rgba(3, 22, 10, .82); box-shadow: 5px 5px 0 rgba(0, 0, 0, .5); }
 .p2p-toolbar .market-note { margin: 0; color: var(--txt); }
 .p2p-toolbar a { color: var(--gold); font-weight: 600; text-decoration: none; }
@@ -289,7 +287,6 @@
   .p2p-publish .market-submit { justify-self: stretch; }
 }
 
-/* Métricas avanzadas (010): tablero del superusuario; reusa tiles, tablas y tarjetas del portfolio. */
 .metrics-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; margin: 12px 0 4px; padding: 14px 16px; border: 1px solid rgba(220, 240, 200, .35); background: rgba(3, 22, 10, .82); box-shadow: 5px 5px 0 rgba(0, 0, 0, .5); }
 .metrics-field { display: grid; gap: 4px; }
 .metrics-field label { color: var(--cyan); font: 400 14px var(--disp); letter-spacing: 1px; text-transform: uppercase; }

@@ -3,7 +3,6 @@ import PosicionJugador from '../catalogo/PosicionJugador'
 import { formatearFechaHora } from '../historial/historial'
 import { ESTADOS_OFERTA, TIPOS_OFERTA, formatearPrecioOferta } from './ofertas'
 
-// Ofertas del usuario. Solo las abiertas se pueden cancelar.
 export default function TablaMisOfertas({ ofertas, enviando, cancelar }) {
   return (
     <div className="signals-table-wrap">

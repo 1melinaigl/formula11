@@ -31,11 +31,6 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * Carga el partido real del fixture (Málaga 1-1 Espanyol) contra PostgreSQL y verifica el guardado
- * transaccional, la vinculación y la idempotencia. Usa un id externo y una fecha propios del test
- * para no chocar con otras cargas de la suite, y limpia solo lo que crea.
- */
 @SpringBootTest
 @ActiveProfiles("test")
 class CargaMetricasIntegrationTest {

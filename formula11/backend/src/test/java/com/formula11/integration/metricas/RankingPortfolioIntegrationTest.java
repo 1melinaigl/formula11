@@ -32,7 +32,6 @@ import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-/** El ranking del tablero valúa igual que la pantalla de portfolio, redondeo incluido. */
 @SpringBootTest
 @Testcontainers
 @ActiveProfiles("test")

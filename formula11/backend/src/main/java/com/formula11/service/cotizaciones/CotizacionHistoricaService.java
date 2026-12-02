@@ -18,10 +18,6 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
-/**
- * Implementación real de {@link CotizacionHistoricaPort} (feature 008), consumida por la evolución del portfolio (009).
- * Usa siempre la estrategia activa al momento de la consulta.
- */
 @Service
 @Transactional(readOnly = true)
 public class CotizacionHistoricaService implements CotizacionHistoricaPort {

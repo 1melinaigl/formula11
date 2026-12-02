@@ -3,11 +3,9 @@ import { endpoints } from '../api/endpoints'
 import { ESTRATEGIAS, normalizarCotizaciones, obtenerEstrategiaActiva } from '../components/cotizaciones/cotizaciones'
 import { useSesion } from './useSesion'
 
-// Semanas por página del historial. La página 0 tiene las más recientes.
 export const TAMANO_PAGINA_COTIZACIONES = 12
 
 function pedirCotizaciones(solicitarProtegida, id, esSuperusuario, page) {
-  // El público ve solo la estrategia activa; el superusuario puede pedir las dos y compararlas (si no, el backend da 403).
   const codigos = esSuperusuario ? Object.keys(ESTRATEGIAS) : [undefined]
   const pedidos = codigos.map((estrategia) => solicitarProtegida(
     endpoints.cotizacionesJugador(id, { estrategia, page, size: TAMANO_PAGINA_COTIZACIONES })))
@@ -15,7 +13,6 @@ function pedirCotizaciones(solicitarProtegida, id, esSuperusuario, page) {
     const respuestas = resultados.filter((resultado) => resultado.status === 'fulfilled').map((resultado) => resultado.value)
     return {
       cotizaciones: respuestas.flatMap(normalizarCotizaciones),
-      // Con dos estrategias, la que tenga más semanas define cuántas páginas hay.
       totalPages: Math.max(0, ...respuestas.map((respuesta) => Number(respuesta?.totalPages ?? 0))),
       error: resultados.find((resultado) => resultado.status === 'rejected')?.reason || null,
     }
@@ -27,9 +24,7 @@ export function useDetalleJugador(id) {
   const esSuperusuario = usuario?.rol === 'SUPERUSUARIO'
   const [estado, setEstado] = useState({
     jugador: null,
-    // Cotizaciones de la página que se está mirando, para el gráfico y la tabla.
     cotizaciones: [],
-    // Cotizaciones de la página 0: el resumen siempre muestra la vigente, aunque se mire una página anterior.
     actuales: [],
     page: 0,
     totalPages: 0,
@@ -45,7 +40,6 @@ export function useDetalleJugador(id) {
   useEffect(() => {
     if (!usuario) return undefined
 
-    // Se monta con key={id} desde la página, así que cada jugador arranca con el estado inicial.
     let activo = true
     const consultas = [
       solicitarProtegida(endpoints.jugador(id)),
@@ -92,8 +86,6 @@ export function useDetalleJugador(id) {
     return () => { activo = false }
   }, [esSuperusuario, id, solicitarProtegida, usuario])
 
-  // Solo vuelve a pedir el historial; la ficha, el resumen y la estrategia activa no cambian de página.
-  // Si se cambia de página antes de que llegue la respuesta anterior, esa respuesta se descarta.
   const cambiarPagina = useCallback((page) => {
     paginaPedida.current = page
     setEstado((actual) => ({ ...actual, cargandoPagina: true }))

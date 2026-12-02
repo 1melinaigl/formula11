@@ -115,10 +115,6 @@ public class MercadoService {
         return confirmar(Transaccion.Tipo.COMPRA, operacion, tenencia, antes);
     }
 
-    /**
-     * Validaciones y lecturas comunes a compra y venta. Bloquea primero la cuenta del usuario y después el stock del
-     * superusuario; la tenencia del usuario se bloquea después, en cada operación.
-     */
     private Operacion prepararOperacion(Long usuarioId, Long jugadorId, int cantidad, Clock reloj) {
         if (cantidad < 1 || cantidad > CANTIDAD_MAXIMA) {
             throw new IllegalArgumentException("La cantidad debe estar entre 1 y " + CANTIDAD_MAXIMA);
@@ -141,7 +137,6 @@ public class MercadoService {
         return new Operacion(usuario, jugador, superusuario, cantidad, fecha, cotizacion, total, cuenta, stock);
     }
 
-    /** Registra la transacción y su auditoría con el estado anterior y el posterior a la operación. */
     private ResultadoOperacion confirmar(Transaccion.Tipo tipo, Operacion operacion, Tenencia tenencia, String antes) {
         CotizacionVigentePort.CotizacionVigente cotizacion = operacion.cotizacion();
         PrecioOperacion precio = PrecioOperacion.deCotizacion(cotizacion.precio(), cotizacion.estrategia(), cotizacion.version());

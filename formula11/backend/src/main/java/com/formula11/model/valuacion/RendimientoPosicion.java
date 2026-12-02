@@ -6,7 +6,6 @@ import java.util.*;
 import java.util.function.ToDoubleFunction;
 import java.util.stream.Collectors;
 
-/** Performance strategy: aggregate matches, standardize metrics, weight, normalize by position. */
 public final class RendimientoPosicion implements EstrategiaValuacion {
     private static final String RATING = "rating";
     private static final Map<String, ToDoubleFunction<MetricaPartidoInput>> METRICS = Map.ofEntries(
@@ -86,7 +85,6 @@ public final class RendimientoPosicion implements EstrategiaValuacion {
         return partes[partes.length - 1];
     }
 
-    /** Las métricas que no aplican al partido vienen como NaN y no cuentan para el promedio. */
     private static void acumularMetricas(MetricaPartidoInput value, Map<String, List<Double>> valuesByMetric) {
         for (var metric : METRICS.entrySet()) {
             double number = metric.getValue().applyAsDouble(value);

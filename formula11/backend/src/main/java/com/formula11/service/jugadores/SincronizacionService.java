@@ -76,10 +76,6 @@ public class SincronizacionService {
                 totales.omitidos(), MDC.get(CorrelationIdFilter.MDC_KEY));
     }
 
-    /**
-     * Los jugadores del seed inicial se reemplazan por los del proveedor, salvo que alguien ya haya operado con ellos
-     * o tenga ofertas P2P publicadas (feature 019).
-     */
     private void eliminarJugadoresLegacySinOperaciones(Usuario superusuario) {
         for (Jugador jugador : jugadorRepository.findAllByOrigen("LEGACY")) {
             if (transaccionRepository.existsByJugadorId(jugador.getId()) || jugadorRepository.tieneOfertas(jugador.getId())) {
@@ -116,7 +112,6 @@ public class SincronizacionService {
         return ResultadoJugador.CREADO;
     }
 
-    /** Un jugador nuevo arranca con sus 100 tokens en manos del superusuario. */
     private void crearJugador(ExternalPlayer player, Liga liga, Usuario superusuario) {
         Jugador guardado = jugadorRepository.save(new Jugador(player.nombre(), player.equipo(), liga,
                 player.posicion(), PROVIDER, player.externalId()));

@@ -21,7 +21,6 @@ public interface CotizacionRepository extends JpaRepository<Cotizacion, Long>, J
     List<Cotizacion> findPrevious(@Param("jugadorId") Long jugadorId, @Param("estrategia") String estrategia, @Param("fecha") LocalDate fecha);
     void deleteByFecha(LocalDate fecha);
 
-    // 008: consultas de lectura para detalle, historial, ranking y CotizacionHistoricaPort.
     @Query("select max(c.fecha) from Cotizacion c where c.estrategia = :estrategia")
     Optional<LocalDate> findMaxFechaByEstrategia(@Param("estrategia") String estrategia);
 
@@ -50,7 +49,6 @@ public interface CotizacionRepository extends JpaRepository<Cotizacion, Long>, J
     @EntityGraph(attributePaths = "jugador")
     Page<Cotizacion> findAll(Specification<Cotizacion> spec, Pageable pageable);
 
-    // 010: cotizaciones de una semana para detectar señales y medir aciertos.
     @EntityGraph(attributePaths = "jugador")
     List<Cotizacion> findByEstrategiaAndFecha(String estrategia, LocalDate fecha);
 

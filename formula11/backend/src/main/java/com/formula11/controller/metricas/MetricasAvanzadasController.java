@@ -16,7 +16,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.time.LocalDate;
 
-/** Endpoint de la feature 017: tablero de métricas avanzadas del mercado, solo para el superusuario. */
 @RestController
 @RequestMapping("/api/metricas/avanzadas")
 @PreAuthorize("hasRole('SUPERUSUARIO')")

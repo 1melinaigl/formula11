@@ -8,7 +8,6 @@ import { server } from '../../src/test/server'
 
 const barella = { id: 7, nombre: 'Nicolò Barella', equipo: 'FC Internazionale Milano', liga: 'Serie A', posicion: 'MED' }
 
-// Formas del contrato: PortfolioResponse, MercadoJugadorResponse y OperacionResponse.
 function portfolio(saldo, posiciones = []) {
   return { usuarioId: 11, fechaValuacion: '2026-10-19', saldo, invertido: 0, valorTenencias: 0, ganancia: 0, gananciaPorcentaje: 0, posiciones }
 }

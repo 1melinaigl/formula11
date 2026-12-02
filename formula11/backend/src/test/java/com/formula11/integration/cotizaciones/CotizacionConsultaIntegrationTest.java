@@ -35,11 +35,6 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * Consultas de la 008 contra PostgreSQL real: ranking paginado con filtros y desempate, historial, vigente
- * y la implementación real de CotizacionHistoricaPort. Usa fechas de 2099 para no mezclarse con otros datos
- * y borra solo lo que crea.
- */
 @SpringBootTest
 @Testcontainers
 @ActiveProfiles("test")
@@ -86,7 +81,6 @@ class CotizacionConsultaIntegrationTest {
         guardar(zeta, D1, "0.9000", "0.40", activa);
         guardar(zeta, D2, "1.0000", "0.55", activa);
         guardar(alfa, D2, "1.5000", "0.70", activa);
-        // Zeta y Alfa empatan en score y precio en D3: desempata el nombre.
         guardar(zeta, D3, "1.2000", "0.80", activa);
         guardar(alfa, D3, "1.2000", "0.80", activa);
         guardar(beta, D3, "1.0000", "0.90", activa);
@@ -147,8 +141,6 @@ class CotizacionConsultaIntegrationTest {
         assertEquals(new BigDecimal("3.0000"), otraEstrategia.items().get(0).cotizacion().precio());
     }
 
-    // La clave usa la estrategia ya resuelta: al activar otra, el pedido sin estrategia apunta a otra entrada
-    // aunque el caché no se haya limpiado. La invalidación al recalcular la prueba RecalculoServiceIntegrationTest.
     @Test
     void activarOtraEstrategiaDevuelveElRankingDeLaNuevaActiva() {
         RankingResultado anterior = service.ranking(null, null, null, 0, 20, false);

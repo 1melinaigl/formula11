@@ -11,8 +11,6 @@ function altoBarras(filas) {
   return Math.max(120, filas * ALTO_FILA + 40)
 }
 
-// La etiqueta va a la derecha del extremo derecho de la barra (en las negativas, a la derecha del cero),
-// así nunca pisa los nombres del eje, a cualquier ancho.
 function EtiquetaGanancia({ x, y, width, height, value }) {
   return (
     <text dy="0.35em" fill="#f6f1dc" fontSize={12} textAnchor="start" x={Math.max(x, x + width) + 6} y={y + height / 2}>
@@ -42,7 +40,6 @@ export function AvisoPocaHistoria() {
   )
 }
 
-// Alternativa textual del gráfico de evolución para lectores de pantalla.
 function TablaEvolucion({ evolucion }) {
   return (
     <table className="visually-hidden">

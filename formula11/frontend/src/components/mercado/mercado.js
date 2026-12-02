@@ -5,10 +5,8 @@ export const OPERACIONES = {
   VENTA: { verbo: 'Vender', pasado: 'Vendiste' },
 }
 
-// OrdenRequest del contrato: cantidad entre 1 y 100 (cada jugador emite 100 tokens).
 export const MAXIMO_TOKENS_POR_ORDEN = 100
 
-// PortfolioResponse: { saldo, posiciones: [{ jugador, cantidad, precioPromedio, ... }] }.
 export function normalizarPortfolio(data) {
   return {
     saldo: Number(data?.saldo ?? 0),
@@ -25,8 +23,6 @@ export function tenenciaDe(portfolio, jugadorId) {
   return portfolio.tenencias.find((tenencia) => String(tenencia.jugadorId) === String(jugadorId)) || null
 }
 
-// MercadoJugadorResponse: precio vigente según la estrategia activa y tokens que le quedan al superusuario.
-// fechaCotizacion es null mientras no haya recálculo (precio inicial de 1 crédito).
 export function normalizarMercado(data) {
   return {
     precio: data?.precioVigente == null ? null : Number(data.precioVigente),
@@ -50,7 +46,6 @@ export function validarOperacion({ tipo, cantidad, precio, saldo, tenencia = 0, 
   return null
 }
 
-// OperacionResponse: { tipo, cantidad, precioUnitario, total, saldoPosterior, ... }.
 export function describirResultado(orden) {
   const cantidad = Number(orden.cantidad)
   const tokens = cantidad === 1 ? 'token' : 'tokens'

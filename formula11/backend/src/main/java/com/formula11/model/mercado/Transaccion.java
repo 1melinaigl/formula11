@@ -24,10 +24,8 @@ public class Transaccion {
     @Column(nullable = false) private Instant fecha;
     private String estrategia;
     @Column(name = "version_cotizacion") private Integer versionCotizacion;
-    /** Oferta P2P que originó la operación (feature 019); null en las operaciones con el superusuario. */
     @Column(name = "oferta_id") private Long ofertaId;
     protected Transaccion() { }
-    /** El precio indica también su origen: la cotización vigente o una oferta P2P (ver {@link PrecioOperacion}). */
     public Transaccion(Tipo tipo, Usuario usuario, Jugador jugador, int cantidad, PrecioOperacion precio,
                        Usuario contraparte, Instant fecha) {
         if (tipo == null || usuario == null || jugador == null || contraparte == null || fecha == null || precio == null) throw new DatoInvalidoException("La transacción está incompleta");

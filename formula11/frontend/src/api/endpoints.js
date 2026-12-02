@@ -21,11 +21,9 @@ export const endpoints = {
   evolucionPortfolio: (usuarioId) => `/api/usuarios/${encodeURIComponent(usuarioId)}/portfolio/evolucion`,
   senales: '/api/senales',
   aciertos: '/api/senales/aciertos',
-  // Mercado P2P (backend/specs/019-mercado-p2p/contracts/openapi-p2p.yaml).
   ofertas: '/api/ofertas',
   misOfertas: '/api/ofertas/mias',
   oferta: (id) => `/api/ofertas/${encodeURIComponent(id)}`,
   aceptarOferta: (id) => `/api/ofertas/${encodeURIComponent(id)}/aceptar`,
-  // Métricas avanzadas (backend/specs/017-metricas-avanzadas/contracts/metricas-avanzadas.md).
   metricasAvanzadas: (consulta = '') => `/api/metricas/avanzadas${consulta ? `?${consulta}` : ''}`,
 }

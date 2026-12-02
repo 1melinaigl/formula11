@@ -7,7 +7,6 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/** Las excepciones propias del modelo se responden con los mismos códigos que antes tenían las genéricas. */
 class ExcepcionesDominioHandlerTest {
     private final GlobalExceptionHandler handler = new GlobalExceptionHandler();
 

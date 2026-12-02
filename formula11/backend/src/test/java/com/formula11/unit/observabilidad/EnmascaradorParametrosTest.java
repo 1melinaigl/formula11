@@ -19,7 +19,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 
 class EnmascaradorParametrosTest {
-    // Igual que el ObjectMapper de Spring Boot: fechas como texto ISO y no como arreglo.
     private final EnmascaradorParametros enmascarador = new EnmascaradorParametros(JsonMapper.builder()
             .findAndAddModules()
             .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)

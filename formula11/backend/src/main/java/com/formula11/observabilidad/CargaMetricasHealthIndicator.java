@@ -8,10 +8,6 @@ import org.springframework.stereotype.Component;
 
 import java.util.Optional;
 
-/**
- * Componente {@code cargaMetricas} del health: {@code DOWN} si la última carga de métricas de WhoScored
- * terminó fallida, porque el recálculo de la semana usaría datos viejos. Una carga parcial no lo baja.
- */
 @Component
 public class CargaMetricasHealthIndicator implements HealthIndicator {
     private static final String FALLIDA = "FALLIDA";
@@ -40,7 +36,6 @@ public class CargaMetricasHealthIndicator implements HealthIndicator {
         return builder.build();
     }
 
-    /** {@link Health.Builder#withDetail} no acepta valores nulos. */
     private static void detalleSiHay(Health.Builder builder, String clave, Object valor) {
         if (valor != null) {
             builder.withDetail(clave, valor);

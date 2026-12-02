@@ -3,7 +3,6 @@ package com.formula11.dto.mercado;
 import com.formula11.service.mercado.PaginaOfertas;
 import java.util.List;
 
-/** Página de ofertas P2P, con el mismo formato de paginación que el resto de la API. */
 public record OfertasPageResponse(
         List<OfertaResponse> content,
         int page,

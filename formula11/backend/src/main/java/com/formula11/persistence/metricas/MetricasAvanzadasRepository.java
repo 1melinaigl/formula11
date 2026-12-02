@@ -15,15 +15,6 @@ import java.time.LocalDate;
 import java.time.ZoneOffset;
 import java.util.List;
 
-/**
- * Consultas agregadas de solo lectura del tablero de métricas avanzadas (017). Cada método es una sola
- * consulta de PostgreSQL que devuelve filas ya agregadas: nada se suma en la aplicación.
- *
- * <p>Regla de operación: una fila de {@code transacciones} cuenta como operación si
- * {@code oferta_id IS NULL OR tipo = 'COMPRA'}. Una operación P2P deja dos filas (la compra de quien compra y
- * la venta de quien vende, con la misma oferta), y así se cuenta una sola vez. El canal es P2P si la fila
- * tiene oferta y superusuario si no.
- */
 @Repository
 public class MetricasAvanzadasRepository {
     private static final String NOMBRE = "nombre";
@@ -142,10 +133,6 @@ public class MetricasAvanzadasRepository {
         this.jdbc = jdbc;
     }
 
-    /**
-     * Una fila por cada día o semana del período, en orden y con ceros si no hubo operaciones. Las operaciones
-     * se ubican en el día de la zona de negocio; con semanas, {@code inicio} es el lunes.
-     */
     public List<VolumenPeriodo> volumen(PeriodoMetricas periodo) {
         return jdbc.query(SQL_VOLUMEN, parametros(periodo), (rs, fila) -> new VolumenPeriodo(
                 rs.getObject("inicio", LocalDate.class),
@@ -153,34 +140,23 @@ public class MetricasAvanzadasRepository {
                 rs.getLong("operaciones_p2p"), rs.getBigDecimal("monto_p2p")));
     }
 
-    /** Hasta 10 jugadores con más tokens operados en el período. */
     public List<JugadorNegociado> jugadoresMasNegociados(PeriodoMetricas periodo) {
         return jdbc.query(SQL_NEGOCIADOS, parametros(periodo), (rs, fila) -> new JugadorNegociado(
                 rs.getLong("id"), rs.getString(NOMBRE), rs.getString(EQUIPO),
                 rs.getLong("tokens"), rs.getLong("operaciones"), rs.getBigDecimal("monto")));
     }
 
-    /**
-     * Hasta 10 jugadores con la mayor suba (o baja) porcentual en la estrategia activa. El precio inicial es la
-     * última cotización en o antes de {@code desde} (o la primera del período si no hay una anterior) y el final,
-     * la última en o antes de {@code hasta}.
-     */
     public List<VariacionCotizacion> variaciones(PeriodoMetricas periodo, boolean subas) {
         return jdbc.query(subas ? SQL_SUBAS : SQL_BAJAS, parametros(periodo), (rs, fila) -> new VariacionCotizacion(
                 rs.getLong("id"), rs.getString(NOMBRE), rs.getString(EQUIPO),
                 rs.getBigDecimal("precio_inicial"), rs.getBigDecimal("precio_final"), rs.getBigDecimal("variacion")));
     }
 
-    /** Usuarios (sin el superusuario) con al menos una operación en el período, y el total de registrados. */
     public UsuariosActivos usuariosActivos(PeriodoMetricas periodo) {
         return jdbc.queryForObject(SQL_ACTIVOS, parametros(periodo),
                 (rs, fila) -> new UsuariosActivos(rs.getLong("activos"), rs.getLong("registrados")));
     }
 
-    /**
-     * Hasta 10 usuarios (sin el superusuario) con el portfolio más valioso hoy: saldo más tenencias valuadas como
-     * en el portfolio (estrategia activa, última cotización en o antes de hoy, 1 si no hay, redondeo por posición).
-     */
     public List<PortfolioRanking> rankingPortfolios(LocalDate hoy) {
         return jdbc.query(SQL_RANKING, new MapSqlParameterSource("hoy", hoy), (rs, fila) -> new PortfolioRanking(
                 rs.getInt("posicion"), rs.getLong("id"), rs.getString(NOMBRE), rs.getString("email"),

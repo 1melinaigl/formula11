@@ -3,7 +3,6 @@ import { endpoints } from '../api/endpoints'
 import { enriquecerTenencias, normalizarEvolucion, ordenarTenencias, resumenPortfolio } from '../components/portfolio/portfolio'
 import { useSesion } from './useSesion'
 
-// Con habilitado=false (superusuario) no se consulta nada: no tiene portfolio de inversión.
 export function usePortfolio({ habilitado = true } = {}) {
   const { usuario, solicitarProtegida } = useSesion()
   const [estado, setEstado] = useState({

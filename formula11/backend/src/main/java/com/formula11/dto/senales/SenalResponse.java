@@ -6,7 +6,6 @@ import com.formula11.dto.jugadores.JugadorResponse;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-/** Esquema {@code Senal} del contrato. */
 public record SenalResponse(Long id, JugadorResponse jugador, LocalDate fecha, String tipo, BigDecimal brecha,
                             BigDecimal precio, BigDecimal precioEstimado) {
     public static SenalResponse from(SenalLeida senal) {

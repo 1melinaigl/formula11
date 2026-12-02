@@ -7,11 +7,6 @@ import com.formula11.adapter.whoscored.WhoScoredPort;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-/**
- * Define la única implementación de {@link WhoScoredPort} según app.whoscored.modo.
- * El adapter de Playwright no abre el navegador al crearse, sino en la primera carga,
- * así que en modo archivos (tests y respaldo sin red) nunca se usa un navegador.
- */
 @Configuration
 public class WhoScoredConfig {
     static final String MODO_ARCHIVOS = "archivos";

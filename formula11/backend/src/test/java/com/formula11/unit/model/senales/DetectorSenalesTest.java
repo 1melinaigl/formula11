@@ -30,10 +30,10 @@ class DetectorSenalesTest {
     @Test
     void detectaEntreEstrategiasDesdeElUmbral() {
         List<Detectada> detectadas = DetectorSenales.detectar(List.of(
-                candidato(1, "DEL", "1.0000", "0.5", "1.2000"),   // 20 %: señal
-                candidato(2, "DEL", "1.0000", "0.5", "1.1500"),   // 15 % exacto: señal
-                candidato(3, "DEL", "1.0000", "0.5", "1.1499"),   // 14,99 %: no
-                candidato(4, "DEL", "1.0000", "0.5", "0.8000"),   // la otra vale menos: no
+                candidato(1, "DEL", "1.0000", "0.5", "1.2000"),
+                candidato(2, "DEL", "1.0000", "0.5", "1.1500"),
+                candidato(3, "DEL", "1.0000", "0.5", "1.1499"),
+                candidato(4, "DEL", "1.0000", "0.5", "0.8000"),
                 candidato(5, "DEL", "1.0000", "0.5", null)), PARAMETROS);
 
         List<Detectada> entre = deTipo(detectadas, Senal.Tipo.ENTRE_ESTRATEGIAS);
@@ -50,13 +50,11 @@ class DetectorSenalesTest {
     void detectaPrecioAtrasadoConLaMedianaDeLosPares() {
         List<Candidato> candidatos = new ArrayList<>();
         candidatos.add(candidato(1, "MED", "1.0000", "0.80", null));
-        // Cinco pares con score dentro de ±0,05: mediana 1.3000.
         candidatos.add(candidato(2, "MED", "1.2000", "0.78", null));
         candidatos.add(candidato(3, "MED", "1.2500", "0.82", null));
         candidatos.add(candidato(4, "MED", "1.3000", "0.85", null));
         candidatos.add(candidato(5, "MED", "1.4000", "0.75", null));
         candidatos.add(candidato(6, "MED", "1.5000", "0.80", null));
-        // Fuera de la ventana o de otra posición: no son pares.
         candidatos.add(candidato(7, "MED", "9.0000", "0.20", null));
         candidatos.add(candidato(8, "DEL", "9.0000", "0.80", null));
 

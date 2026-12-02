@@ -22,7 +22,6 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-/** Feature 019 (FR-012a): la sincronización conserva los jugadores legacy que tienen ofertas P2P. */
 @ExtendWith(MockitoExtension.class)
 class SincronizacionLegacyOfertasTest {
     @Mock

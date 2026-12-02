@@ -18,7 +18,6 @@ import java.util.List;
 
 public class WhoScoredPlaywrightAdapter implements WhoScoredPort, AutoCloseable {
     private static final String BASE_URL = "https://www.whoscored.com";
-    /** El calendario de WhoScored pide el mes como yyyyMM (por ejemplo, 202610). */
     private static final DateTimeFormatter FORMATO_MES = DateTimeFormatter.ofPattern("yyyyMM");
     private static final double INTERVALO_SONDEO_MS = 1000;
     private final WhoScoredProperties properties;
@@ -77,7 +76,6 @@ public class WhoScoredPlaywrightAdapter implements WhoScoredPort, AutoCloseable 
             ZonedDateTime start = LocalDateTime.parse(parsed.path("startTime").asText())
                     .atZone(ZoneId.of(properties.getZonaFuente()))
                     .withZoneSameInstant(ClockConfig.ZONA_NEGOCIO);
-            // Pausa entre partidos para no saturar a WhoScored.
             page.waitForTimeout(properties.getPausaMs());
             return new DatosPartidoWhoScored(partidoId, null, start, data, types);
         } finally {
@@ -91,10 +89,6 @@ public class WhoScoredPlaywrightAdapter implements WhoScoredPort, AutoCloseable 
                 .setTimeout(properties.getTimeoutMs()));
     }
 
-    /**
-     * Sondea la página hasta que la expresión devuelva datos o se agote app.whoscored.timeout-ms.
-     * La página de WhoScored sigue navegando después de cargar, así que los errores intermedios se ignoran.
-     */
     private String evaluarConReintentos(Page page, String expression) {
         int intentos = Math.max(properties.getReintentos(),
                 (int) Math.ceil(properties.getTimeoutMs() / INTERVALO_SONDEO_MS));

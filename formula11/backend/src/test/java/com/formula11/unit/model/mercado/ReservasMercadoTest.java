@@ -15,7 +15,6 @@ import java.math.BigDecimal;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-/** Reservas de saldo y de tokens del mercado P2P (feature 019), sin framework ni base de datos. */
 class ReservasMercadoTest {
     private Cuenta cuenta;
     private Tenencia tenencia;

@@ -63,8 +63,6 @@ class PortfolioEvolucionE2ETest {
     @Autowired TransaccionRepository transacciones;
     @Autowired JwtService jwtService;
     @Autowired JdbcTemplate jdbc;
-    // 008: el port real lee la tabla cotizacion; este test valida la reconstrucción del portfolio,
-    // así que el port se reemplaza por un mock con el comportamiento del adapter provisorio.
     @MockitoBean CotizacionHistoricaPort cotizacionHistoricaPort;
 
     @BeforeEach

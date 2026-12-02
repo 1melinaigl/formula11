@@ -3,8 +3,6 @@ import { endpoints } from '../api/endpoints'
 import { consultaMetricas, normalizarMetricas } from '../components/metricas/metricas'
 import { useSesion } from './useSesion'
 
-// Con habilitado=false (usuario que no es superusuario) no se consulta nada.
-// Si un pedido falla, se conservan las métricas anteriores y se guarda el error.
 export function useMetricasAvanzadas({ habilitado = true } = {}) {
   const { usuario, solicitarProtegida } = useSesion()
   const [pedido, setPedido] = useState({ consulta: '', intento: 0 })

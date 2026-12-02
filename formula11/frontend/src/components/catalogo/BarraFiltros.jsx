@@ -1,7 +1,6 @@
 import { posiciones } from './posiciones'
 import { CAMPOS_ORDEN } from '../../hooks/useCatalogo'
 
-// options: pares [valor que se envía, texto que se ve].
 function Selector({ label, name, value, options, onChange }) {
   return (
     <div className="catalog-filter">
@@ -14,8 +13,6 @@ function Selector({ label, name, value, options, onChange }) {
   )
 }
 
-// El backend guarda la posición como código (POR, DEF, MED, DEL) y filtra por texto parcial:
-// se envía el código y se muestra el nombre.
 const OPCIONES_POSICION = Object.entries(posiciones)
 
 function textoFiltro(name, value) {

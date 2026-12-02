@@ -22,13 +22,6 @@ import java.util.Locale;
 import java.util.Optional;
 import java.util.stream.Stream;
 
-/**
- * Respaldo sin red: lee páginas de partido guardadas en app.whoscored.carpeta-paginas.
- * La carpeta tiene una subcarpeta por liga con el nombre del enum Liga (por ejemplo, LA_LIGA).
- * Cada archivo es un .json con las claves matchId, matchCentreData y matchCentreEventTypeJson
- * (como el fixture de los tests) o un .html guardado desde el navegador.
- * La lista de partidos sale de los archivos: la liga, de la subcarpeta, y la fecha, del startTime.
- */
 public class WhoScoredArchivoAdapter implements WhoScoredPort {
     private static final Logger log = LoggerFactory.getLogger(WhoScoredArchivoAdapter.class);
     private static final String MATCH_CENTRE_DATA = "matchCentreData";
@@ -62,7 +55,6 @@ public class WhoScoredArchivoAdapter implements WhoScoredPort {
                 archivo.matchCentreData(), archivo.eventTypes());
     }
 
-    /** Descarta el índice para que la próxima carga vea los archivos nuevos. */
     @Override
     public synchronized void finalizarCarga() {
         indice = null;

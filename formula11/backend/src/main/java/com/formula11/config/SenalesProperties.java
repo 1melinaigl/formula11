@@ -5,7 +5,6 @@ import org.springframework.boot.context.properties.bind.DefaultValue;
 
 import java.math.BigDecimal;
 
-/** Parámetros del detector de subvaluados (feature 010). */
 @ConfigurationProperties(prefix = "app.senales")
 public record SenalesProperties(
         @DefaultValue("15") BigDecimal umbral,

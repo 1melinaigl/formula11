@@ -54,7 +54,6 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
-// El @BeforeEach arma el escenario completo (dos usuarios, superusuario y jugador); cada caso usa una parte.
 @MockitoSettings(strictness = Strictness.LENIENT)
 class OfertaServiceTest {
     private static final Instant AHORA = Instant.parse("2026-11-28T15:00:00Z");
@@ -124,8 +123,6 @@ class OfertaServiceTest {
         return oferta;
     }
 
-    // ---------- publicar
-
     @Test
     void publicarCompraReservaElImporte() {
         Oferta oferta = service.publicar(1L, 3L, Oferta.Tipo.COMPRA, 5, new BigDecimal("1.2"));
@@ -192,8 +189,6 @@ class OfertaServiceTest {
                 () -> service.publicar(1L, 3L, Oferta.Tipo.COMPRA, 1, BigDecimal.ZERO));
     }
 
-    // ---------- aceptar una oferta de compra (quien acepta vende)
-
     @Test
     void aceptarCompraMueveCreditosYTokensYRegistraDosOperaciones() {
         cuentaAna.reservar(new BigDecimal("6"));
@@ -258,8 +253,6 @@ class OfertaServiceTest {
         verify(metricas, never()).registrarOperacionMercado(any());
     }
 
-    // ---------- aceptar una oferta de venta (quien acepta compra)
-
     @Test
     void aceptarVentaDebitaAlCompradorYEntregaLosReservados() {
         tenenciaBruno.reservar(4);
@@ -286,8 +279,6 @@ class OfertaServiceTest {
         verify(transacciones, never()).save(any());
     }
 
-    // ---------- reglas de aceptación
-
     @Test
     void noSeAceptaLaPropiaOfertaNiUnaCerradaNiMasQueLaPendiente() {
         cuentaAna.reservar(new BigDecimal("6"));
@@ -302,8 +293,6 @@ class OfertaServiceTest {
         assertThrows(RecursoNoEncontradoException.class, () -> service.aceptar(2L, 77L, 1));
         verify(transacciones, never()).save(any());
     }
-
-    // ---------- cancelar
 
     @Test
     void cancelarCompraLiberaElImportePendiente() {
@@ -341,8 +330,6 @@ class OfertaServiceTest {
         assertThrows(ConflictoMercadoException.class, () -> service.cancelar(2L, 50L));
         assertEquals(Oferta.Estado.CANCELADA, oferta.getEstado());
     }
-
-    // ---------- listados
 
     @Test
     void elSuperusuarioNoTieneOfertasPropias() {

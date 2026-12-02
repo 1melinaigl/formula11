@@ -8,7 +8,6 @@ import { server } from '../../src/test/server'
 
 const NOMBRES = ['Abde Rebbach', 'Ville Koski', 'Florian Thauvin', 'Pedri', 'Michael Olise', 'Andy Diouf']
 
-// Senal del contrato: brecha en porcentaje, ordenadas por brecha descendente como las manda el backend.
 function senal(id, indice = id - 1, tipo = indice % 2 ? 'PRECIO_ATRASADO' : 'ENTRE_ESTRATEGIAS') {
   return {
     id,
@@ -25,7 +24,6 @@ function pagina(content) {
   return { content, page: 0, size: 100, totalElements: content.length, totalPages: content.length ? 1 : 0 }
 }
 
-// Cada llamada devuelve la siguiente respuesta (la última se repite) y cuenta los pedidos.
 function usarSenales(...respuestas) {
   const estado = { pedidos: 0, urls: [] }
   server.use(http.get('/api/senales', ({ request }) => {
@@ -106,7 +104,6 @@ describe('alerta de señales', () => {
 
     expect(screen.queryByRole('status', { name: 'Oportunidades nuevas' })).not.toBeInTheDocument()
     expect(window.location.pathname).toBe('/ranking')
-    // El foco no se pierde en el body: pasa al contenido principal.
     expect(document.activeElement).toBe(screen.getByRole('main'))
     expect(JSON.parse(window.sessionStorage.getItem('formula11.senales.vistas.11'))).toEqual([1])
   })

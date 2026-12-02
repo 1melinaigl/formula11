@@ -27,7 +27,6 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
-/** Las respuestas de métricas informan la liga con su nombre legible, como el resto del contrato. */
 class CargaMetricasRespuestaTest {
     private static final Instant AHORA = Instant.parse("2026-10-30T12:00:00Z");
 

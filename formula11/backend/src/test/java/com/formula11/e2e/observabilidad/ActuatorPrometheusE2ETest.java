@@ -92,7 +92,6 @@ class ActuatorPrometheusE2ETest {
                 .andReturn().getResponse().getContentAsString();
     }
 
-    /** Valor de la serie del tipo pedido; las etiquetas pueden venir en cualquier orden. */
     private static double valor(String texto, String tipo) {
         Matcher matcher = Pattern.compile("^formula11_mercado_operaciones_total\\{[^}]*tipo=\"" + tipo + "\"[^}]*} (\\S+)$",
                 Pattern.MULTILINE).matcher(texto);

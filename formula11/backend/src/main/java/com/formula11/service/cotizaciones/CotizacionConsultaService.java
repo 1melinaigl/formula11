@@ -33,10 +33,6 @@ import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-/**
- * Lecturas de cotizaciones de la feature 008: detalle de jugador, historial, cotización a una fecha y ranking.
- * Sin parámetro de estrategia usa la activa; otra estrategia solo la puede consultar el superusuario.
- */
 @Service
 @Transactional(readOnly = true)
 public class CotizacionConsultaService {
@@ -77,10 +73,6 @@ public class CotizacionConsultaService {
         return new JugadorDetalleResultado(jugador, actual);
     }
 
-    /**
-     * Página del historial de un jugador. La página 0 tiene las semanas más recientes; dentro de cada página las
-     * cotizaciones van por fecha ascendente.
-     */
     public HistorialCotizacionesResultado historial(long jugadorId, String estrategia, LocalDate desde,
                                                     LocalDate hasta, int page, int size, boolean superusuario) {
         if (desde != null && hasta != null && desde.isAfter(hasta)) {
@@ -100,10 +92,6 @@ public class CotizacionConsultaService {
                 page, size, pagina.getTotalElements(), pagina.getTotalPages());
     }
 
-    /**
-     * La variación de la cotización más vieja de la página se calcula contra la anterior de la serie, aunque esa
-     * quede fuera de la página o del rango pedido.
-     */
     private List<CotizacionLeida> conVariacion(long jugadorId, String codigo, List<Cotizacion> ascendentes) {
         if (ascendentes.isEmpty()) {
             return List.of();

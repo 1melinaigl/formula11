@@ -6,10 +6,6 @@ import com.formula11.adapter.whoscored.PartidoWhoScoredResumen;
 import com.formula11.model.whoscored.MatchCentreParser;
 import org.springframework.stereotype.Service;
 
-/**
- * Parsea un partido fuera de cualquier transacción y delega el guardado transaccional en
- * {@link GuardadoPartidoService}, que es otro bean (así @Transactional se aplica).
- */
 @Service
 public class CargaPartidoService {
     private final GuardadoPartidoService guardadoPartidoService;

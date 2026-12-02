@@ -16,12 +16,6 @@ import java.time.Clock;
 import java.time.Instant;
 import java.util.List;
 
-/**
- * Guarda un partido ya descargado y parseado en una única transacción: verificación de idempotencia,
- * partido_externo, métricas de los jugadores vinculados y pendientes. Está separado de
- * {@link CargaPartidoService} para que @Transactional se aplique (las llamadas internas vía this
- * no pasan por el proxy de Spring).
- */
 @Service
 public class GuardadoPartidoService {
     static final String FUENTE = "WHOSCORED";
@@ -71,10 +65,6 @@ public class GuardadoPartidoService {
                 resumen.equipoVisitante(), ahora));
     }
 
-    /**
-     * Guarda la métrica del jugador si se pudo vincular a uno del catálogo; si no, lo deja pendiente.
-     * Devuelve si quedó vinculado.
-     */
     private boolean guardarJugador(MatchCentreParser.Jugador datos, PartidoWhoScoredResumen resumen,
                                    PartidoExterno externo, Instant ahora) {
         var vinculo = vinculacionService.vincular(datos, resumen.liga());
@@ -109,7 +99,6 @@ public class GuardadoPartidoService {
         metricaRepository.save(metrica);
     }
 
-    /** Un jugador sin vincular queda una sola vez como pendiente, aunque aparezca en muchos partidos. */
     private void registrarPendiente(MatchCentreParser.Jugador datos, PartidoWhoScoredResumen resumen,
                                     Instant ahora) {
         String whoscoredId = String.valueOf(datos.playerId());

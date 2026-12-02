@@ -20,7 +20,6 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
-/** Después de crear una versión nueva, el recálculo usa solo la última versión de cada estrategia. */
 class RecalculoSemanaVersionesTest {
 
     private static Estrategia rendimiento(int version) {

@@ -16,7 +16,6 @@ import java.util.Map;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-/** GET /api/estrategias: las dos estrategias, cada una con su versión vigente y la activa marcada. */
 class EstrategiaListadoTest {
 
     private static Estrategia estrategia(String codigo, int version, boolean activa) {

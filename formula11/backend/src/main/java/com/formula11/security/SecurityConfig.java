@@ -35,14 +35,12 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/usuarios/registro").permitAll()
                     .requestMatchers(HttpMethod.POST, "/api/usuarios/login").permitAll()
                         .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
-                        // Actuator (B, entrega 3): health público (solo el estado), el resto solo el superusuario.
                         .requestMatchers(EndpointRequest.to(HealthEndpoint.class)).permitAll()
                         .requestMatchers(EndpointRequest.toAnyEndpoint()).hasRole("SUPERUSUARIO")
                         .anyRequest().authenticated())
                 .exceptionHandling(errors -> errors
                         .authenticationEntryPoint((request, response, exception) -> escribirError(response,
                                 HttpServletResponse.SC_UNAUTHORIZED, "La autenticación es requerida", request, objectMapper))
-                        // Las rutas que piden un rol (hoy, Actuator) responden 403 con el mismo formato de error.
                         .accessDeniedHandler((request, response, exception) -> escribirError(response,
                                 HttpServletResponse.SC_FORBIDDEN, "No tiene permisos para realizar esta operación",
                                 request, objectMapper)))
@@ -58,7 +56,6 @@ public class SecurityConfig {
                 new ErrorResponse(mensaje, Instant.now(), correlationId(request))));
     }
 
-    /** El filtro de correlation id puede no haber corrido todavía: se usa el del MDC, el del header o uno nuevo. */
     private static String correlationId(HttpServletRequest request) {
         String delMdc = MDC.get(CorrelationIdFilter.MDC_KEY);
         if (delMdc != null && !delMdc.isBlank()) {

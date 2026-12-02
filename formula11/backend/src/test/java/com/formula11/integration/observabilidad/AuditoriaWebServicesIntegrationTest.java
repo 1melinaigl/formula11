@@ -64,7 +64,6 @@ class AuditoriaWebServicesIntegrationTest {
     void capturarLineas() {
         lineas.start();
         loggerAuditoria.addAppender(lineas);
-        // Otros tests de la misma JVM (perfil e2e) dejan el root en WARN: el test fija su nivel.
         nivelAnterior = loggerAuditoria.getLevel();
         loggerAuditoria.setLevel(Level.INFO);
     }

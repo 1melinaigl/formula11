@@ -11,8 +11,6 @@ export const TIPOS_SENAL = {
 const formatoPorcentaje = new Intl.NumberFormat('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2, signDisplay: 'exceptZero' })
 const formatoPorcentajeSinSigno = new Intl.NumberFormat('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 
-// SenalesPageResponse: página de Senal { id, jugador, fecha, tipo, brecha, precio, precioEstimado }.
-// El orden lo fija el backend (fecha y brecha descendentes) y no se cambia.
 export function normalizarSenales(data) {
   return {
     senales: (data?.content || [])
@@ -29,8 +27,6 @@ export function normalizarSenales(data) {
   }
 }
 
-// AciertosResponse { semanas: [{ fecha, senales, variacionSenalados, variacionMercado, aciertos }], tasaAcierto, diferenciaPromedio }.
-// Las semanas llegan por fecha ascendente y se muestran así.
 export function normalizarAciertos(data) {
   return {
     semanas: (data?.semanas || []).map((semana) => ({
@@ -45,7 +41,6 @@ export function normalizarAciertos(data) {
   }
 }
 
-// El contrato manda porcentajes (18 = 18 %); se muestran sin convertir, con dos decimales.
 export function formatearPorcentaje(porcentaje, { signo = true } = {}) {
   return `${(signo ? formatoPorcentaje : formatoPorcentajeSinSigno).format(Number(porcentaje))}%`
 }
@@ -59,7 +54,6 @@ export function senalesNuevas(senales, vistas) {
   return senales.filter((senal) => !yaVistas.has(senal.id))
 }
 
-// Señales vistas: por usuario y por pestaña, con la misma estrategia de almacenamiento que la sesión.
 function claveVistas(usuarioId) {
   return `formula11.senales.vistas.${usuarioId}`
 }
@@ -77,7 +71,6 @@ export function agregarVistas(usuarioId, ids) {
   const vistas = leerVistas(usuarioId)
   const nuevas = ids.filter((id) => !vistas.includes(id))
   if (nuevas.length === 0) return
-  // Se descartan las más viejas para que el registro no crezca sin límite.
   sessionStorage.setItem(claveVistas(usuarioId), JSON.stringify([...vistas, ...nuevas].slice(-MAXIMO_VISTAS)))
 }
 

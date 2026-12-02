@@ -35,7 +35,6 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-// Fecha de negocio fija para que "hoy" sea el 28/10/2026 sin depender del reloj del CI.
 @SpringBootTest(properties = "app.clock.fecha-fija=2026-10-28")
 @AutoConfigureMockMvc
 @Testcontainers

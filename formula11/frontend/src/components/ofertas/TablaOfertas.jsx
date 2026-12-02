@@ -3,11 +3,9 @@ import { Link } from 'react-router-dom'
 import PosicionJugador from '../catalogo/PosicionJugador'
 import { TIPOS_OFERTA, formatearPrecioOferta, validarAceptacion } from './ofertas'
 
-// Formulario chico, dentro de la fila, para elegir cuántos tokens aceptar (de 1 a la pendiente).
 function AceptarEnFila({ oferta, verbo, enviando, aceptar, cerrar }) {
   const [cantidad, setCantidad] = useState(String(oferta.cantidadPendiente))
   const [tocado, setTocado] = useState(false)
-  // `enviando` llega recién en el render siguiente: sin este freno, un doble click enviaría dos veces.
   const enCurso = useRef(false)
   const error = validarAceptacion({ oferta, cantidad })
   const idCampo = `aceptar-cantidad-${oferta.id}`
@@ -22,7 +20,6 @@ function AceptarEnFila({ oferta, verbo, enviando, aceptar, cerrar }) {
     } finally {
       enCurso.current = false
     }
-    // Con o sin éxito, la fila se cierra: el resultado o el error se muestran arriba y la lista se vuelve a pedir.
     cerrar()
   }
 
@@ -51,8 +48,6 @@ function AceptarEnFila({ oferta, verbo, enviando, aceptar, cerrar }) {
   )
 }
 
-// Ofertas abiertas de un tipo. Las propias muestran "Tuya" en lugar del botón; mientras hay una operación en
-// curso los botones quedan deshabilitados.
 export default function TablaOfertas({ tipo, ofertas, mostrarJugador, puedeAceptar, enviando, aceptar }) {
   const [seleccionada, setSeleccionada] = useState(null)
   const { aceptar: verbo, tabla } = TIPOS_OFERTA[tipo]

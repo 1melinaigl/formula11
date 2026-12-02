@@ -12,10 +12,6 @@ import org.springframework.transaction.support.TransactionSynchronizationManager
 import java.util.EnumMap;
 import java.util.Map;
 
-/**
- * Métricas de negocio para Prometheus: operaciones de mercado confirmadas por tipo y duración del
- * recálculo de cotizaciones. Nunca lanza excepciones: una falla al medir no cambia ninguna operación.
- */
 @Component
 public class MetricasNegocio {
     public static final String OPERACIONES_MERCADO = "formula11.mercado.operaciones";
@@ -28,7 +24,6 @@ public class MetricasNegocio {
 
     public MetricasNegocio(MeterRegistry registry) {
         this.registry = registry;
-        // Los tres tipos se registran al arrancar para que aparezcan en 0 aunque no haya operaciones.
         for (TipoOperacionMercado tipo : TipoOperacionMercado.values()) {
             operaciones.put(tipo, Counter.builder(OPERACIONES_MERCADO)
                     .description("Operaciones de mercado confirmadas por tipo")
@@ -37,10 +32,6 @@ public class MetricasNegocio {
         }
     }
 
-    /**
-     * Suma una operación confirmada. Si se llama dentro de una transacción, suma después del commit,
-     * así una operación que termina en rollback no cuenta.
-     */
     public void registrarOperacionMercado(TipoOperacionMercado tipo) {
         if (tipo == null) {
             log.warn("Operación de mercado sin tipo: no se cuenta");

@@ -5,7 +5,6 @@ import { useConsultaPaginada } from './useConsultaPaginada'
 
 const construirUrl = (consulta) => `${endpoints.misOfertas}?${construirConsultaMias(consulta)}`
 
-// Ofertas del usuario de la sesión, de la más nueva a la más vieja, con filtro opcional por estado.
 export function useMisOfertas({ habilitado = true } = {}) {
   const { consulta, respuesta, cargando, error, actualizarConsulta } = useConsultaPaginada({
     consultaInicial: { page: 0, estado: '' },

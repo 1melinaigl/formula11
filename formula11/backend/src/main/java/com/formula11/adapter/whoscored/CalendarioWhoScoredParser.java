@@ -12,11 +12,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-/**
- * Parsea la respuesta de /tournaments/{stageId}/data/?d={yyyyMM}&isAggregate=false.
- * Formato verificado en una respuesta real: tournaments[].matches[] con id, startTime (sin zona,
- * en hora de la fuente), homeTeamName, awayTeamName y elapsed ("FT" cuando el partido terminó).
- */
 public final class CalendarioWhoScoredParser {
     private static final String START_TIME = "startTime";
     private final ObjectMapper objectMapper;

@@ -5,7 +5,6 @@ import com.formula11.model.jugadores.Jugador;
 import java.time.LocalDate;
 import java.util.List;
 
-/** Página del ranking de una estrategia en su última fecha de cotización. */
 public record RankingResultado(String estrategia, Integer version, LocalDate fecha, int page, int size,
                                long totalElements, int totalPages, List<Item> items) {
     public RankingResultado {

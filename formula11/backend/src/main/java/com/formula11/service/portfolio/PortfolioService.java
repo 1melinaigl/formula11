@@ -143,7 +143,6 @@ public class PortfolioService {
         return new EvolucionPortfolioResultado(usuario, puntos);
     }
 
-    /** Aplica, desde {@code desde}, las transacciones hechas hasta la fecha. Devuelve el índice de la primera sin aplicar. */
     private static int aplicarHasta(LocalDate fecha, List<Transaccion> transacciones, int desde,
                                     Map<Long, TenenciaHistorica> tenencias) {
         int indice = desde;

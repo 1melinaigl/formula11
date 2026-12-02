@@ -26,11 +26,6 @@ import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-/**
- * Aciertos de señales filtrados por fecha (017). Semana del 4/10: se señala a A, que sube 20 % contra un mercado
- * que sube 3,33 % (acierto). Semana del 11/10: se señala a B, que baja 20 % contra un mercado que baja 3,33 %
- * (fallo).
- */
 @SpringBootTest
 @Testcontainers
 @ActiveProfiles("test")

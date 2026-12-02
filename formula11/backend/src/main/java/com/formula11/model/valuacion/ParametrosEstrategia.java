@@ -10,7 +10,6 @@ public record ParametrosEstrategia(Map<String, BigDecimal> pesos, BigDecimal lam
         lambda = lambda == null ? BigDecimal.ONE : lambda;
     }
 
-    /** Flattens the JSON-shaped position -> metric weights used by persistence. */
     public static ParametrosEstrategia desde(Map<String, Map<String, BigDecimal>> porPosicion,
                                              BigDecimal lambda) {
         Map<String, BigDecimal> flat = new LinkedHashMap<>();

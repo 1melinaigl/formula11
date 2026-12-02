@@ -39,7 +39,6 @@ import java.util.concurrent.TimeUnit;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** SC-005 de la feature 019: dos aceptaciones simultáneas de la misma oferta no venden dos veces lo mismo. */
 @SpringBootTest
 @Testcontainers
 @ActiveProfiles("test")

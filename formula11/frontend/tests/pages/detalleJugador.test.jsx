@@ -8,7 +8,6 @@ import { server } from '../../src/test/server'
 
 const barella = { id: 7, nombre: 'Nicolò Barella', equipo: 'FC Internazionale Milano', liga: 'Serie A', posicion: 'MED', cotizacionActual: null }
 
-// HistorialCotizacionesResponse del contrato: variacion en porcentaje (10 = 10 %), null en la primera semana.
 const historial = {
   RENDIMIENTO_POSICION: {
     jugadorId: 7,

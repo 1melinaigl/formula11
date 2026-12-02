@@ -16,19 +16,12 @@ import java.util.Map;
 import java.util.Set;
 import java.util.StringJoiner;
 
-/**
- * Convierte los argumentos de un endpoint en el texto {@code {nombre=valor, ...}} de la línea de
- * auditoría. Omite los argumentos de infraestructura, reemplaza por {@value #MASCARA} las
- * contraseñas y credenciales (a cualquier profundidad) y recorta el resultado para que una línea
- * no crezca sin límite.
- */
 @Component
 public class EnmascaradorParametros {
     public static final int LARGO_MAXIMO = 500;
     public static final String MARCA_RECORTE = "…(recortado)";
     public static final String MASCARA = "****";
 
-    /** En minúsculas: los nombres se comparan sin distinguir mayúsculas. */
     private static final Set<String> CAMPOS_SENSIBLES =
             Set.of("password", "contrasena", "token", "accesstoken", "refreshtoken", "secret");
 

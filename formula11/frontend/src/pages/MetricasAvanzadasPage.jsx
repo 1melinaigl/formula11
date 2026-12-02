@@ -54,7 +54,6 @@ export default function MetricasAvanzadasPage() {
   const [periodoVisto, setPeriodoVisto] = useState(null)
   const periodo = metricas.metricas.periodo
 
-  // Cuando llega un período nuevo, los campos muestran lo que respondió el backend.
   if (periodo && periodo !== periodoVisto) {
     setPeriodoVisto(periodo)
     setFiltros({ desde: periodo.desde, hasta: periodo.hasta, agrupacion: periodo.agrupacion.toLowerCase() })

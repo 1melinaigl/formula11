@@ -8,7 +8,6 @@ import { server } from '../../src/test/server'
 
 const jugador = (id, nombre, equipo, liga, posicion) => ({ id, nombre, equipo, liga, posicion })
 
-// RankingItem del contrato: variacion en porcentaje (20 = 20 %), null en la primera semana.
 const items = [
   { puesto: 1, jugador: jugador(5, 'Harry Kane', 'FC Bayern München', 'Bundesliga', 'DEL'), precio: 1.44, variacion: 20, score: 0.91 },
   { puesto: 2, jugador: jugador(7, 'Nicolò Barella', 'FC Internazionale Milano', 'Serie A', 'MED'), precio: 1.21, variacion: 10, score: 0.75 },

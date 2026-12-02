@@ -7,7 +7,6 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
-/** Esquema {@code MetricasAvanzadasResponse}. */
 public record MetricasAvanzadasResponse(Periodo periodo, List<Volumen> volumen,
                                         List<JugadorNegociado> jugadoresMasNegociados,
                                         List<Variacion> mayoresSubas, List<Variacion> mayoresBajas,

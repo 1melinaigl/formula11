@@ -17,7 +17,6 @@ export function useRanking() {
     actualizarConsulta((actual) => ({ ...actual, page: 0, ...cambios }))
   }, [actualizarConsulta, consulta])
 
-  // Vuelve a pedir el ranking aunque los filtros no cambien, por ejemplo al activar otra estrategia.
   const recargar = useCallback(() => {
     actualizarConsulta((actual) => ({ ...actual, page: 0 }))
   }, [actualizarConsulta])

@@ -6,7 +6,6 @@ import App from '../../src/App'
 import { SesionProvider } from '../../src/context/SesionContext'
 import { server } from '../../src/test/server'
 
-// OperacionResponse del contrato; las fechas de operaciones son date-time.
 const compra = {
   id: 1, tipo: 'COMPRA', jugador: { id: 5, nombre: 'Harry Kane', equipo: 'FC Bayern München', liga: 'Bundesliga', posicion: 'DEL' },
   cantidad: 10, precioUnitario: 1, total: 10, saldoPosterior: 90, contraparte: 'superusuario', fecha: '2026-08-17T15:30:00', estrategia: null, version: null,
@@ -155,7 +154,6 @@ describe('historial: precio inicial, roles, paginación y estados (007)', () => 
     server.use(http.get('/api/usuarios/:id/transacciones', ({ request }) => {
       const page = Number(new URL(request.url).searchParams.get('page'))
       paginas.push(page)
-      // Hasta pedir la página 3 hay 21 operaciones; ahí el total ya bajó a 11 (2 páginas).
       const encogio = paginas.includes(2)
       if (page === 0) return HttpResponse.json({ content: [venta], page: 0, size: 10, totalElements: 21, totalPages: 3 })
       if (page === 1) return HttpResponse.json({ content: [compra], page: 1, size: 10, totalElements: encogio ? 11 : 21, totalPages: encogio ? 2 : 3 })

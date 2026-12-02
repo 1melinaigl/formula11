@@ -6,7 +6,6 @@ import { useConsultaPaginada } from './useConsultaPaginada'
 const construirUrl = (consulta, usuario) =>
   `${endpoints.transacciones(usuario.id)}?${construirConsultaHistorial(consulta)}`
 
-// Con habilitado=false (superusuario) no se consulta nada: no tiene operaciones propias.
 export function useHistorial({ habilitado = true } = {}) {
   const { consulta, respuesta, cargando, error, actualizarConsulta } = useConsultaPaginada({
     consultaInicial: { page: 0, tipo: '' },

@@ -32,10 +32,6 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.TreeMap;
 
-/**
- * Señales de jugadores subvaluados (feature 010): generación después de cada semana recalculada,
- * listado para las alertas del frontend y panel de aciertos.
- */
 @Service
 public class SenalService implements GeneradorSenalesPort {
     private static final Logger log = LoggerFactory.getLogger(SenalService.class);
@@ -140,7 +136,6 @@ public class SenalService implements GeneradorSenalesPort {
         return medirAciertos(senales.findAll());
     }
 
-    /** Aciertos de las señales con fecha entre {@code desde} y {@code hasta}, inclusive; sin rango, de todas. */
     @Transactional(readOnly = true)
     public MedidorAciertos.Resultado aciertos(LocalDate desde, LocalDate hasta) {
         return medirAciertos(desde == null || hasta == null

@@ -46,10 +46,6 @@ public class Estrategia {
     public Instant getCreadaEn() { return creadaEn; }
     public void activar(boolean activa) { this.activa = activa; }
 
-    /**
-     * Versión vigente de cada estrategia: la de mayor número por código. Cada versión es una fila
-     * distinta, así que un recálculo debe usar solo esta y no todas las filas.
-     */
     public static List<Estrategia> vigentes(Collection<Estrategia> todas) {
         return new ArrayList<>(todas.stream().collect(Collectors.toMap(
                 Estrategia::getCodigo,
